@@ -30,9 +30,6 @@
 
 ## 📑 Contents
 
-<details open>
-<summary>Jump to a section</summary>
-
 1. [At a glance](#-at-a-glance)
 2. [The problem](#-the-problem)
 3. [What the application does](#-what-the-application-does)
@@ -47,7 +44,6 @@
 12. [Team and acknowledgements](#-team-and-acknowledgements)
 13. [References and citation](#-references-and-citation)
 
-</details>
 
 ---
 
@@ -98,20 +94,23 @@ Most layout models were trained on English scientific papers. A Bengali front pa
 | 📤 | **Six exports.** PNG, JSON, COCO JSON, PAGE-XML, self-contained HTML and plain text, all in reading order. |
 | 🧭 | **Reading order.** A recursive XY-cut: full-width headlines first, then columns left to right. |
 
-<details>
-<summary><b>🔍 Close-up of one band of the same page</b></summary>
-<br>
+---
+
+## 🔍 Close-up of one band of the same page
+
 <div align="center">
 <img src="docs/figures/page4_crop.jpg" alt="Close-up of one band, original and detected regions" width="70%">
 </div>
 Red marks headlines, orange sub-headlines and advertisements, blue paragraphs, green figures.
-</details>
+
 
 ---
 
 ## ⚙️ How it works
 
-### Project flow
+---
+
+## 🔄 Project flow
 
 ```mermaid
 flowchart LR
@@ -131,7 +130,9 @@ flowchart LR
     style K fill:#a8323f,color:#fff,stroke:#a8323f
 ```
 
-### Architecture
+---
+
+## 🏗️ Architecture
 
 ```mermaid
 flowchart TB
@@ -152,12 +153,15 @@ flowchart TB
     style OUT fill:#1d3557,color:#fff
 ```
 
-### Weighted Boxes Fusion in one line
+---
+
+## 🧬 Weighted Boxes Fusion in one line
 
 Non-maximum suppression keeps the single best box and drops the rest. **WBF averages** the coordinates of overlapping same-class boxes, weighted by confidence, so the fused box uses information from both detectors. Boxes cluster when IoU exceeds **0.60** across scales and **0.55** across models, and a fused box scores the maximum of its cluster.
 
-<details>
-<summary><b>📋 Technology stack</b></summary>
+---
+
+## 📋 Technology stack
 
 | Area | Technology |
 |---|---|
@@ -171,7 +175,6 @@ Non-maximum suppression keeps the single best box and drops the rest. **WBF aver
 | Interface | Streamlit with a small JavaScript component for clickable boxes |
 | Runtime | Python, PyTorch (CUDA or CPU), Pillow, NumPy, OpenCV |
 
-</details>
 
 ---
 
@@ -208,7 +211,9 @@ python -m streamlit run app.py                     # opens http://localhost:8501
 
 Every number below is reproduced by a script in this repository. Accuracy is COCO-style mAP averaged over IoU 0.50 to 0.95.
 
-### 1 · The two checkpoints, as published
+---
+
+## 1 · The two checkpoints, as published
 
 | Model | mAP[50:95] | Parameters | File size |
 |---|:---:|:---:|:---:|
@@ -218,7 +223,9 @@ Every number below is reproduced by a script in this repository. Accuracy is COC
 
 <sub>Source: IndicDLP paper (Nath et al., 2025). YOLOv10x leads by 3.2 points; UED-mini pretraining accounts for about 2.7 of them.</sub>
 
-### 2 · Speed and volume on 100 *Jugantar* pages
+---
+
+## 2 · Speed and volume on 100 *Jugantar* pages
 
 | Pipeline | Regions / page | Classes / page | Mean conf. | Single pass | Multi-scale |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -232,7 +239,9 @@ The ensemble returned more regions than either single model on **every one** of 
 <img src="docs/figures/c2_regions_time.png" alt="Regions per page and inference time" width="88%">
 </div>
 
-### 3 · The detectors complement each other
+---
+
+## 3 · The detectors complement each other
 
 | Comparison | Agreement |
 |---|:---:|
@@ -243,7 +252,9 @@ The ensemble returned more regions than either single model on **every one** of 
 
 The two detectors agree on only 84 to 86 % of their boxes, so fusing them adds regions that only one of them finds.
 
-### 4 · Accuracy against human annotation
+---
+
+## 4 · Accuracy against human annotation
 
 Reference: the human-corrected Label Studio annotation of Batch 06; 50 even-numbered pages tune the fusion weights and the other 50 are held out for scoring.
 
@@ -264,8 +275,9 @@ The multi-scale boost lifts mAP[50:95] by 5.3 to 5.7 points, and fusing the two 
 > [!IMPORTANT]
 > **How the reference was made.** Annotators corrected pre-annotations produced by this same ensemble, so the reference boxes follow its output. The scores report each pipeline's agreement with the corrected reference.
 
-<details>
-<summary><b>Per-class AP[50:95] on the held-out pages</b></summary>
+---
+
+## 🎯 Per-class AP[50:95] on the held-out pages
 
 | Class | GT boxes | YOLOv10x | + boost | DocLayout | + boost | **Ensemble** |
 |---|---:|:---:|:---:|:---:|:---:|:---:|
@@ -279,10 +291,9 @@ DocLayout-YOLO leads on Subtitle, YOLOv10x on Caption, and the ensemble leads on
 
 <div align="center"><img src="docs/figures/c5_per_class.png" alt="Per-class AP for four pipelines" width="85%"></div>
 
-</details>
+---
 
-<details>
-<summary><b>Fusion-weight tuning</b></summary>
+## ⚖️ Fusion-weight tuning
 
 The weight of DocLayout-YOLO relative to YOLOv10x was varied on the 50 tuning pages. Equal weights score best, so the default stays.
 
@@ -292,7 +303,6 @@ The weight of DocLayout-YOLO relative to YOLOv10x was varied on the 50 tuning pa
 
 <div align="center"><img src="docs/figures/c6_weights.png" alt="Fusion weight tuning" width="55%"></div>
 
-</details>
 
 Reproduce with:
 
@@ -342,11 +352,12 @@ flowchart LR
 
 **Finding.** Fine-tuning did not beat the original checkpoint: 70.7 against 89.1 on pages it had not seen. Headline, Subtitle and BodyText stay close to the originals, and almost the whole gap is **Caption**, which has only 61 boxes in 100 pages (about 12 per fold), too few to preserve what the checkpoint already knew. The five folds scored 66.5, 76.5, 76.6, 68.9 and 73.2 (mean 72.3). The fine-tuned model is therefore not used in the application, and the final 90-page model is kept as `weights/yolov10x_batch06_cv_final.pt` (not committed).
 
-<details>
-<summary><b>Training curves of the final model</b></summary>
-<br>
+---
+
+## 📈 Training curves of the final model
+
 <div align="center"><img src="docs/figures/ft_results.png" alt="Training curves" width="90%"></div>
-</details>
+
 
 ---
 
@@ -388,8 +399,9 @@ pie showData
 | **Newspaper corpus** | 800 pages of *Jugantar*, 1 January to 25 April 1946, from the [National Digital Library of India](https://ndl.iitkgp.ac.in/), split into eight batches of 100. |
 | **This project** | **Batch 06**, 11 to 26 March 1946: 100 pages annotated in [Label Studio](https://labelstud.io/) with 4 classes and a transcription per region. |
 
-<details>
-<summary><b>The eight batches</b></summary>
+---
+
+## 🗂️ The eight batches
 
 | Batch | Intern | Issue dates (1946) |
 |:---:|---|---|
@@ -402,7 +414,6 @@ pie showData
 | 07 | Shreyosee Sen | 27 March – 10 April |
 | 08 | Sritama Kolay | 10–25 April |
 
-</details>
 
 ---
 

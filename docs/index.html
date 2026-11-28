@@ -202,6 +202,27 @@ input[type=range]{accent-color:var(--navy);cursor:pointer}
 .stat{cursor:pointer}
 #folds .fr2{cursor:pointer;border-radius:8px;padding:2px 8px;transition:background .2s}
 #folds .fr2:hover,#folds .fr2.sel{background:#e9eef6}
+
+.xpage{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 28px rgba(20,33,61,.16);cursor:crosshair;background:#222}
+.xview{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 28px rgba(20,33,61,.16);background:#222}
+.xw{position:absolute;left:0;top:0;width:1714px;height:2420px;transform-origin:0 0}
+.xw img{position:absolute;left:0;top:0;width:1714px;height:2420px;display:block;max-width:none}
+.eb{position:absolute;border:calc(2.2px / var(--z,1)) solid var(--bc);background:color-mix(in srgb,var(--bc) 14%,transparent);box-sizing:border-box}
+.eb.sel{background:color-mix(in srgb,var(--bc) 38%,transparent);border-width:calc(4.5px / var(--z,1))}
+.eb.lo{display:none}
+.xw.h0 .f0,.xw.h1 .f1,.xw.h2 .f2,.xw.h3 .f3,.xw.h4 .f4,.xw.h5 .f5,.xw.h6 .f6{display:none}
+#xlens{position:absolute;border:2px solid #fff;outline:2px solid var(--navy);background:rgba(255,255,255,.10);box-shadow:0 0 0 9999px rgba(20,33,61,.38);pointer-events:none}
+#xbadge{position:absolute;left:12px;top:12px;background:rgba(20,33,61,.88);color:#fff;font:600 20px var(--body);padding:6px 14px;border-radius:6px}
+#xinfo{position:absolute;left:12px;bottom:12px;right:12px;background:rgba(255,255,255,.95);border-radius:6px;padding:8px 14px;font:500 21px var(--body);color:var(--ink);min-height:40px;border-left:6px solid var(--navy)}
+.xc{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font:500 19px var(--body);color:var(--tx);cursor:pointer;transition:all .2s}
+.xc i{width:14px;height:14px;border-radius:3px;display:inline-block;background:var(--bc)}
+.xc.off{opacity:.4;text-decoration:line-through}
+.xc:hover{border-color:var(--navy)}
+.xrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:21px;color:var(--tx)}
+.xrow button.zb{width:34px;height:34px;border:1.5px solid var(--navy);border-radius:6px;background:#fff;color:var(--navy);font:600 22px var(--body);cursor:pointer;padding:0}
+.xrow button.zb:hover{background:var(--navy);color:#fff}
+.cb{padding:6px 16px;border:1.5px solid var(--navy);border-radius:6px;background:#fff;color:var(--navy);font:500 20px var(--body);cursor:pointer}
+.cb:hover{background:var(--navy);color:#fff}
 @media print{.slide{position:relative;opacity:1!important;visibility:visible!important}}
 </style>
 </head>
@@ -304,12 +325,19 @@ input[type=range]{accent-color:var(--navy);cursor:pointer}
   </div>
 </section>
 
-<!-- 10 OVERLAY -->
-<section class="slide" id="s10" data-title="Ensemble output" data-notes="Left: the scan. Right: the ensemble's output on the densest page, 157 regions at confidence of at least 0.5. Below, a close-up of one band.">
-  <div class="eyebrow rise">6 · Result</div><h2 class="rise" style="--i:1">The ensemble on the densest page: <span class="hl">157 regions</span></h2>
-  <div class="row" style="gap:36px;align-items:center">
-    <div class="rise" style="--i:2;flex:1.5"><div class="kbw"><img src="assets/overlay.jpg" alt="Scan and ensemble regions" style="width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.5)"></div></div>
-    <div class="rise" style="--i:4;flex:1"><div class="kbw"><img src="assets/crop.jpg" alt="Close-up band" style="width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.5)"></div><p class="mut" style="font-size:24px;margin-top:14px">Close-up of one band. Red: headlines, orange: sub-headlines and advertisements, blue: paragraphs, green: figures.</p></div>
+<!-- 10 EXPLORER -->
+<section class="slide" id="s10" data-title="Ensemble on a dense page" data-notes="The densest page of Batch 06: the ensemble returns 157 regions. Move the pointer over the page: the lens marks the area, and the large viewer on the right magnifies it with the detections drawn sharp. The readout names the region under the lens centre. Scroll or use the slider to change the magnification, click the page to pin the lens, drag the confidence slider to see how many regions survive each threshold, and use the chips to hide classes.">
+  <div class="eyebrow rise">6 · Result</div><h2 class="rise" style="--i:1;margin-bottom:22px">The ensemble on the densest page: <span class="hl">157 regions</span></h2>
+  <div class="row" style="gap:34px;align-items:flex-start">
+    <div class="rise" style="--i:2;flex:none">
+      <div id="xp" class="xpage" style="width:496px;height:700px"><div class="xw" id="xwl"></div><div id="xlens"></div></div>
+      <div class="mut" style="font-size:19px;margin-top:8px;width:496px">Move over the page to magnify. Click to pin the lens.</div>
+    </div>
+    <div class="rise" style="--i:3;flex:1">
+      <div id="xv" class="xview" style="width:1040px;height:560px"><div class="xw" id="xwv"></div><div id="xbadge">×4.8</div><div id="xinfo">Hover over the page</div></div>
+      <div class="xrow" id="xchips"></div>
+      <div class="xrow"><button class="zb" id="xzm">−</button><input type="range" id="xz" min="0.8" max="2.6" step="0.05" value="1.6" style="width:200px"><button class="zb" id="xzp">+</button><span class="mut">Magnification <b id="xm" style="color:var(--ink)"></b></span><span style="margin-left:18px" class="mut">Confidence ≥ <b id="xcv" style="color:var(--ink)">0.50</b></span><input type="range" id="xc" min="0.05" max="0.95" step="0.05" value="0.5" style="width:180px"><b id="xn" style="color:var(--cy)"></b></div>
+    </div>
   </div>
 </section>
 
@@ -478,6 +506,7 @@ input[type=range]{accent-color:var(--navy);cursor:pointer}
 → / Space / PageDown ........ next step or slide<br>← / PageUp ................. previous step or slide<br>↓ / ↑ ...................... next / previous slide<br>Home / End ................. first / last slide<br>R replay slide · L laser pointer · S slide navigator · P autoplay · F fullscreen · O overview · N speaker notes · B blank · ? this help<br>Links: underlined text opens a website; arrows (→) jump to another slide. Touch: swipe left / right · Click right/left edge to step</div></div>
 <div id="blank"></div>
 <script src="assets/page4_regions.js"></script>
+<script src="assets/page4_ens.js"></script>
 <script>
 /* ============ data (all figures from the report) ============ */
 const AGENDA=[["1","Motivation","Why Bengali newspapers are hard"],["2","Objectives","Five goals"],["3","Data","800 pages · 8 interns"],["4","Background","What was read first"],["5","Methodology","Flow, architecture, fusion"],["6","Results","Live demo and the ensemble"],["7","Analysis","Models, speed, agreement"],["8","Evaluation","Human labels · fine-tuning"]];
@@ -633,22 +662,31 @@ B.s9=()=>{setTimeout(()=>{if(slides[cur].id==='s9')runDemo()},500)};
 /* WBF animation */
 B.s11=()=>{
   const A={x:150,y:150,w:520,h:150,c:.71},Bx={x:205,y:178,w:520,h:155,c:.64};
-  const sv=$('#wbf');
-  sv.innerHTML=`<rect x="1" y="1" width="898" height="468" rx="12" fill="#ffffff" stroke="#d9dce3"/>
+  const sv=$('#wbf');sv.setAttribute('class','loop');
+  sv.innerHTML=`<style>
+  .gA,.gB,.gF{transform-box:fill-box;transform-origin:center}
+  .loop .gA{animation:wA 7s ease-in-out infinite}.loop .gB{animation:wB 7s ease-in-out infinite}.loop .gF{animation:wF 7s ease-in-out infinite}
+  @keyframes wA{0%,10%{opacity:0;transform:translateX(-40px)}22%,55%{opacity:1;transform:none}68%,92%{opacity:.45}100%{opacity:0}}
+  @keyframes wB{0%,22%{opacity:0;transform:translateX(40px)}34%,55%{opacity:1;transform:none}68%,92%{opacity:.45}100%{opacity:0}}
+  @keyframes wF{0%,52%{opacity:0;transform:scale(1.2)}68%,92%{opacity:1;transform:none}100%{opacity:0}}
+  </style>
+  <rect x="1" y="1" width="898" height="468" rx="12" fill="#ffffff" stroke="#d9dce3"/>
   <text x="30" y="44" fill="#667085" font-family="Inter,sans-serif" font-size="22">Same headline, two detectors</text>
-  <rect x="${A.x}" y="${A.y}" width="${A.w}" height="${A.h}" rx="4" fill="rgba(29,111,165,.10)" stroke="#1d6fa5" stroke-width="4" style="animation:fadeIn .8s .2s both"/>
-  <text x="${A.x}" y="${A.y-12}" fill="#1d6fa5" font-size="22" font-family="Inter,sans-serif" style="animation:fadeIn .8s .2s both">YOLOv10x · conf 0.71</text>
-  <rect x="${Bx.x}" y="${Bx.y}" width="${Bx.w}" height="${Bx.h}" rx="4" fill="rgba(192,122,12,.10)" stroke="#c07a0c" stroke-width="4" style="animation:fadeIn .8s .6s both"/>
-  <text x="${Bx.x}" y="${Bx.y+Bx.h+30}" fill="#c07a0c" font-size="22" font-family="Inter,sans-serif" style="animation:fadeIn .8s .6s both">DocLayout-YOLO · conf 0.64</text>
-  <rect id="wf" rx="4" fill="rgba(35,120,94,.20)" stroke="#23785e" stroke-width="5" style="animation:fadeIn .8s 1.2s both"/>
-  <text id="wft" font-size="26" font-weight="600" fill="#14213d" font-family="Source Serif 4,serif" style="animation:fadeIn .8s 1.2s both">fused box</text>`;
-  $('#wbfc').innerHTML=`<div style="font-size:24px;color:var(--tx)">DocLayout-YOLO weight <b id="wv" style="color:var(--am)">1.0</b> <span class="mut">(YOLOv10x = 1.0). Drag the slider to see the fused box move.</span></div><input id="wr" type="range" min="0.2" max="3" step="0.1" value="1" style="width:100%;margin-top:8px"><div id="wro" class="mut" style="font-size:22px;margin-top:2px"></div>`;
+  <g class="gA"><rect x="${A.x}" y="${A.y}" width="${A.w}" height="${A.h}" rx="4" fill="rgba(29,111,165,.10)" stroke="#1d6fa5" stroke-width="4"/>
+  <text x="${A.x}" y="${A.y-12}" fill="#1d6fa5" font-size="22" font-family="Inter,sans-serif">YOLOv10x · conf 0.71</text></g>
+  <g class="gB"><rect x="${Bx.x}" y="${Bx.y}" width="${Bx.w}" height="${Bx.h}" rx="4" fill="rgba(192,122,12,.10)" stroke="#c07a0c" stroke-width="4"/>
+  <text x="${Bx.x}" y="${Bx.y+Bx.h+30}" fill="#c07a0c" font-size="22" font-family="Inter,sans-serif">DocLayout-YOLO · conf 0.64</text></g>
+  <g class="gF"><rect id="wf" rx="4" fill="rgba(35,120,94,.20)" stroke="#23785e" stroke-width="5"/>
+  <text id="wft" font-size="26" font-weight="600" fill="#14213d" font-family="Source Serif 4,serif">fused box</text></g>`;
+  $('#wbfc').innerHTML=`<div style="font-size:24px;color:var(--tx)">DocLayout-YOLO weight <b id="wv" style="color:var(--am)">1.0</b> <span class="mut">(YOLOv10x = 1.0). Drag the slider to move the fused box.</span> <button class="cb" id="wrp" style="margin-left:10px">↻ Replay animation</button></div><input id="wr" type="range" min="0.2" max="3" step="0.1" value="1" style="width:100%;margin-top:8px"><div id="wro" class="mut" style="font-size:22px;margin-top:2px"></div>`;
   const upd=()=>{const w=+$('#wr').value;$('#wv').textContent=w.toFixed(1);const a=A.c,b=w*Bx.c,t=a+b;
     const x1=(a*A.x+b*Bx.x)/t,y1=(a*A.y+b*Bx.y)/t,x2=(a*(A.x+A.w)+b*(Bx.x+Bx.w))/t,y2=(a*(A.y+A.h)+b*(Bx.y+Bx.h))/t;
     const f=$('#wf');f.setAttribute('x',x1);f.setAttribute('y',y1);f.setAttribute('width',x2-x1);f.setAttribute('height',y2-y1);
     const tx=$('#wft');tx.setAttribute('x',x1+14);tx.setAttribute('y',(y1+y2)/2+9);
     $('#wro').textContent='Fused box: x '+x1.toFixed(0)+'–'+x2.toFixed(0)+', y '+y1.toFixed(0)+'–'+y2.toFixed(0)+' · score = max(0.71, 0.64) = 0.71'};
-  $('#wr').addEventListener('input',upd);upd();
+  $('#wr').addEventListener('input',()=>{sv.setAttribute('class','');upd()});
+  $('#wrp').onclick=()=>{sv.setAttribute('class','');void sv.getBoundingClientRect();sv.setAttribute('class','loop')};
+  upd();
 };
 B.s12=()=>bars($('#pub'),[{l:'YOLOv10x (UED-mini)',v:57.7,c1:'#1d6fa5'},{l:'YOLOv10x (no UED-mini)',v:55.0,c1:'#8c97ab',c2:'#8c97ab'},{l:'DocLayout-YOLO',v:54.5,c1:'#c07a0c',c2:'#c07a0c'}],{max:65,lw:430});
 B.s13=()=>{
@@ -795,14 +833,54 @@ function enter(id){
   (B[id]||(()=>{}))();
   slides[cur].querySelectorAll('[data-count]').forEach(countUp);
 }
-function leave(i){demoT++;pipeTok++;}
+function leave(i){demoT++;pipeTok++;window.xTok=(window.xTok||0)+1;}
 
 
 
 /* ---- extra interactivity ---- */
+window.xTok=0;
+B.s10=()=>{
+  const my=++xTok,E=ENS,DL=700/E.h,VW=1040,VH=560;
+  const FN=['Headlines','Sub-headlines','Advertisements','Paragraphs','Figures','Page furniture','Other text'];
+  const FC=['#c1121f','#e36414','#f18f01','#1f4e79','#6a994e','#7b2cbf','#555555'];
+  let Z=1.6,cx=850,cy=200,pinned=false,tourOn=true,thr=0.5;const hid=new Set();let rt=0;
+  const mk=(host,z)=>{host.style.setProperty('--z',z);host.innerHTML='<img src="assets/page4_hi.jpg" alt="">'+E.b.map((b,i)=>`<div class="eb f${b[0]}" style="--bc:${FC[b[0]]};left:${b[1]}px;top:${b[2]}px;width:${b[3]-b[1]}px;height:${b[4]-b[2]}px"></div>`).join('')};
+  const wl=$('#xwl'),wv=$('#xwv'),lens=$('#xlens');mk(wl,DL);wl.style.transform=`scale(${DL})`;mk(wv,Z);
+  const bl=[...wl.querySelectorAll('.eb')],bv=[...wv.querySelectorAll('.eb')];
+  $('#xchips').innerHTML=FN.map((n,i)=>`<span class="xc" data-f="${i}" style="--bc:${FC[i]}"><i></i>${n}</span>`).join('');
+  document.querySelectorAll('#xchips .xc').forEach(c=>c.onclick=()=>{const f=+c.dataset.f;if(hid.has(f)){hid.delete(f);c.classList.remove('off')}else{hid.add(f);c.classList.add('off')}[wl,wv].forEach(w=>w.classList.toggle('h'+f,hid.has(f)));upd()});
+  function vis(i){return E.b[i][5]>=thr&&!hid.has(E.b[i][0])}
+  function upd(){
+    const hw=VW/Z/2,hh=VH/Z/2;cx=Math.max(hw,Math.min(E.w-hw,cx));cy=Math.max(hh,Math.min(E.h-hh,cy));
+    lens.style.left=((cx-hw)*DL)+'px';lens.style.top=((cy-hh)*DL)+'px';lens.style.width=(2*hw*DL)+'px';lens.style.height=(2*hh*DL)+'px';
+    wv.style.transform=`translate(${VW/2-cx*Z}px,${VH/2-cy*Z}px) scale(${Z})`;wv.style.setProperty('--z',Z);
+    let best=-1,ba=1e18,n=0;
+    E.b.forEach((b,i)=>{const v=E.b[i][5]>=thr;bl[i].classList.toggle('lo',!v);bv[i].classList.toggle('lo',!v);if(vis(i)){n++;if(cx>=b[1]&&cx<=b[3]&&cy>=b[2]&&cy<=b[4]){const a=(b[3]-b[1])*(b[4]-b[2]);if(a<ba){ba=a;best=i}}}});
+    bv.forEach((e,i)=>e.classList.toggle('sel',i===best));bl.forEach((e,i)=>e.classList.toggle('sel',i===best));
+    $('#xm').textContent=(Z/DL).toFixed(1)+'×';$('#xbadge').textContent='×'+(Z/DL).toFixed(1);
+    $('#xn').textContent=n+' of '+E.b.length+' regions shown';$('#xcv').textContent=thr.toFixed(2);
+    const inf=$('#xinfo');
+    if(best>=0){const b=E.b[best];inf.style.borderLeftColor=FC[b[0]];inf.innerHTML='<b>'+b[6]+'</b> · confidence '+b[5].toFixed(2)+' · box x '+Math.round(b[1])+'–'+Math.round(b[3])+', y '+Math.round(b[2])+'–'+Math.round(b[4])}
+    else inf.innerHTML=pinned?'Lens pinned. Click the page to release.':'No region under the centre of the lens';
+  }
+  const pg=$('#xp');
+  const mv=e=>{const r=pg.getBoundingClientRect();cx=(e.clientX-r.left)/r.width*E.w;cy=(e.clientY-r.top)/r.height*E.h;upd()};
+  pg.onmouseenter=()=>{tourOn=false;clearTimeout(rt)};
+  pg.onmousemove=e=>{tourOn=false;clearTimeout(rt);if(!pinned)mv(e)};
+  pg.onmouseleave=()=>{clearTimeout(rt);if(!pinned)rt=setTimeout(()=>{WP[seg]=[cx,cy];t0=performance.now();tourOn=true},2500)};
+  pg.onclick=e=>{e.stopPropagation();pinned=!pinned;if(!pinned)mv(e);else upd()};
+  const setZ=z=>{Z=Math.max(.8,Math.min(2.6,z));$('#xz').value=Z;upd()};
+  const wheel=e=>{e.preventDefault();setZ(Z*(e.deltaY<0?1.1:1/1.1))};
+  pg.addEventListener('wheel',wheel,{passive:false});$('#xv').addEventListener('wheel',wheel,{passive:false});
+  $('#xz').oninput=e=>setZ(+e.target.value);$('#xzm').onclick=()=>setZ(Z/1.2);$('#xzp').onclick=()=>setZ(Z*1.2);
+  $('#xc').oninput=e=>{thr=+e.target.value;upd()};
+  const WP=[[850,190],[250,520],[1480,780],[820,1350],[1000,2060],[250,1500]];let seg=0,t0=performance.now();
+  (function tour(now){if(my!==xTok)return;requestAnimationFrame(tour);if(!tourOn||pinned)return;
+    const u=(now-t0)/3800;if(u>=1){seg=(seg+1)%WP.length;t0=now;return}
+    const a=WP[seg],b=WP[(seg+1)%WP.length],k=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;cx=a[0]+(b[0]-a[0])*k;cy=a[1]+(b[1]-a[1])*k;upd()})(performance.now());
+  upd();
+};
 (function(){
-  const s10=B.s10;B.s10=()=>{s10();document.querySelectorAll('.kbw').forEach(w=>{if(w.dataset.z)return;w.dataset.z=1;const im=w.querySelector('img');w.addEventListener('mousemove',e=>{const r=w.getBoundingClientRect();im.style.transformOrigin=((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%'})});
-    if(!$('#zh')){const h=document.createElement('p');h.id='zh';h.className='mut rise';h.style.cssText='--i:6;font-size:22px;margin-top:10px';h.textContent='Hover over a picture to zoom in.';slides.find(x=>x.id==='s10').appendChild(h);h.style.position='absolute';h.style.left='148px';h.style.bottom='48px'}};
   const s18=B.s18,FV=[66.5,76.5,76.6,68.9,73.2];
   B.s18=()=>{s18();const host=$('#folds');const rows=[...host.children].filter(d=>d.style.gridTemplateColumns);rows.forEach((r,i)=>{r.classList.add('fr2');r.onclick=()=>{rows.forEach(x=>x.classList.remove('sel'));r.classList.add('sel');const o=$('#foldread');o.innerHTML=i<5?'<b>Fold '+i+'</b>: 20 unseen test pages, 70 train, 10 select the checkpoint. mAP[50:95] on its test pages: <b style="color:var(--cy)">'+FV[i]+'</b>':'<b>Final model</b>: trained on 90 pages (the same 10 pages select the checkpoint), saved as <code>yolov10x_batch06_cv_final.pt</code>.'}});
     if(!$('#foldread'))host.insertAdjacentHTML('beforeend','<div id="foldread" class="mut" style="font-size:24px;margin-top:10px;min-height:40px">Click a fold to see its score.</div>')};
