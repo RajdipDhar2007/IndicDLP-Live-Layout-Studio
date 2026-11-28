@@ -132,6 +132,7 @@ tr.rw{opacity:0}
 .caret:after{content:"▍";color:var(--cy);animation:blink 1s steps(1) infinite;margin-left:2px}
 @keyframes blink{50%{opacity:0}}
 @keyframes rgi{from{opacity:0}to{opacity:1}}
+@keyframes lz{from{left:0}to{left:calc(100% - 4px)}}
 @keyframes sc1{0%{top:0}100%{top:100%}}
 
 a.lk{color:var(--cy);text-decoration:none;border-bottom:1.5px solid rgba(29,111,165,.35);transition:color .2s,border-color .2s;cursor:pointer}
@@ -169,6 +170,38 @@ body:not(.nav-open) #navopen{opacity:1;pointer-events:auto}
 body.nav-open #hud{left:300px}
 #s24 h2:after{display:none}
 h1.tt{font-size:76px;line-height:1.12}
+
+#wfly{position:absolute;z-index:6;border:2px solid var(--c,#1d6fa5);box-shadow:0 10px 30px rgba(20,33,61,.3);transition:left .9s cubic-bezier(.3,.7,.2,1),top .9s cubic-bezier(.3,.7,.2,1),width .9s cubic-bezier(.3,.7,.2,1),height .9s cubic-bezier(.3,.7,.2,1),background-size .9s cubic-bezier(.3,.7,.2,1),background-position .9s cubic-bezier(.3,.7,.2,1),opacity .4s;border-radius:3px;background-color:#fff;background-repeat:no-repeat;overflow:hidden}
+#wfly.out{opacity:0}
+.wlaser{position:absolute;top:0;bottom:0;width:4px;left:0;background:var(--cy);box-shadow:0 0 16px 6px rgba(29,111,165,.5)}
+.wcard{padding:16px 26px}
+.wl{font:600 19px var(--body);letter-spacing:.1em;color:var(--mut);margin-bottom:8px;display:flex;justify-content:space-between}
+.wl em{font-style:normal;color:var(--cy);letter-spacing:.04em}
+#wocr{white-space:pre-line;font-size:28px;line-height:1.35;min-height:100px}
+#wen{font:500 29px/1.35 var(--head);color:var(--ink);min-height:74px}
+.rg.dim{opacity:.4}
+.rg.hot{opacity:1;border-width:4px;box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 28%,transparent);z-index:3;animation:hotp 1s ease-in-out infinite}
+@keyframes hotp{50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--c) 10%,transparent)}}
+.rg.ok{opacity:.9}
+.rg.pick{cursor:pointer;border-style:dashed}
+#wsteps{display:flex;gap:10px}
+#wsteps span{padding:7px 16px;border:1px solid var(--line);border-radius:999px;font:500 20px var(--body);color:var(--mut);background:#fff;transition:all .4s}
+#wsteps span.on{border-color:var(--cy);color:var(--cy);box-shadow:0 0 0 4px rgba(29,111,165,.12)}
+#wsteps span.done{background:var(--gr);border-color:var(--gr);color:#fff}
+#wctl{display:flex;align-items:center;gap:10px}
+#wctl button.cb{padding:8px 18px;border:1.5px solid var(--navy);border-radius:6px;background:#fff;color:var(--navy);font:500 20px var(--body);cursor:pointer}
+#wctl button.cb:hover{background:var(--navy);color:#fff}
+.wd{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:#fff;cursor:pointer;transition:all .3s;padding:0}
+.wd.cur{border-color:var(--cy);background:var(--cy);transform:scale(1.25)}
+.wd.done{background:var(--gr);border-color:var(--gr)}
+#wcnt b{color:var(--ink)}
+input[type=range]{accent-color:var(--navy);cursor:pointer}
+.slide.active .kbw:hover img{animation:none;transform:scale(2.4);cursor:zoom-in}
+.kbw{cursor:zoom-in}
+#laser{position:fixed;width:18px;height:18px;margin:-9px;border-radius:50%;background:rgba(220,38,38,.9);box-shadow:0 0 18px 6px rgba(220,38,38,.45);pointer-events:none;z-index:50;display:none}
+.stat{cursor:pointer}
+#folds .fr2{cursor:pointer;border-radius:8px;padding:2px 8px;transition:background .2s}
+#folds .fr2:hover,#folds .fr2.sel{background:#e9eef6}
 @media print{.slide{position:relative;opacity:1!important;visibility:visible!important}}
 </style>
 </head>
@@ -251,39 +284,23 @@ h1.tt{font-size:76px;line-height:1.12}
   <div id="arch" style="position:relative;height:700px"></div>
 </section>
 
-<!-- 9 DEMO -->
-<section class="slide" id="s9" data-title="Live demo" data-notes="This is page 4 of Jugantar, 23 March 1946. The cyan line scans the page and each region appears with its class colour. Boxes shown are the human-checked annotation: 125 regions. Press Space to replay.">
-  <div class="row" style="gap:70px;height:100%">
-    <div style="flex:none;width:620px">
-      <div class="pagebox" id="pg" style="width:620px;height:875px;margin-top:-6px"><img src="assets/page4.jpg" alt="Jugantar page 4"><div class="scan" id="scan"></div></div>
-    </div>
-    <div style="flex:1;padding-top:6px">
-      <div class="eyebrow rise">6 · Result</div><h2 class="rise" style="--i:1;font-size:58px">Detection, region by region</h2>
-      <div class="legend rise" style="--i:2"><span><i class="sw" style="background:var(--H)"></i>Headline</span><span><i class="sw" style="background:var(--S)"></i>Subtitle</span><span><i class="sw" style="background:var(--B)"></i>BodyText</span></div>
-      <div class="grid g3" style="gap:18px">
-        <div class="card stat rise" style="--i:3"><div class="n rd" id="cH">0</div><div class="l">headlines</div></div>
-        <div class="card stat rise" style="--i:4"><div class="n am" id="cS">0</div><div class="l">subtitles</div></div>
-        <div class="card stat rise" style="--i:5"><div class="n hl" id="cB">0</div><div class="l">text blocks</div></div>
-      </div>
-      <div class="card rise" style="--i:6;margin-top:24px"><div class="mut" style="font:500 22px var(--mono);margin-bottom:8px">GEMINI OCR · HEADLINE</div><div class="ocr" id="ocr"></div></div>
-      <p class="mut rise" style="--i:7;margin-top:22px;font-size:25px">Page 4, <i>Jugantar</i>, 23 March 1946 · 125 human-checked regions. Press <span class="kbd">Space</span> to replay the scan.</p><div class="linkrow rise" style="--i:8;margin-top:14px"><a class="chip" data-goto="s9b" href="#">OCR and translation →</a><a class="chip" data-goto="s10" href="#">Ensemble output →</a></div>
-    </div>
-  </div>
-</section>
 
-<!-- 9b PIPELINE -->
-<section class="slide" id="s9b" data-title="Region to English" data-notes="Each detected region is cropped and sent to Gemini, which returns the Bengali text; a second call translates it to English. Regions are processed in XY-cut reading order. The four headlines are real regions from page 4, shown with their English translation.">
-  <div class="eyebrow rise">6 · Result</div><h2 class="rise" style="--i:1">From region to English text</h2>
-  <div class="row" style="gap:56px">
-    <div class="pipe" style="flex:1.5">
-      <div class="card rise" style="--i:2"><div class="mut" style="font:600 20px var(--body);letter-spacing:.1em;margin-bottom:10px">1 · DETECTED REGION</div><div style="display:flex;gap:18px;align-items:center"><span class="chip" id="pcls" style="border-color:var(--H);color:var(--H)">Headline</span><span class="mut" style="font-size:25px" id="pidx">region 1 of 4</span></div></div>
-      <div class="arrow"><i></i></div>
-      <div class="card rise" style="--i:3"><div class="mut" style="font:600 20px var(--body);letter-spacing:.1em;margin-bottom:10px">2 · GEMINI OCR · BENGALI</div><div class="ocr" id="pbn" style="min-height:52px"></div></div>
-      <div class="arrow"><i></i></div>
-      <div class="card rise" style="--i:4"><div class="mut" style="font:600 20px var(--body);letter-spacing:.1em;margin-bottom:10px">3 · ENGLISH TRANSLATION</div><div id="pen" style="font:500 34px var(--head);color:var(--ink);min-height:52px"></div></div>
+
+<!-- 9b LIVE WALKTHROUGH -->
+<section class="slide" id="s9b" data-title="Live walkthrough" data-notes="A real page of Jugantar, 23 March 1946. First every region is annotated one by one (the counters track headlines, subtitles and text blocks). Then eight regions are processed in turn: the region is cut out of the page, Gemini reads the Bengali text, and a second call translates it into English. Click any dashed box on the page, or a dot below, to jump to that region. Use the buttons to pause, restart or skip.">
+  <div class="row" style="gap:56px;height:100%">
+    <div style="flex:none;width:540px">
+      <div class="pagebox" id="wpg" style="width:540px;height:762px;margin-top:-10px"><img src="assets/page4.jpg" alt="Jugantar page 4"><div class="scan" id="wscan"></div></div>
+      <div id="wcnt" class="legend" style="margin:10px 0 0;font-size:20px;gap:14px;white-space:nowrap"><span><i class="sw" style="background:var(--H)"></i>Headline <b id="wH">0</b></span><span><i class="sw" style="background:var(--S)"></i>Subtitle <b id="wS">0</b></span><span><i class="sw" style="background:var(--B)"></i>BodyText <b id="wB">0</b></span><span class="mut" id="wmsg"></span></div>
     </div>
-    <div class="olist rise" style="--i:5;flex:1"><div class="mut" style="font:600 20px var(--body);letter-spacing:.1em;margin-bottom:16px">READING ORDER (XY-CUT)</div><div id="plist"></div>
-      <p class="mut" style="font-size:22px;margin-top:20px">Four real headlines from page 4 of Jugantar, read and translated region by region.</p><div style="margin-top:18px"><a class="chip" data-goto="s9" href="#">← Back to the detection demo</a></div></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:12px">
+      <div><div class="eyebrow rise">6 · Live walkthrough</div><h2 class="rise" style="--i:1;font-size:48px;margin-bottom:6px">Annotate, cut out, read, translate</h2></div>
+      <div id="wsteps" class="rise" style="--i:2"><span>Annotate</span><span>Cut out</span><span>OCR</span><span>Translate</span></div>
+      <div class="card wcard rise" style="--i:3"><div class="wl"><span>1 · CUTOUT</span><em id="wtag"></em></div><div id="wslot" style="height:150px;position:relative"></div></div>
+      <div class="card wcard rise" style="--i:4"><div class="wl"><span>2 · GEMINI OCR · BENGALI</span></div><div class="ocr" id="wocr"></div></div>
+      <div class="card wcard rise" style="--i:5"><div class="wl"><span>3 · ENGLISH TRANSLATION</span></div><div id="wen"></div></div>
+      <div id="wctl" class="rise" style="--i:6"><button class="cb" id="wb1">⟲ Restart</button><button class="cb" id="wb2">⏸ Pause</button><button class="cb" id="wb3">⏭ Next</button><span class="mut" style="margin:0 6px 0 14px;font-size:20px">Region</span><span id="wdots" style="display:flex;gap:10px"></span></div>
+    </div>
   </div>
 </section>
 
@@ -300,7 +317,7 @@ h1.tt{font-size:76px;line-height:1.12}
 <section class="slide" id="s11" data-title="Fusion" data-notes="NMS throws away the weaker overlapping box. Weighted Boxes Fusion averages same-class boxes weighted by confidence, so the fused box uses information from both detectors. IoU thresholds: 0.60 across scales, 0.55 across models.">
   <div class="eyebrow rise">5 · Methodology</div><h2 class="rise" style="--i:1">Fusion: average the boxes, don’t discard them</h2>
   <div class="row" style="gap:60px;align-items:center">
-    <div style="flex:1.2"><svg id="wbf" viewBox="0 0 900 560" width="900" height="560"></svg></div>
+    <div style="flex:1.2"><svg id="wbf" viewBox="0 0 900 470" width="900" height="470"></svg><div id="wbfc" style="margin-top:12px"></div></div>
     <div style="flex:1;display:flex;flex-direction:column;gap:22px">
       <div class="card rise" style="--i:2"><h3 class="am">Non-maximum suppression</h3><p>Keeps the highest-confidence box and drops the rest.</p></div>
       <div class="card rise" style="--i:3"><h3 class="gr">Weighted Boxes Fusion</h3><p>Averages the coordinates of overlapping same-class boxes, weighted by confidence.</p></div>
@@ -454,11 +471,11 @@ h1.tt{font-size:76px;line-height:1.12}
 
 </div></div>
 
-<div id="hud"><button onclick="go(-1)">◀</button><button onclick="go(1)">▶</button><button onclick="toggleNav()">navigator</button><button onclick="toggle('ov')">overview</button><button onclick="toggleNotes()">notes</button><button onclick="fs()">fullscreen</button><button id="apb" onclick="autoplay()">autoplay</button><button onclick="toggle('help')">?</button></div>
+<div id="hud"><button onclick="go(-1)">◀</button><button onclick="go(1)">▶</button><button onclick="toggleNav()">navigator</button><button onclick="replay()">replay</button><button onclick="toggleLaser()">laser</button><button onclick="toggle('ov')">overview</button><button onclick="toggleNotes()">notes</button><button onclick="fs()">fullscreen</button><button id="apb" onclick="autoplay()">autoplay</button><button onclick="toggle('help')">?</button></div>
 <div id="notes"></div>
 <div id="ov"><h3 style="margin-bottom:20px">Slide overview <span class="mut" style="font:400 16px var(--mono)">click to jump · O to close</span></h3><div id="ovg"></div></div>
 <div id="help"><h3>Keyboard</h3><div>
-→ / Space / PageDown ........ next step or slide<br>← / PageUp ................. previous step or slide<br>↓ / ↑ ...................... next / previous slide<br>Home / End ................. first / last slide<br>S slide navigator · P autoplay · F fullscreen · O overview · N speaker notes · B blank · ? this help<br>Links: underlined text opens a website; arrows (→) jump to another slide. Touch: swipe left / right · Click right/left edge to step</div></div>
+→ / Space / PageDown ........ next step or slide<br>← / PageUp ................. previous step or slide<br>↓ / ↑ ...................... next / previous slide<br>Home / End ................. first / last slide<br>R replay slide · L laser pointer · S slide navigator · P autoplay · F fullscreen · O overview · N speaker notes · B blank · ? this help<br>Links: underlined text opens a website; arrows (→) jump to another slide. Touch: swipe left / right · Click right/left edge to step</div></div>
 <div id="blank"></div>
 <script src="assets/page4_regions.js"></script>
 <script>
@@ -496,7 +513,7 @@ function go(d){
   if(d>0){const st=stepsOf(cur);if(step<st.length){setStep(step+1);stepHook();return}if(cur<slides.length-1)show(cur+1)}
   else{if(step>0){setStep(step-1);return}if(cur>0)show(cur-1,true)}
 }
-function stepHook(){if(slides[cur].id==='s9')runDemo()}
+function stepHook(){}
 function toggle(id){$('#'+id).classList.toggle('show')}
 let ap=null;function autoplay(){if(ap){clearInterval(ap);ap=null;$('#apb').textContent='autoplay'}else{$('#apb').textContent='pause';ap=setInterval(()=>{if(cur>=slides.length-1){autoplay();return}go(1)},7000)}}
 function toggleNotes(){$('#notes').classList.toggle('show')}
@@ -505,12 +522,12 @@ addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.target.tagName==='INPUT'){if(e.key==='Escape')e.target.blur();return}
   const k=e.key;
-  if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();k===' '&&slides[cur].id==='s9'?runDemo():go(1)}
+  if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();go(1)}
   else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(-1)}
   else if(k==='ArrowDown'){show(cur+1)}else if(k==='ArrowUp'){show(cur-1)}
   else if(k==='Home')show(0);else if(k==='End')show(slides.length-1);
   else if(k==='f'||k==='F')fs();else if(k==='o'||k==='O')toggle('ov');
-  else if(k==='n'||k==='N')toggleNotes();else if(k==='p'||k==='P')autoplay();else if(k==='s'||k==='S')toggleNav();else if(k==='b'||k==='B')toggle('blank');
+  else if(k==='n'||k==='N')toggleNotes();else if(k==='p'||k==='P')autoplay();else if(k==='s'||k==='S')toggleNav();else if(k==='r'||k==='R')replay();else if(k==='l'||k==='L')toggleLaser();else if(k==='b'||k==='B')toggle('blank');
   else if(k==='?')toggle('help');else if(k==='Escape'){['ov','help','blank'].forEach(i=>$('#'+i).classList.remove('show'))}
 });
 let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);
@@ -520,8 +537,8 @@ document.addEventListener('mousemove',()=>{const h=$('#hud');h.classList.add('sh
 
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-goto]');if(!a)return;e.preventDefault();const i=slides.findIndex(x=>x.id===a.dataset.goto);if(i>=0)show(i,i<cur);a.blur()},true);
 /* slide navigator */
-const NAVT={s1:'Title',s2:'Roadmap',s3:'The problem',s4:'Objectives',s5:'Data: 800 pages',s6:'Background survey',s7:'Project workflow',s8:'Architecture',s9:'Live detection demo',s9b:'Region to English',s10:'Ensemble on a dense page',s11:'Fusion explained',s12:'Published models',s13:'Speed and volume',s14:'Model agreement',s15:'Held-out accuracy',s16:'Per-class AP',s17:'Fusion weights',s18:'Cross-validation design',s19:'Fine-tuning results',s20:'Where the loss comes from',s21:'Transcription reference',s22:'Scope and boundaries',s23:'Conclusion and next steps',s23a:'Acknowledgements',s24:'Thank you'};
-const GRP={s1:'Opening',s2:'Opening',s3:'Motivation',s4:'Motivation',s5:'Data and background',s6:'Data and background',s7:'Methodology',s8:'Methodology',s9:'Results',s9b:'Results',s10:'Results',s11:'Results',s12:'Analysis',s13:'Analysis',s14:'Analysis',s15:'Evaluation',s16:'Evaluation',s17:'Evaluation',s18:'Fine-tuning',s19:'Fine-tuning',s20:'Fine-tuning',s21:'Text reference',s22:'Close',s23:'Close',s23a:'Close',s24:'Close'};
+const NAVT={s1:'Title',s2:'Roadmap',s3:'The problem',s4:'Objectives',s5:'Data: 800 pages',s6:'Background survey',s7:'Project workflow',s8:'Architecture',s9b:'Live walkthrough',s10:'Ensemble on a dense page',s11:'Fusion explained',s12:'Published models',s13:'Speed and volume',s14:'Model agreement',s15:'Held-out accuracy',s16:'Per-class AP',s17:'Fusion weights',s18:'Cross-validation design',s19:'Fine-tuning results',s20:'Where the loss comes from',s21:'Transcription reference',s22:'Scope and boundaries',s23:'Conclusion and next steps',s23a:'Acknowledgements',s24:'Thank you'};
+const GRP={s1:'Opening',s2:'Opening',s3:'Motivation',s4:'Motivation',s5:'Data and background',s6:'Data and background',s7:'Methodology',s8:'Methodology',s9b:'Results',s10:'Results',s11:'Results',s12:'Analysis',s13:'Analysis',s14:'Analysis',s15:'Evaluation',s16:'Evaluation',s17:'Evaluation',s18:'Fine-tuning',s19:'Fine-tuning',s20:'Fine-tuning',s21:'Text reference',s22:'Close',s23:'Close',s23a:'Close',s24:'Close'};
 slides.forEach(sl=>{if(NAVT[sl.id])sl.dataset.title=NAVT[sl.id]});
 (function(){let last='',h='';slides.forEach((sl,i)=>{const g=GRP[sl.id]||'';if(g!==last){h+='<div class="ng">'+g+'</div>';last=g}h+='<button class="ni" data-i="'+i+'"><b>'+(i+1)+'</b><span>'+sl.dataset.title+'</span></button>'});
   $('#nl').innerHTML=h;
@@ -549,7 +566,7 @@ function mk(h){const d=document.createElement('div');d.innerHTML=h;return d.firs
 
 /* ============ per-slide builders ============ */
 const B={};
-B.s2=()=>{const AG=['s3','s4','s5','s6','s7','s9','s12','s15'];$('#agenda').innerHTML=AGENDA.map((a,i)=>`<a class="card rise" data-goto="${AG[i]}" href="#" style="--i:${i+2}"><div class="hl" style="font:600 22px var(--mono)">PART ${a[0]}</div><h3 style="margin-top:12px">${a[1]}</h3><p class="mut" style="font-size:24px">${a[2]}</p></a>`).join('')};
+B.s2=()=>{const AG=['s3','s4','s5','s6','s7','s9b','s12','s15'];$('#agenda').innerHTML=AGENDA.map((a,i)=>`<a class="card rise" data-goto="${AG[i]}" href="#" style="--i:${i+2}"><div class="hl" style="font:600 22px var(--mono)">PART ${a[0]}</div><h3 style="margin-top:12px">${a[1]}</h3><p class="mut" style="font-size:24px">${a[2]}</p></a>`).join('')};
 B.s4=()=>{const h=$('#objs');h.innerHTML=OBJ.map((o,i)=>`<div class="card" data-step style="display:flex;gap:28px;align-items:center"><div class="grad" style="font:700 64px var(--head);width:70px">${i+1}</div><div><h3>${o[0]}</h3><p style="font-size:27px">${o[1]}</p></div></div>`).join('')};
 B.s5=()=>{$('#batches').innerHTML=BATCH.map((b,i)=>{const me=b[0]==='06';return `<div class="rise" style="--i:${i+2};display:grid;grid-template-columns:70px 280px 1fr;align-items:center;gap:18px;margin:12px 0"><div style="font:600 28px var(--mono);color:${me?'var(--am)':'var(--mut)'}">${b[0]}</div><div style="font-size:28px;${me?'font-weight:700;color:var(--ink)':''}">${b[1]}</div><div style="height:38px;border-radius:10px;background:${me?'var(--am)':'var(--navy)'};display:flex;align-items:center;padding-left:16px;font:500 21px var(--mono);color:${me?'#2a1a00':'#cfe0ff'};transform-origin:left;animation:grow 1s ${.4+i*.1}s both"> ${b[2]} 1946</div></div>`}).join('')};
 const st=document.createElement('style');st.textContent='@keyframes grow{from{transform:scaleX(0)}to{transform:none}}';document.head.appendChild(st);
@@ -583,7 +600,7 @@ B.s8=()=>{
   h+=`<div class="node c pop" style="--i:9;left:1560px;top:250px;width:210px;height:130px;margin-left:-130px;display:none"></div>`;
   const P=['M200,315 C245,315 245,165 290,165','M200,315 C245,315 245,455 290,455','M550,165 C600,165 600,315 640,315','M550,455 C600,455 600,315 640,315','M860,315 L950,315','M1180,315 C1225,315 1225,165 1270,165','M1180,315 C1225,315 1225,455 1270,455'];
   A.innerHTML=h+flowSvg(1700,700,P,[.7,.8,1.5,1.6,2.4,3.1,3.2]);
-  A.insertAdjacentHTML('beforeend',`<div class="row rise" style="--i:10;position:absolute;left:0;top:590px;gap:16px"><a class="chip ext" href="https://streamlit.io" target="_blank" rel="noopener">Streamlit UI</a><a class="chip" data-goto="s9" href="#">See it live →</a><span class="chip">Exports: PNG · JSON · COCO · PAGE-XML · HTML · text</span><span class="chip">EN / বাংলা interface</span></div>`);
+  A.insertAdjacentHTML('beforeend',`<div class="row rise" style="--i:10;position:absolute;left:0;top:590px;gap:16px"><a class="chip ext" href="https://streamlit.io" target="_blank" rel="noopener">Streamlit UI</a><a class="chip" data-goto="s9b" href="#">See it live →</a><span class="chip">Exports: PNG · JSON · COCO · PAGE-XML · HTML · text</span><span class="chip">EN / বাংলা interface</span></div>`);
   A.style.width='1700px';
 };
 /* demo */
@@ -615,16 +632,23 @@ function typeHeads(my){
 B.s9=()=>{setTimeout(()=>{if(slides[cur].id==='s9')runDemo()},500)};
 /* WBF animation */
 B.s11=()=>{
-  const s=$('#wbf');
-  s.innerHTML=`<rect x="1" y="1" width="898" height="558" rx="20" fill="#ffffff" stroke="#d9dce3"/>
-  <text x="40" y="56" fill="#667085" font-family="Inter,sans-serif" font-size="24">same headline, two detectors</text>
-  <g style="animation:wA 7s ease-in-out infinite"><rect id="ba" x="150" y="170" width="520" height="150" rx="6" fill="rgba(29,111,165,.10)" stroke="#1d6fa5" stroke-width="5"/><text x="150" y="150" fill="#1d6fa5" font-size="26" font-family="Inter,sans-serif">YOLOv10x · 0.71</text></g>
-  <g style="animation:wB 7s ease-in-out infinite"><rect x="185" y="190" width="520" height="155" rx="6" fill="rgba(192,122,12,.12)" stroke="#c07a0c" stroke-width="5"/><text x="185" y="380" fill="#c07a0c" font-size="26" font-family="Inter,sans-serif">DocLayout-YOLO · 0.64</text></g>
-  <g style="animation:wF 7s ease-in-out infinite"><rect x="168" y="180" width="520" height="152" rx="6" fill="rgba(35,120,94,.18)" stroke="#23785e" stroke-width="6"/><text x="180" y="262" fill="#14213d" font-size="30" font-weight="600" font-family="Source Serif 4,serif">fused box</text></g>
-  <style>@keyframes wA{0%,12%{opacity:0;transform:translateX(-30px)}22%,52%{opacity:1;transform:none}70%,100%{opacity:0}}
-  @keyframes wB{0%,22%{opacity:0;transform:translateX(30px)}32%,52%{opacity:1;transform:none}70%,100%{opacity:0}}
-  @keyframes wF{0%,52%{opacity:0;transform:scale(1.15)}68%,92%{opacity:1;transform:none}100%{opacity:0}}</style>
-  <text x="40" y="500" fill="#2b3445" font-size="26" font-family="Inter,sans-serif">confidence-weighted average of the coordinates</text>`;
+  const A={x:150,y:150,w:520,h:150,c:.71},Bx={x:205,y:178,w:520,h:155,c:.64};
+  const sv=$('#wbf');
+  sv.innerHTML=`<rect x="1" y="1" width="898" height="468" rx="12" fill="#ffffff" stroke="#d9dce3"/>
+  <text x="30" y="44" fill="#667085" font-family="Inter,sans-serif" font-size="22">Same headline, two detectors</text>
+  <rect x="${A.x}" y="${A.y}" width="${A.w}" height="${A.h}" rx="4" fill="rgba(29,111,165,.10)" stroke="#1d6fa5" stroke-width="4" style="animation:fadeIn .8s .2s both"/>
+  <text x="${A.x}" y="${A.y-12}" fill="#1d6fa5" font-size="22" font-family="Inter,sans-serif" style="animation:fadeIn .8s .2s both">YOLOv10x · conf 0.71</text>
+  <rect x="${Bx.x}" y="${Bx.y}" width="${Bx.w}" height="${Bx.h}" rx="4" fill="rgba(192,122,12,.10)" stroke="#c07a0c" stroke-width="4" style="animation:fadeIn .8s .6s both"/>
+  <text x="${Bx.x}" y="${Bx.y+Bx.h+30}" fill="#c07a0c" font-size="22" font-family="Inter,sans-serif" style="animation:fadeIn .8s .6s both">DocLayout-YOLO · conf 0.64</text>
+  <rect id="wf" rx="4" fill="rgba(35,120,94,.20)" stroke="#23785e" stroke-width="5" style="animation:fadeIn .8s 1.2s both"/>
+  <text id="wft" font-size="26" font-weight="600" fill="#14213d" font-family="Source Serif 4,serif" style="animation:fadeIn .8s 1.2s both">fused box</text>`;
+  $('#wbfc').innerHTML=`<div style="font-size:24px;color:var(--tx)">DocLayout-YOLO weight <b id="wv" style="color:var(--am)">1.0</b> <span class="mut">(YOLOv10x = 1.0). Drag the slider to see the fused box move.</span></div><input id="wr" type="range" min="0.2" max="3" step="0.1" value="1" style="width:100%;margin-top:8px"><div id="wro" class="mut" style="font-size:22px;margin-top:2px"></div>`;
+  const upd=()=>{const w=+$('#wr').value;$('#wv').textContent=w.toFixed(1);const a=A.c,b=w*Bx.c,t=a+b;
+    const x1=(a*A.x+b*Bx.x)/t,y1=(a*A.y+b*Bx.y)/t,x2=(a*(A.x+A.w)+b*(Bx.x+Bx.w))/t,y2=(a*(A.y+A.h)+b*(Bx.y+Bx.h))/t;
+    const f=$('#wf');f.setAttribute('x',x1);f.setAttribute('y',y1);f.setAttribute('width',x2-x1);f.setAttribute('height',y2-y1);
+    const tx=$('#wft');tx.setAttribute('x',x1+14);tx.setAttribute('y',(y1+y2)/2+9);
+    $('#wro').textContent='Fused box: x '+x1.toFixed(0)+'–'+x2.toFixed(0)+', y '+y1.toFixed(0)+'–'+y2.toFixed(0)+' · score = max(0.71, 0.64) = 0.71'};
+  $('#wr').addEventListener('input',upd);upd();
 };
 B.s12=()=>bars($('#pub'),[{l:'YOLOv10x (UED-mini)',v:57.7,c1:'#1d6fa5'},{l:'YOLOv10x (no UED-mini)',v:55.0,c1:'#8c97ab',c2:'#8c97ab'},{l:'DocLayout-YOLO',v:54.5,c1:'#c07a0c',c2:'#c07a0c'}],{max:65,lw:430});
 B.s13=()=>{
@@ -682,33 +706,89 @@ B.s20=()=>{
 };
 B.s21=()=>bars($('#chars'),[{l:'BodyText',v:278.4,c1:'#1d6fa5'},{l:'Caption',v:73.7,c1:'#23785e',c2:'#23785e'},{l:'Headline',v:30.6,c1:'#a8323f',c2:'#a8323f'},{l:'Subtitle',v:28.2,c1:'#c07a0c',c2:'#c07a0c'}],{max:300,lw:170,delay:7});
 B.s22=()=>{$('#lim').innerHTML=LIM.map((l,i)=>`<div class="card rise" style="--i:${i+2}"><h3 class="am">${l[0]}</h3><p style="font-size:25px">${l[1]}</p></div>`).join('')};
-B.s23=()=>{queueMicrotask(()=>{const o=$('#l23');if(o)o.remove();$('#fut').insertAdjacentHTML('afterend','<div id="l23" class="linkrow rise" style="--i:12"><a class="chip" data-goto="s9" href="#">Live demo →</a><a class="chip" data-goto="s15" href="#">Evaluation →</a><a class="chip" data-goto="s19" href="#">Fine-tuning →</a><a class="chip ext" href="https://github.com/RajdipDhar2007/IndicDLP-Live-Layout-Studio" target="_blank" rel="noopener">Repository</a><a class="chip ext" href="https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf" target="_blank" rel="noopener">Full report (PDF)</a></div>')});
+B.s23=()=>{queueMicrotask(()=>{const o=$('#l23');if(o)o.remove();$('#fut').insertAdjacentHTML('afterend','<div id="l23" class="linkrow rise" style="--i:12"><a class="chip" data-goto="s9b" href="#">Live demo →</a><a class="chip" data-goto="s15" href="#">Evaluation →</a><a class="chip" data-goto="s19" href="#">Fine-tuning →</a><a class="chip ext" href="https://github.com/RajdipDhar2007/IndicDLP-Live-Layout-Studio" target="_blank" rel="noopener">Repository</a><a class="chip ext" href="https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf" target="_blank" rel="noopener">Full report (PDF)</a></div>')});
   $('#concl').innerHTML=CONCL.map((c,i)=>`<div class="card rise" style="--i:${i+2};padding:22px 28px"><p style="font-size:27px"><span class="gr">●</span>&nbsp; ${c}</p></div>`).join('');
   $('#fut').innerHTML=FUT.map((f,i)=>`<li class="rise" style="--i:${i+6};margin:10px 0;font-size:27px">${f}</li>`).join('');
 };
 B.s1=()=>{const pg=$('#pg1');if(pg.dataset.b)return;pg.dataset.b=1;const col={H:'var(--H)',S:'var(--S)',B:'var(--B)'};PAGE4.regions.forEach(r=>{const d=document.createElement('div');d.className='rg on';d.style.cssText=`--c:${col[r[0]]};left:${r[1]*100}%;top:${r[2]*100}%;width:${r[3]*100}%;height:${r[4]*100}%;opacity:0;animation:rgi .5s ${(1.2+r[2]*4.5).toFixed(2)}s both`;pg.insertBefore(d,$('#scan1'))})};
-let pipeTok=0;
-const ENG=["The Ranji cricket tournament final begins","Progress of the Mohun Bagan Club","The question of releasing political prisoners?","The only relief immediately after a meal"];
-B.s9b=()=>{
-  const my=++pipeTok;const L=$('#plist');
-  L.innerHTML=HEADS.map((h,i)=>`<div class="it" id="pit${i}"><b>${i+1}</b><span>${h}</span></div>`).join('');
-  const bn=$('#pbn'),en=$('#pen');
-  const wait=ms=>new Promise(r=>setTimeout(r,ms));
-  const type=async(el,txt,sp)=>{el.classList.add('caret');for(let k=1;k<=txt.length;k++){if(my!==pipeTok)return false;el.textContent=txt.slice(0,k);await wait(sp)}el.classList.remove('caret');return true};
-  (async()=>{
-    await wait(1200);
-    for(let r=0;;r++){
-      const i=r%HEADS.length;
-      if(i===0&&r>0){L.querySelectorAll('.it').forEach(e=>e.className='it');await wait(500)}
-      if(my!==pipeTok)return;
-      $('#pidx').textContent='region '+(i+1)+' of '+HEADS.length;bn.textContent='';en.textContent='';
-      L.querySelectorAll('.it').forEach((e,k)=>{if(k===i)e.classList.add('cur')});
-      if(!await type(bn,HEADS[i],55))return;await wait(450);
-      if(!await type(en,ENG[i],32))return;await wait(1300);
-      if(my!==pipeTok)return;
-      const it=$('#pit'+i);it.classList.remove('cur');it.classList.add('done');
+let pipeTok=0,wPaused=false,wK=0;
+const WK=[[0,["যুগান্তর"],"Jugantar"],
+[3,["রণজি ক্রিকেট প্রতিযোগিতার ফাইনাল","খেলা শুরু"],"Ranji Cricket Tournament final begins"],
+[4,["মোহনবাগান ক্লাবের","অগ্রগতি"],"Progress of the Mohun Bagan Club"],
+[5,["রাজবন্দীদের","মুক্তি প্রশ্ন?"],"The question of releasing political prisoners?"],
+[11,["বৃটিশ সরকারের ভাবগতি"],"The attitude of the British Government"],
+[25,["দ্বিতীয়ার্ধের তৃতীয় মিনিটের সময়","দীনদয়াল দলের তৃতীয় বা শেষ গোলটি","করেন ৩ ০ ।"],"In the third minute of the second half, Dinadayal scored the team’s third and final goal: 3–0."],
+[39,["পোর্ট দলের আর","একটি পয়েন্ট নষ্ট"],"Port team drops another point"],
+[40,["খেলার সূচনায় চুনীলালের মারফত বল","পাইয়া সিদ্দিক গোলটি করেন ১-০ ।"],"At the start of the match, Siddique received the ball from Chunilal and scored: 1–0."]];
+const CLN={H:'Headline',S:'Subtitle',B:'BodyText'};
+function wSteps(n){document.querySelectorAll('#wsteps span').forEach((e,i)=>{e.className=i<n?'done':(i===n?'on':'')})}
+function wDots(cur){document.querySelectorAll('#wdots .wd').forEach((d,i)=>{d.classList.toggle('cur',i===cur);if(i<cur)d.classList.add('done')})}
+async function wSleep(my,ms){let t=0;while(t<ms){if(my!==pipeTok)throw 'cancel';if(!wPaused)t+=40;await new Promise(r=>setTimeout(r,40))}if(my!==pipeTok)throw 'cancel'}
+async function wType(my,el,txt,sp){el.classList.add('caret');for(let k=1;k<=txt.length;k++){el.textContent=txt.slice(0,k);await wSleep(my,sp)}el.classList.remove('caret')}
+async function wRegion(my,k){
+  const [ri,lines,en]=WK[k],r=PAGE4.regions[ri],el=_wels[ri];
+  wK=k;wDots(k);
+  _wels.forEach(e=>{e.classList.remove('hot');if(!e.classList.contains('ok'))e.classList.add('dim')});
+  el.classList.remove('dim','ok');el.classList.add('hot');el.style.setProperty('--c',({H:'var(--H)',S:'var(--S)',B:'var(--B)'})[r[0]]);
+  $('#wtag').textContent=CLN[r[0]]+' · '+(k+1)+' of '+WK.length;
+  $('#wocr').textContent='';$('#wen').textContent='';
+  const old=document.getElementById('wfly');if(old){old.classList.add('out');setTimeout(()=>old.remove(),400)}
+  wSteps(1);await wSleep(my,650);
+  const sl=$('#s9b'),sr=sl.getBoundingClientRect(),sc=sr.width/1920,pr=$('#wpg').getBoundingClientRect();
+  const pgW=pr.width/sc,pgH=pr.height/sc,pgL=(pr.left-sr.left)/sc,pgT=(pr.top-sr.top)/sc;
+  const w0=r[3]*pgW,h0=r[4]*pgH,L0=pgL+r[1]*pgW,T0=pgT+r[2]*pgH;
+  const fullW=pgW,fullH=pgW*(2420/1714);
+  const f=document.createElement('div');f.id='wfly';f.style.setProperty('--c',({H:'var(--H)',S:'var(--S)',B:'var(--B)'})[r[0]]);
+  f.style.cssText+=`left:${L0}px;top:${T0}px;width:${w0}px;height:${h0}px;background-image:url(assets/page4_hi.jpg);background-size:${fullW}px ${fullH}px;background-position:${-r[1]*fullW}px ${-r[2]*fullH}px`;
+  sl.appendChild(f);
+  await wSleep(my,60);
+  const ts=$('#wslot').getBoundingClientRect(),tw=ts.width/sc,th=ts.height/sc,tl=(ts.left-sr.left)/sc,tt=(ts.top-sr.top)/sc;
+  const sf=Math.min(tw/w0,th/h0,6),W=w0*sf,H=h0*sf;
+  f.style.left=(tl+(tw-W)/2)+'px';f.style.top=(tt+(th-H)/2)+'px';f.style.width=W+'px';f.style.height=H+'px';
+  f.style.backgroundSize=(fullW*sf)+'px '+(fullH*sf)+'px';f.style.backgroundPosition=(-r[1]*fullW*sf)+'px '+(-r[2]*fullH*sf)+'px';
+  await wSleep(my,1000);
+  wSteps(2);
+  const txt=lines.join('\n'),dur=txt.length*48;
+  const lz=document.createElement('div');lz.className='wlaser';lz.style.animation=`lz ${dur}ms linear forwards`;f.appendChild(lz);
+  await wType(my,$('#wocr'),txt,48);lz.remove();
+  await wSleep(my,350);
+  wSteps(3);await wType(my,$('#wen'),en,24);
+  wSteps(4);
+  el.classList.remove('hot');el.classList.add('ok');el.style.setProperty('--c','var(--gr)');
+  document.querySelectorAll('#wdots .wd')[k].classList.add('done');
+  await wSleep(my,1800);
+}
+async function wRun(my,from,sweep){
+  try{
+    if(sweep){
+      const order=_wels.map((e,i)=>[e,i]).sort((a,b)=>PAGE4.regions[a[1]][2]-PAGE4.regions[b[1]][2]);
+      const cnt={H:0,S:0,B:0};['H','S','B'].forEach(c=>$('#w'+c).textContent='0');
+      $('#wmsg').textContent='annotating…';wSteps(0);
+      const sc=$('#wscan');sc.style.opacity=1;
+      for(let i=0;i<order.length;i++){const [e,ix]=order[i];e.classList.add('dim','on');e.style.opacity='';cnt[PAGE4.regions[ix][0]]++;
+        sc.style.top=(PAGE4.regions[ix][2]*762)+'px';['H','S','B'].forEach(c=>$('#w'+c).textContent=cnt[c]);await wSleep(my,34)}
+      sc.style.opacity=0;$('#wmsg').textContent=order.length+' regions';await wSleep(my,700);
     }
-  })();
+    for(let k=from;;k=(k+1)%WK.length){
+      if(k===0&&from!==0||(k===0&&!sweep&&false)){}
+      await wRegion(my,k);
+      if(k===WK.length-1){_wels.forEach(e=>e.classList.remove('ok'));document.querySelectorAll('#wdots .wd').forEach(d=>d.classList.remove('done'))}
+    }
+  }catch(e){if(e!=='cancel')throw e}
+}
+function wGo(k,sweep){const my=++pipeTok;wRun(my,k,!!sweep)}
+B.s9b=()=>{
+  const my=++pipeTok;wPaused=false;
+  const pg=$('#wpg');pg.querySelectorAll('.rg').forEach(e=>e.remove());const o=document.getElementById('wfly');if(o)o.remove();
+  const col={H:'var(--H)',S:'var(--S)',B:'var(--B)'};
+  window._wels=PAGE4.regions.map((r,i)=>{const d=document.createElement('div');d.className='rg';d.style.cssText=`--c:${col[r[0]]};left:${r[1]*100}%;top:${r[2]*100}%;width:${r[3]*100}%;height:${r[4]*100}%`;pg.insertBefore(d,$('#wscan'));return d});
+  WK.forEach((w,k)=>{const e=_wels[w[0]];e.classList.add('pick');e.title='Click to process this region';e.addEventListener('click',ev=>{ev.stopPropagation();_wels.forEach(x=>x.classList.remove('ok'));document.querySelectorAll('#wdots .wd').forEach(d=>d.classList.remove('done'));wGo(k,false)})});
+  $('#wdots').innerHTML=WK.map((w,i)=>`<button class="wd" title="Region ${i+1}"></button>`).join('');
+  document.querySelectorAll('#wdots .wd').forEach((d,k)=>d.onclick=()=>{_wels.forEach(x=>x.classList.remove('ok'));document.querySelectorAll('#wdots .wd').forEach(x=>x.classList.remove('done'));wGo(k,false)});
+  $('#wb1').onclick=()=>{wPaused=false;$('#wb2').textContent='⏸ Pause';_wels.forEach(x=>{x.className='rg pick'.replace(' pick','')});WK.forEach(w=>_wels[w[0]].classList.add('pick'));$('#wen').textContent='';$('#wocr').textContent='';wGo(0,true)};
+  $('#wb2').onclick=()=>{wPaused=!wPaused;$('#wb2').textContent=wPaused?'▶ Play':'⏸ Pause'};
+  $('#wb3').onclick=()=>{wPaused=false;$('#wb2').textContent='⏸ Pause';_wels.forEach(x=>x.classList.remove('ok'));wGo((wK+1)%WK.length,false)};
+  setTimeout(()=>{if(my===pipeTok)wRun(my,0,true)},900);
 };
 B.s24=()=>{};B.s3=()=>{};B.s10=()=>{};
 function enter(id){
@@ -718,6 +798,19 @@ function enter(id){
 function leave(i){demoT++;pipeTok++;}
 
 
+
+/* ---- extra interactivity ---- */
+(function(){
+  const s10=B.s10;B.s10=()=>{s10();document.querySelectorAll('.kbw').forEach(w=>{if(w.dataset.z)return;w.dataset.z=1;const im=w.querySelector('img');w.addEventListener('mousemove',e=>{const r=w.getBoundingClientRect();im.style.transformOrigin=((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%'})});
+    if(!$('#zh')){const h=document.createElement('p');h.id='zh';h.className='mut rise';h.style.cssText='--i:6;font-size:22px;margin-top:10px';h.textContent='Hover over a picture to zoom in.';slides.find(x=>x.id==='s10').appendChild(h);h.style.position='absolute';h.style.left='148px';h.style.bottom='48px'}};
+  const s18=B.s18,FV=[66.5,76.5,76.6,68.9,73.2];
+  B.s18=()=>{s18();const host=$('#folds');const rows=[...host.children].filter(d=>d.style.gridTemplateColumns);rows.forEach((r,i)=>{r.classList.add('fr2');r.onclick=()=>{rows.forEach(x=>x.classList.remove('sel'));r.classList.add('sel');const o=$('#foldread');o.innerHTML=i<5?'<b>Fold '+i+'</b>: 20 unseen test pages, 70 train, 10 select the checkpoint. mAP[50:95] on its test pages: <b style="color:var(--cy)">'+FV[i]+'</b>':'<b>Final model</b>: trained on 90 pages (the same 10 pages select the checkpoint), saved as <code>yolov10x_batch06_cv_final.pt</code>.'}});
+    if(!$('#foldread'))host.insertAdjacentHTML('beforeend','<div id="foldread" class="mut" style="font-size:24px;margin-top:10px;min-height:40px">Click a fold to see its score.</div>')};
+})();
+function replay(){leave(cur);const sl=slides[cur];sl.classList.remove('active');void sl.offsetWidth;sl.classList.add('active');stepsOf(cur).forEach(e=>e.classList.remove('on'));step=0;enter(sl.id)}
+let laserOn=false;function toggleLaser(){laserOn=!laserOn;let l=$('#laser');if(!l){l=document.createElement('div');l.id='laser';document.body.appendChild(l)}l.style.display=laserOn?'block':'none';document.body.style.cursor=laserOn?'none':''}
+addEventListener('mousemove',e=>{const l=$('#laser');if(l&&laserOn){l.style.left=e.clientX+'px';l.style.top=e.clientY+'px'}});
+document.addEventListener('click',e=>{const st=e.target.closest('.stat');if(st)st.querySelectorAll('[data-count]').forEach(countUp)},true);
 /* init: build steps-bearing slides once */
 slides.forEach((s,i)=>{if(i>0)s.insertAdjacentHTML('beforeend','<div class="pn">'+(i+1)+' / '+slides.length+'</div>')});
 let _sv=null;try{_sv=localStorage.getItem('navopen')}catch(e){}
