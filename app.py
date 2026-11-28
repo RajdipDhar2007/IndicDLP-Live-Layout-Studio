@@ -1,4 +1,4 @@
-"""IndicDLP Live Layout Studio.
+"""Extracting Data From Historical Newspaper Scans (IndicDLP Live Layout Studio).
 
 Upload a document page, watch a scan sweep over it, then see every IndicDLP model detect
 layout regions one box at a time, live in the browser. Region names can be shown in English
@@ -58,7 +58,7 @@ ZENODO = "https://zenodo.org/records/15881917/files/{}?download=1"
 DEFAULTS = dict(ocr_on=True, conf=0.25, iou=0.70, imgsz=1024, speed="Normal", boost=True, fuse=True, lang="en",
                 gemini_model="Gemini 3.1 Flash-Lite (faster)", translate_model="Gemini 3.1 Flash-Lite (faster)", simplify=False, skip_media=True)
 
-st.set_page_config(page_title="IndicDLP Live Layout Studio", page_icon="📄", layout="wide")
+st.set_page_config(page_title="Extracting Data From Historical Newspaper Scans", page_icon="📄", layout="wide")
 
 
 def T(text: str, **kw) -> str:
@@ -1789,7 +1789,7 @@ def main() -> None:
     st.html(CSS)
     if st.session_state["lang"] == "bn":
         st.html(CSS_BN)
-    st.html('<div class="hero"><h1>IndicDLP Live Layout Studio</h1>'
+    st.html('<div class="hero"><h1>Extracting Data From Historical Newspaper Scans</h1>'
             f'<p>{T("Upload pages in the file manager and watch YOLOv10x and DocLayout-YOLO read each layout, region by region, in English and Bengali.")}</p></div>')
     cfg = sidebar()
     lang = st.session_state["lang"]

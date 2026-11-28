@@ -1,8 +1,8 @@
 @echo off
-rem Double-click to start IndicDLP Live Layout Studio.
+rem Double-click to start Extracting Data From Historical Newspaper Scans (IndicDLP Live Layout Studio).
 rem Uses .venv if one exists in this folder, otherwise the Python on PATH.
 cd /d "%~dp0"
-title IndicDLP Live Layout Studio
+title Extracting Data From Historical Newspaper Scans
 
 set "PY=python"
 if exist ".venv\Scripts\python.exe" set "PY=.venv\Scripts\python.exe"

@@ -1,6 +1,6 @@
 # Benchmark Evaluation Report: Historical Broadsheet Ad vs. Non-Ad Classification
 
-**Project:** IndicDLP Live Layout Studio  
+**Project:** Extracting Data From Historical Newspaper Scans (IndicDLP Live Layout Studio)  
 **Date:** November 19, 2026  
 **Dataset:** 100 Broadsheet Newspaper Scans (*Jugantar*, Jan 1946) — Batches 1 to 10  
 **Target Task:** Binary Classification (`Ad` vs. `Non-Ad / Editorial Content`)

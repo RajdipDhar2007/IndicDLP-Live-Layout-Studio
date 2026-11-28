@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Extracting Data From Historical Newspaper Scans — Internship Presentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#f6f5f1;--paper:#ffffff;--ink:#14213d;--tx:#2b3445;--mut:#667085;--line:#d9dce3;--line2:#e8eaef;
+  --navy:#1d3557;--cy:#1d6fa5;--am:#b8730a;--gr:#23785e;--rd:#a8323f;--vi:#54457f;
+  --H:#a8323f;--S:#d08a12;--B:#1d6fa5;--C:#23785e;
+  --head:'Source Serif 4',Georgia,'Times New Roman',serif;--body:'Inter','Noto Sans Bengali',system-ui,sans-serif;--mono:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#e9e8e3;color:var(--tx);font-family:var(--body);overflow:hidden}
+#bgc{display:none}
+#viewport{position:fixed;inset:0;z-index:1;display:flex;align-items:center;justify-content:center}
+#stage{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none;background:var(--bg);box-shadow:0 0 0 1px var(--line)}
+.slide{position:absolute;inset:0;padding:128px 128px 120px 148px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease;background:var(--bg)}
+.slide.active{opacity:1;visibility:visible;pointer-events:auto}
+.slide:before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--navy)}
+.slide:after{content:"Extracting Data From Historical Newspaper Scans  ·  ISI IDEAS Autumn Internship 2026";position:absolute;left:148px;right:128px;top:44px;padding-bottom:14px;border-bottom:1px solid var(--line);font:500 20px var(--body);letter-spacing:.04em;color:var(--mut)}
+#s1:after,#s24:after{display:none}
+.eyebrow{font:600 22px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--cy);margin-bottom:14px}
+h1{font:600 100px/1.06 var(--head);letter-spacing:-.01em;color:var(--ink)}
+h2{font:600 60px/1.12 var(--head);letter-spacing:-.005em;margin-bottom:34px;color:var(--ink)}
+h3{font:600 32px/1.25 var(--head);margin-bottom:10px;color:var(--ink)}
+p,li{font-size:29px;line-height:1.5;color:var(--tx)}
+.mut{color:var(--mut)}
+.hl{color:var(--cy)}.am{color:var(--am)}.gr{color:var(--gr)}.rd{color:var(--rd)}.vi{color:var(--vi)}
+.grad{color:var(--navy)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:28px 32px;position:relative;box-shadow:0 1px 2px rgba(20,33,61,.05)}
+.card p{font-size:26px}
+.grid{display:grid;gap:26px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.row{display:flex;gap:30px;align-items:stretch}
+.chip{display:inline-flex;align-items:center;padding:8px 20px;border-radius:6px;border:1px solid var(--line);background:var(--paper);font:500 24px var(--body);color:var(--navy)}
+.stat .n{font:600 76px/1 var(--head);letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:lining-nums}
+.stat .l{font-size:24px;color:var(--mut);margin-top:12px;line-height:1.35}
+.src{position:absolute;left:148px;right:128px;bottom:56px;font:400 21px var(--body);color:var(--mut);display:flex;justify-content:space-between}
+.pn{position:absolute;right:128px;bottom:56px;font:500 21px var(--body);color:var(--mut)}
+.rise{opacity:0}
+.slide.active .rise{animation:rise .7s ease-out both;animation-delay:calc(var(--i,0)*90ms + 150ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pop{opacity:0}
+.slide.active .pop{animation:rise .7s ease-out both;animation-delay:calc(var(--i,0)*90ms + 200ms)}
+[data-step]{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+[data-step].on{opacity:1;transform:none}
+.bar{display:grid;grid-template-columns:var(--lw,420px) 1fr 130px;align-items:center;gap:24px;margin:20px 0}
+.bar .lab{font-size:29px;color:var(--tx);text-align:right}
+.bar .trk{height:48px;background:#e9ebf0;border-radius:4px;overflow:hidden}
+.bar .fill{height:100%;width:0;border-radius:4px;background:var(--c1,#1d6fa5);transition:width 1.2s cubic-bezier(.3,.7,.2,1)}
+.bar .val{font:600 38px var(--head)}
+table{border-collapse:collapse;width:100%;background:var(--paper);border:1px solid var(--line)}
+th{font:600 22px var(--body);color:var(--mut);text-align:left;padding:18px 20px;border-bottom:2px solid var(--navy);letter-spacing:.03em;text-transform:uppercase}
+td{font-size:30px;padding:20px 20px;border-bottom:1px solid var(--line2);color:var(--ink)}
+td.num,th.num{text-align:right;font-family:var(--head)}
+.callout{border-left:5px solid var(--am);background:#fbf3e4;padding:22px 30px;border-radius:0 6px 6px 0}
+.callout p{color:#5c3d06}
+.callout.bad{border-color:var(--rd);background:#f9eaec}.callout.bad p{color:#5e1a23}
+.node{position:absolute;border:1.5px solid var(--navy);background:var(--paper);border-radius:8px;padding:14px 18px;font:600 27px/1.2 var(--head);color:var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 1px 3px rgba(20,33,61,.08)}
+.node small{font:400 21px/1.25 var(--body);color:var(--mut);margin-top:6px}
+.node.a{border-color:var(--cy)}.node.b{border-color:var(--am)}.node.c{border-color:var(--gr)}.node.d{border-color:var(--vi)}.node.e{border-color:var(--rd)}
+svg.flow{position:absolute;left:0;top:0;pointer-events:none}
+.flow path{fill:none;stroke:#8a96ad;stroke-width:2.5}
+.flow .dot{fill:var(--navy)}
+.slide.active .dash{stroke-dasharray:8 8;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-16}}
+.pagebox{position:relative;border-radius:4px;overflow:hidden;box-shadow:0 6px 24px rgba(20,33,61,.18);border:1px solid var(--line);background:#222}
+.pagebox img{display:block;width:100%;height:100%;object-fit:cover}
+.rg{position:absolute;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);opacity:0;transition:opacity .3s}
+.rg.on{opacity:1}
+.scan{position:absolute;left:0;right:0;height:3px;background:var(--navy);box-shadow:0 0 0 1px rgba(255,255,255,.5);top:0;opacity:0}
+.legend{display:flex;gap:26px;margin:10px 0 24px;font-size:25px;color:var(--tx)}
+.sw{display:inline-block;width:18px;height:18px;border-radius:3px;margin-right:10px;vertical-align:-2px}
+.ocr{font-family:'Noto Sans Bengali',var(--body);font-size:34px;color:var(--ink);min-height:50px}
+.kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 10px;font:500 22px var(--body);margin:0 3px;background:var(--paper);color:var(--navy)}
+#bar{position:fixed;left:0;top:0;height:4px;background:var(--navy);z-index:20;transition:width .4s;width:0}
+#hud{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;gap:8px;padding:10px;opacity:0;transition:opacity .3s}
+#hud.show,body:hover #hud{opacity:1}
+#hud button{background:#fff;border:1px solid var(--line);color:var(--navy);font:500 16px var(--body);padding:7px 14px;border-radius:6px;cursor:pointer}
+#hud button:hover{border-color:var(--navy)}
+#notes{position:fixed;left:50%;bottom:58px;transform:translateX(-50%);max-width:1100px;width:90vw;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 24px;z-index:25;font:400 19px/1.55 var(--body);color:var(--tx);display:none;box-shadow:0 8px 30px rgba(20,33,61,.18)}
+#notes.show{display:block}
+#help,#ov{position:fixed;inset:0;background:rgba(246,245,241,.97);z-index:30;display:none;padding:50px 70px;overflow:auto;color:var(--tx)}
+#help.show,#ov.show{display:block}
+#help h3{font-size:30px;margin:10px 0 18px}#help div{font:400 20px/2.1 var(--body);color:var(--tx)}
+#ovg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+#ovg button{background:#fff;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-align:left;padding:12px 16px;cursor:pointer;font:500 17px/1.3 var(--body)}
+#ovg button b{display:block;color:var(--cy);font:600 14px var(--body);margin-bottom:6px}
+#ovg button:hover,#ovg button.cur{border-color:var(--navy)}
+#blank{position:fixed;inset:0;background:#000;z-index:40;display:none}#blank.show{display:block}
+
+.slide{transform:translateX(46px);transition:opacity .5s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.slide.past{transform:translateX(-46px)}
+.slide.active{transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes ul{to{width:150px}}
+.slide.active h2:after{content:"";display:block;height:4px;width:0;background:var(--cy);margin-top:14px;animation:ul 1s .5s cubic-bezier(.3,.7,.2,1) forwards}
+.wipe{display:inline-block;clip-path:inset(0 100% 0 0)}
+.slide.active .wipe{animation:wipe 1.1s var(--d,0s) cubic-bezier(.6,.1,.2,1) both}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes draw{from{stroke-dashoffset:1;opacity:0}2%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+.flow path.ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s ease-out both}
+.flow marker path{fill:#8a96ad;stroke:none}
+.flow .dot{opacity:0;animation:fadeIn .3s both}
+.bar .fill{position:relative;overflow:hidden}
+.bar .fill:after{content:"";position:absolute;top:0;bottom:0;width:70px;left:-90px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent)}
+.slide.active .bar .fill:after{animation:shine 1.3s 1.8s ease-out forwards}
+@keyframes shine{to{left:110%}}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(29,111,165,.35)}100%{box-shadow:0 0 0 20px rgba(29,111,165,0)}}
+.slide.active .stat.rise{animation:rise .7s ease-out both,flash 1.3s ease-out;animation-delay:calc(var(--i,0)*90ms + 150ms),calc(var(--i,0)*90ms + 1.9s)}
+@keyframes pulse{0%{r:16;opacity:.9}100%{r:44;opacity:0}}
+.slide.active tr.rw{animation:fadeIn .7s both}
+tr.rw{opacity:0}
+.kbw{overflow:hidden;border-radius:14px;border:1px solid var(--line);box-shadow:0 8px 28px rgba(20,33,61,.16)}
+.kbw img{display:block;transform-origin:30% 35%}
+.slide.active .kbw img{animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.pipe .card{margin-bottom:0}
+.pipe .arrow{height:46px;display:flex;justify-content:center}
+.pipe .arrow i{display:block;width:3px;height:100%;background:linear-gradient(var(--cy) 0 0) no-repeat;background-size:100% 0;animation:fall 1.4s ease-in-out infinite}
+@keyframes fall{0%{background-size:100% 0}60%{background-size:100% 100%}100%{background-size:100% 100%;opacity:.2}}
+.olist .it{display:flex;gap:20px;align-items:center;padding:16px 22px;border:1px solid var(--line);border-radius:8px;background:var(--paper);margin-bottom:14px;opacity:.35;transition:all .5s;font-family:'Noto Sans Bengali',var(--body);font-size:28px}
+.olist .it b{flex:none;width:44px;height:44px;border-radius:50%;background:#e9ebf0;color:var(--navy);display:flex;align-items:center;justify-content:center;font:600 24px var(--body);transition:all .5s}
+.olist .it.cur{opacity:1;border-color:var(--cy);box-shadow:0 4px 18px rgba(29,111,165,.18);transform:translateX(8px)}
+.olist .it.cur b{background:var(--cy);color:#fff}
+.olist .it.done{opacity:1}.olist .it.done b{background:var(--gr);color:#fff}
+.caret:after{content:"▍";color:var(--cy);animation:blink 1s steps(1) infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+@keyframes rgi{from{opacity:0}to{opacity:1}}
+@keyframes sc1{0%{top:0}100%{top:100%}}
+
+a.lk{color:var(--cy);text-decoration:none;border-bottom:1.5px solid rgba(29,111,165,.35);transition:color .2s,border-color .2s;cursor:pointer}
+a.lk:hover{color:var(--navy);border-bottom-color:var(--navy)}
+a.ext:after{content:" ↗";font-size:.8em}
+a.chip{text-decoration:none;cursor:pointer;transition:all .2s}
+a.chip:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+a.btn{display:inline-flex;align-items:center;padding:12px 24px;border:1.5px solid var(--navy);border-radius:6px;color:var(--navy);text-decoration:none;font:500 25px var(--body);background:var(--paper);transition:all .2s;cursor:pointer}
+a.btn:hover{background:var(--navy);color:#fff}
+a.btn.ext:after{content:" ↗";font-size:.8em;margin-left:6px}
+a.card{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+a.card:hover{border-color:var(--cy);box-shadow:0 6px 22px rgba(29,111,165,.18)}
+.linkrow{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+
+#nav{position:fixed;left:0;top:0;bottom:0;width:300px;background:#fff;border-right:1px solid var(--line);z-index:22;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:2px 0 16px rgba(20,33,61,.08)}
+body.nav-open #nav{transform:none}
+#viewport{transition:left .35s cubic-bezier(.2,.7,.2,1)}
+body.nav-open #viewport{left:300px}
+#stage{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.nh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line);font:600 18px var(--head);color:var(--ink)}
+.nh button{width:32px;height:32px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--navy);font-size:18px}
+.nh button:hover{background:var(--navy);color:#fff}
+#nq{margin:12px 14px 6px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;font:400 15px var(--body);color:var(--ink);outline:none}
+#nq:focus{border-color:var(--navy)}
+#nl{overflow:auto;flex:1;padding:0 8px 16px}
+.ng{font:600 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding:16px 10px 6px}
+.ni{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:8px 10px;cursor:pointer;font:500 15px/1.3 var(--body);color:var(--tx);transition:background .15s}
+.ni b{flex:none;width:28px;height:28px;border-radius:6px;background:#e9ebf0;color:var(--navy);display:flex;align-items:center;justify-content:center;font:600 13px var(--body)}
+.ni:hover{background:#f0f2f6}
+.ni.cur{background:var(--navy);color:#fff}
+.ni.cur b{background:#fff;color:var(--navy)}
+#navopen{position:fixed;left:12px;top:12px;z-index:21;width:40px;height:40px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:20px;color:var(--navy);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+body:not(.nav-open) #navopen{opacity:1;pointer-events:auto}
+#navopen:hover{background:var(--navy);color:#fff}
+body.nav-open #hud{left:300px}
+#s24 h2:after{display:none}
+h1.tt{font-size:76px;line-height:1.12}
+@media print{.slide{position:relative;opacity:1!important;visibility:visible!important}}
+</style>
+</head>
+<body>
+
+<div id="bar"></div>
+<aside id="nav"><div class="nh"><span>Slide navigator</span><button onclick="toggleNav()" title="Hide (S)">‹</button></div><input id="nq" type="search" placeholder="Search slides…" autocomplete="off"><div id="nl"></div></aside>
+<button id="navopen" onclick="toggleNav()" title="Show slide navigator (S)">☰</button>
+<div id="viewport"><div id="stage">
+
+<!-- 1 TITLE -->
+<section class="slide" id="s1" data-title="Title" data-notes="Introduce yourself and the project. One line: a web studio that makes two research layout detectors usable on Bengali newspapers, with OCR, translation and export. Mention this is the ISI IDEAS Autumn Internship 2026 report.">
+  <div class="pop" style="--i:4;position:absolute;right:128px;top:120px;width:560px;height:790px;"><div class="pagebox" id="pg1" style="width:560px;height:790px"><img src="assets/page4.jpg" alt="Jugantar page 4"><div class="scan" id="scan1" style="opacity:1;animation:sc1 4.5s linear infinite"></div></div></div>
+  <div style="position:absolute;left:128px;top:150px;right:700px">
+    <div class="eyebrow rise" style="--i:0">ISI IDEAS · TIH · Autumn Internship 2026</div>
+    <h1 class="tt"><span class="wipe" style="--d:.3s">Extracting Data From</span><br><span class="wipe grad" style="--d:.9s">Historical Newspaper Scans</span></h1>
+    <p class="rise" style="--i:3;font-size:38px;margin-top:34px;max-width:1000px;color:#3b4559">Reading a 1946 Bengali newspaper page with two fused layout detectors, Gemini OCR and English translation, in the IndicDLP Live Layout Studio.</p>
+    <div class="rise" style="--i:5;display:flex;gap:16px;margin-top:56px;flex-wrap:wrap;align-items:center">
+      <span class="chip">Scan</span><span class="hl">→</span><span class="chip">Detect ×2</span><span class="hl">→</span><span class="chip">Fuse (WBF)</span><span class="hl">→</span><span class="chip">Read (OCR)</span><span class="hl">→</span><span class="chip">Translate</span><span class="hl">→</span><span class="chip">Export</span>
+    </div>
+    <div class="linkrow rise" style="--i:6"><a class="btn ext" href="https://github.com/RajdipDhar2007/IndicDLP-Live-Layout-Studio" target="_blank" rel="noopener">GitHub repository</a><a class="btn ext" href="https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf" target="_blank" rel="noopener">Full report (PDF)</a><a class="btn" data-goto="s2" href="#">Roadmap →</a></div>
+  </div>
+  <div class="rise" style="--i:7;position:absolute;left:128px;bottom:96px;font-size:30px;color:#2b3445"><b style="color:var(--ink)">Rajdip Dhar</b> &nbsp;·&nbsp; Batch 06, <i>Jugantar</i>, 11–26 March 1946 &nbsp;·&nbsp; Mentor: Dr. Sujoy Kumar Biswas</div>
+  <div class="mut rise" style="--i:8;position:absolute;left:128px;bottom:44px;font:400 22px var(--mono)">press <span class="kbd">→</span> or <span class="kbd">Space</span> · <span class="kbd">?</span> help</div>
+</section>
+
+<!-- 2 AGENDA -->
+<section class="slide" id="s2" data-title="Roadmap" data-notes="Walk the audience through the eight parts. The talk follows the report sections.">
+  <div class="eyebrow rise">Roadmap</div><h2 class="rise" style="--i:1">What this talk covers</h2>
+  <div class="grid g4" id="agenda" style="gap:24px;margin-top:20px"></div>
+</section>
+
+<!-- 3 PROBLEM -->
+<section class="slide" id="s3" data-title="The problem" data-notes="Most layout models are trained on English scientific papers. A Bengali front page has narrow columns, a banner headline and many advertisements. IndicDLP is the public dataset that addresses this, but only as research checkpoints without an interface.">
+  <div class="eyebrow rise">1 · Motivation</div><h2 class="rise" style="--i:1">Text cannot be read until we know <span class="hl">where it sits</span></h2>
+  <p class="rise" style="--i:2;max-width:1500px">Bengali newspapers are crowded, multi-column and faded. Most layout models were trained on English papers. The public <b>IndicDLP</b> dataset and its detectors solve the modelling side, but ship as research checkpoints with no interface.</p>
+  <div class="grid g4" style="margin-top:60px">
+    <div class="card stat rise" style="--i:3"><div class="n hl" data-count="119806" data-fmt="int">0</div><div class="l">pages in IndicDLP</div></div>
+    <div class="card stat rise" style="--i:4"><div class="n am" data-count="42">0</div><div class="l">region classes</div></div>
+    <div class="card stat rise" style="--i:5"><div class="n gr" data-count="1856241" data-fmt="int">0</div><div class="l">human-drawn boxes</div></div>
+    <div class="card stat rise" style="--i:6"><div class="n vi" data-count="12">0</div><div class="l">document domains</div></div>
+  </div>
+  <div class="linkrow rise" style="--i:8"><a class="btn ext" href="https://github.com/AI4Bharat/IndicDLP" target="_blank" rel="noopener">IndicDLP on GitHub</a><a class="btn ext" href="https://zenodo.org/records/15881917" target="_blank" rel="noopener">Model checkpoints (Zenodo)</a></div><div class="src"><span>Source: <a class="lk ext" href="https://github.com/AI4Bharat/IndicDLP" target="_blank" rel="noopener">IndicDLP (Nath et al., 2025)</a></span></div>
+</section>
+
+<!-- 4 OBJECTIVES -->
+<section class="slide" id="s4" data-title="Objectives" data-notes="Five objectives. Click through them one by one.">
+  <div class="eyebrow rise">2 · Objectives</div><h2 class="rise" style="--i:1">Five things this project set out to do</h2>
+  <div id="objs" style="display:flex;flex-direction:column;gap:20px;margin-top:10px"></div>
+</section>
+
+<!-- 5 DATA / GROUP -->
+<section class="slide" id="s5" data-title="Data" data-notes="The group downloaded 800 Jugantar pages from NDLI, dated 1 January to 25 April 1946, and split them into eight batches of 100. Batch 06 is mine.">
+  <div class="eyebrow rise">3 · Data</div><h2 class="rise" style="--i:1">800 pages of <i>Jugantar</i>, eight interns, one batch each</h2>
+  <div class="row" style="gap:60px">
+    <div style="flex:1.25" id="batches"></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:22px">
+      <div class="card stat rise" style="--i:3"><div class="n hl" data-count="100">0</div><div class="l">pages in Batch 06 (11–26 March 1946)</div></div>
+      <div class="card stat rise" style="--i:4"><div class="n am" data-count="8074" data-fmt="int">0</div><div class="l">human-checked regions with transcription</div></div>
+      <div class="card rise" style="--i:5"><p>Pages come from the <b><a class="lk ext" href="https://ndl.iitkgp.ac.in/" target="_blank" rel="noopener">National Digital Library of India</a></b>. Annotation and transcription were done in <b><a class="lk ext" href="https://labelstud.io" target="_blank" rel="noopener">Label Studio</a></b> by the whole group.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 BACKGROUND -->
+<section class="slide" id="s6" data-title="Background" data-notes="Seven pieces of prior work and tools I read before writing code.">
+  <div class="eyebrow rise">4 · Background survey</div><h2 class="rise" style="--i:1">What I read before writing any code</h2>
+  <div class="grid g3" id="bg" style="gap:24px"></div>
+</section>
+
+<!-- 7 WORKFLOW -->
+<section class="slide" id="s7" data-title="Workflow" data-notes="The overall flow: read, wrap, fuse, build the app, benchmark, evaluate against human labels, then fine-tune.">
+  <div class="eyebrow rise">5 · Methodology</div><h2 class="rise" style="--i:1">Project flow, from papers to evaluation</h2>
+  <div id="flow1" style="position:relative;height:540px;margin-top:20px"></div>
+</section>
+
+<!-- 8 ARCHITECTURE -->
+<section class="slide" id="s8" data-title="Architecture" data-notes="Every page goes through both detectors at two input sizes. Boxes are fused twice: across scales within a model, then across the two models. Reading order uses a recursive XY-cut. Gemini reads each region, then translates to English.">
+  <div class="eyebrow rise">5 · Methodology</div><h2 class="rise" style="--i:1">Architecture of the Live Layout Studio</h2>
+  <div id="arch" style="position:relative;height:700px"></div>
+</section>
+
+<!-- 9 DEMO -->
+<section class="slide" id="s9" data-title="Live demo" data-notes="This is page 4 of Jugantar, 23 March 1946. The cyan line scans the page and each region appears with its class colour. Boxes shown are the human-checked annotation: 125 regions. Press Space to replay.">
+  <div class="row" style="gap:70px;height:100%">
+    <div style="flex:none;width:620px">
+      <div class="pagebox" id="pg" style="width:620px;height:875px;margin-top:-6px"><img src="assets/page4.jpg" alt="Jugantar page 4"><div class="scan" id="scan"></div></div>
+    </div>
+    <div style="flex:1;padding-top:6px">
+      <div class="eyebrow rise">6 · Result</div><h2 class="rise" style="--i:1;font-size:58px">Detection, region by region</h2>
+      <div class="legend rise" style="--i:2"><span><i class="sw" style="background:var(--H)"></i>Headline</span><span><i class="sw" style="background:var(--S)"></i>Subtitle</span><span><i class="sw" style="background:var(--B)"></i>BodyText</span></div>
+      <div class="grid g3" style="gap:18px">
+        <div class="card stat rise" style="--i:3"><div class="n rd" id="cH">0</div><div class="l">headlines</div></div>
+        <div class="card stat rise" style="--i:4"><div class="n am" id="cS">0</div><div class="l">subtitles</div></div>
+        <div class="card stat rise" style="--i:5"><div class="n hl" id="cB">0</div><div class="l">text blocks</div></div>
+      </div>
+      <div class="card rise" style="--i:6;margin-top:24px"><div class="mut" style="font:500 22px var(--mono);margin-bottom:8px">GEMINI OCR · HEADLINE</div><div class="ocr" id="ocr"></div></div>
+      <p class="mut rise" style="--i:7;margin-top:22px;font-size:25px">Page 4, <i>Jugantar</i>, 23 March 1946 · 125 human-checked regions. Press <span class="kbd">Space</span> to replay the scan.</p><div class="linkrow rise" style="--i:8;margin-top:14px"><a class="chip" data-goto="s9b" href="#">OCR and translation →</a><a class="chip" data-goto="s10" href="#">Ensemble output →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9b PIPELINE -->
+<section class="slide" id="s9b" data-title="Region to English" data-notes="Each detected region is cropped and sent to Gemini, which returns the Bengali text; a second call translates it to English. Regions are processed in XY-cut reading order. The four headlines are real regions from page 4, shown with their English translation.">
+  <div class="eyebrow rise">6 · Result</div><h2 class="rise" style="--i:1">From region to English text</h2>
+  <div class="row" style="gap:56px">
+    <div class="pipe" style="flex:1.5">
+      <div class="card rise" style="--i:2"><div class="mut" style="font:600 20px var(--body);letter-spacing:.1em;margin-bottom:10px">1 · DETECTED REGION</div><div style="display:flex;gap:18px;align-items:center"><span class="chip" id="pcls" style="border-color:var(--H);color:var(--H)">Headline</span><span class="mut" style="font-size:25px" id="pidx">region 1 of 4</span></div></div>
+      <div class="arrow"><i></i></div>
+      <div class="card rise" style="--i:3"><div class="mut" style="font:600 20px var(--body);letter-spacing:.1em;margin-bottom:10px">2 · GEMINI OCR · BENGALI</div><div class="ocr" id="pbn" style="min-height:52px"></div></div>
+      <div class="arrow"><i></i></div>
+      <div class="card rise" style="--i:4"><div class="mut" style="font:600 20px var(--body);letter-spacing:.1em;margin-bottom:10px">3 · ENGLISH TRANSLATION</div><div id="pen" style="font:500 34px var(--head);color:var(--ink);min-height:52px"></div></div>
+    </div>
+    <div class="olist rise" style="--i:5;flex:1"><div class="mut" style="font:600 20px var(--body);letter-spacing:.1em;margin-bottom:16px">READING ORDER (XY-CUT)</div><div id="plist"></div>
+      <p class="mut" style="font-size:22px;margin-top:20px">Four real headlines from page 4 of Jugantar, read and translated region by region.</p><div style="margin-top:18px"><a class="chip" data-goto="s9" href="#">← Back to the detection demo</a></div></div>
+  </div>
+</section>
+
+<!-- 10 OVERLAY -->
+<section class="slide" id="s10" data-title="Ensemble output" data-notes="Left: the scan. Right: the ensemble's output on the densest page, 157 regions at confidence of at least 0.5. Below, a close-up of one band.">
+  <div class="eyebrow rise">6 · Result</div><h2 class="rise" style="--i:1">The ensemble on the densest page: <span class="hl">157 regions</span></h2>
+  <div class="row" style="gap:36px;align-items:center">
+    <div class="rise" style="--i:2;flex:1.5"><div class="kbw"><img src="assets/overlay.jpg" alt="Scan and ensemble regions" style="width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.5)"></div></div>
+    <div class="rise" style="--i:4;flex:1"><div class="kbw"><img src="assets/crop.jpg" alt="Close-up band" style="width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.5)"></div><p class="mut" style="font-size:24px;margin-top:14px">Close-up of one band. Red: headlines, orange: sub-headlines and advertisements, blue: paragraphs, green: figures.</p></div>
+  </div>
+</section>
+
+<!-- 11 WBF -->
+<section class="slide" id="s11" data-title="Fusion" data-notes="NMS throws away the weaker overlapping box. Weighted Boxes Fusion averages same-class boxes weighted by confidence, so the fused box uses information from both detectors. IoU thresholds: 0.60 across scales, 0.55 across models.">
+  <div class="eyebrow rise">5 · Methodology</div><h2 class="rise" style="--i:1">Fusion: average the boxes, don’t discard them</h2>
+  <div class="row" style="gap:60px;align-items:center">
+    <div style="flex:1.2"><svg id="wbf" viewBox="0 0 900 560" width="900" height="560"></svg></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:22px">
+      <div class="card rise" style="--i:2"><h3 class="am">Non-maximum suppression</h3><p>Keeps the highest-confidence box and drops the rest.</p></div>
+      <div class="card rise" style="--i:3"><h3 class="gr">Weighted Boxes Fusion</h3><p>Averages the coordinates of overlapping same-class boxes, weighted by confidence.</p></div>
+      <div class="row rise" style="--i:4;gap:18px"><span class="chip">IoU 0.60 · across scales</span><span class="chip">IoU 0.55 · across models</span></div>
+      <p class="mut rise" style="--i:5;font-size:25px">Multi-scale inference at 1024 and 1280 px, then fusion of the two detectors.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 PUBLISHED -->
+<section class="slide" id="s12" data-title="Published models" data-notes="These are the accuracy figures published in the IndicDLP paper. YOLOv10x leads by 3.2 points; UED-mini pretraining accounts for about 2.7 of them.">
+  <div class="eyebrow rise">7 · Comparative analysis</div><h2 class="rise" style="--i:1">The two checkpoints, as published</h2>
+  <div id="pub" style="margin-top:40px"></div>
+  <div class="grid g3" style="margin-top:40px">
+    <div class="card rise" style="--i:4"><h3 class="hl">YOLOv10x</h3><p>31.7 M parameters · 64.3 MB file</p></div>
+    <div class="card rise" style="--i:5"><h3 class="am">DocLayout-YOLO</h3><p>20.0 M parameters · 161.5 MB file</p></div>
+    <div class="card rise" style="--i:6"><h3 class="gr">+3.2 points</h3><p>YOLOv10x lead; about 2.7 come from UED-mini pretraining (57.7 vs 55.0).</p></div>
+  </div>
+  <div class="src"><span>mAP[50:95] on the IndicDLP test split · Source: <a class="lk ext" href="https://github.com/AI4Bharat/IndicDLP" target="_blank" rel="noopener">IndicDLP paper (Nath et al., 2025)</a> · <a class="lk ext" href="https://zenodo.org/records/15881917" target="_blank" rel="noopener">checkpoints on Zenodo</a></span></div>
+</section>
+
+<!-- 13 DESCRIPTIVE -->
+<section class="slide" id="s13" data-title="Benchmark" data-notes="100 Batch 06 pages. The ensemble returned more regions than either model on every one of the 100 pages. Cost: about 0.37 s per page against about 0.07 to 0.08 s for one model at one size.">
+  <div class="eyebrow rise">7 · Descriptive analysis</div><h2 class="rise" style="--i:1">More regions found, at a modest cost</h2>
+  <div class="row" style="gap:50px">
+    <div style="flex:1.1"><h3 class="mut rise" style="--i:2;font-size:28px">Regions returned on 100 pages</h3><div id="regs"></div></div>
+    <div style="flex:1"><h3 class="mut rise" style="--i:2;font-size:28px">Multi-scale time per page (ms)</h3><div id="times"></div></div>
+  </div>
+  <div class="grid g4" style="margin-top:34px">
+    <div class="card stat rise" style="--i:5"><div class="n hl" data-count="101.9" data-dec="1">0</div><div class="l">regions per page (ensemble)</div></div>
+    <div class="card stat rise" style="--i:6"><div class="n am" data-count="12.1" data-dec="1">0</div><div class="l">classes per page (ensemble)</div></div>
+    <div class="card stat rise" style="--i:7"><div class="n gr" data-count="0.37" data-dec="2">0</div><div class="l">seconds per page on a GPU</div></div>
+    <div class="card stat rise" style="--i:8"><div class="n vi" data-count="100" data-suffix="/100">0</div><div class="l">pages where the ensemble found more</div></div>
+  </div>
+</section>
+
+<!-- 14 AGREEMENT -->
+<section class="slide" id="s14" data-title="Agreement" data-notes="Agreement is the share of one model's boxes that have a same-class box with IoU of at least 0.5 in another set, averaged over pages. The detectors agree on only 84 to 86 percent, so they are complementary.">
+  <div class="eyebrow rise">7 · Descriptive analysis</div><h2 class="rise" style="--i:1">The detectors agree on only <span class="hl">84–86 %</span>: they complement each other</h2>
+  <div class="grid g4" id="rings" style="margin-top:50px"></div>
+  <p class="rise" style="--i:7;margin-top:50px;max-width:1500px">The ensemble keeps <b>99.2 %</b> of YOLOv10x’s boxes and <b>99.4 %</b> of DocLayout-YOLO’s, and adds the ones only one model saw.</p>
+</section>
+
+<!-- 15 EVAL -->
+<section class="slide" id="s15" data-title="Human evaluation" data-notes="Accuracy against the human-corrected Label Studio annotation, on the 50 held-out pages. Important: the annotators started from this ensemble's own output, so 97.9 is the ensemble's agreement with the corrected reference.">
+  <div class="eyebrow rise">8 · Evaluation against human annotation</div><h2 class="rise" style="--i:1">Held-out mAP[50:95], 50 pages</h2>
+  <div id="prog" style="margin-top:18px"></div>
+  <div class="callout bad rise" style="--i:6;margin-top:30px"><p><b>How the reference was made.</b> Annotators corrected the ensemble’s pre-annotations, so these scores report agreement with the corrected reference.</p></div><div class="linkrow rise" style="--i:7"><a class="chip" data-goto="s16" href="#">Per-class results →</a><a class="chip" data-goto="s17" href="#">Fusion weights →</a><a class="chip" data-goto="s18" href="#">Fine-tuning →</a></div>
+</section>
+
+<!-- 16 PER CLASS -->
+<section class="slide" id="s16" data-title="Per class" data-notes="The ensemble leads on every class; DocLayout-YOLO is stronger on Subtitle, YOLOv10x on Caption.">
+  <div class="eyebrow rise">8 · Evaluation</div><h2 class="rise" style="--i:1">AP[50:95] per class</h2>
+  <table class="rise" style="--i:2;margin-top:10px" id="pc"></table>
+  <p class="mut rise" style="--i:4;margin-top:24px;font-size:25px">With the multi-scale boost, DocLayout-YOLO leads on Subtitle (94.1 vs 76.7) and YOLOv10x leads on Caption (92.4 vs 76.2).</p>
+</section>
+
+<!-- 17 WEIGHTS -->
+<section class="slide" id="s17" data-title="Fusion weights" data-notes="The weight of DocLayout-YOLO relative to YOLOv10x was varied from 0.5 to 2.0 on the 50 tuning pages. Equal weights scored best, so the default stays.">
+  <div class="eyebrow rise">8 · Evaluation</div><h2 class="rise" style="--i:1">Equal fusion weights scored best</h2>
+  <div class="row" style="gap:50px;align-items:center">
+    <div style="flex:1.5"><svg id="wline" viewBox="0 0 1000 560" width="1000" height="560"></svg></div>
+    <div style="flex:1"><div class="card stat rise" style="--i:3"><div class="n gr" data-count="98.4" data-dec="1">0</div><div class="l">mAP[50:95] on the tuning pages at weight 1.0</div></div>
+    <p class="mut rise" style="--i:5;margin-top:24px">Tried relative weights of DocLayout-YOLO from 0.5 to 2.0. The default (1.0 / 1.0) is unchanged.</p></div>
+  </div>
+</section>
+
+<!-- 18 CV DESIGN -->
+<section class="slide" id="s18" data-title="Fine-tuning design" data-notes="Fine-tuning YOLOv10x on all 100 annotated pages with 5-fold cross-validation. Each page is scored by a model that never saw it. 70 pages train, 10 pick the best checkpoint, 20 are test. A final model on 90 pages is also saved. DocLayout-YOLO was not fine-tuned.">
+  <div class="eyebrow rise">9 · Fine-tuning</div><h2 class="rise" style="--i:1">5-fold cross-validation on all 100 pages</h2>
+  <div id="folds" style="margin-top:6px"></div>
+  <div class="row rise" style="--i:8;gap:16px;margin-top:20px;flex-wrap:wrap"><span class="chip">YOLOv10x · IndicDLP checkpoint</span><span class="chip">4 classes</span><span class="chip">40 epochs · 1024 px · batch 2</span><span class="chip">patience 15 · no flips</span><a class="chip ext" href="https://github.com/RajdipDhar2007/IndicDLP-Live-Layout-Studio/blob/main/cv_finetune.py" target="_blank" rel="noopener">cv_finetune.py</a><a class="chip" data-goto="s19" href="#">Results →</a></div>
+</section>
+
+<!-- 19 CV RESULTS -->
+<section class="slide" id="s19" data-title="Fine-tuning results" data-notes="Result: fine-tuning did not help. 70.7 mAP[50:95] on unseen pages versus 89.1 for the original. Almost all the loss is Caption, 33 versus 85, with only 61 boxes in total. The originals are scored on the ensemble-corrected labels.">
+  <div class="eyebrow rise">9 · Fine-tuning result</div><h2 class="rise" style="--i:1">Fine-tuning did <span class="rd">not</span> beat the original</h2>
+  <div class="row" style="gap:50px">
+    <div style="flex:1.1"><div id="ftb"></div>
+      <div class="callout rise" style="--i:6;margin-top:20px"><p>Cross-validated scores are measured on pages the model never saw during training.</p></div><div class="linkrow rise" style="--i:7"><a class="chip" data-goto="s18" href="#">← How the folds were built</a><a class="chip" data-goto="s20" href="#">Why Caption drops →</a></div></div>
+    <div style="flex:1"><h3 class="mut rise" style="--i:2;font-size:28px">AP[50:95] per class: original vs fine-tuned</h3><div id="ftc"></div></div>
+  </div>
+</section>
+
+<!-- 20 CV INSIGHT -->
+<section class="slide" id="s20" data-title="Why" data-notes="Caption has 61 boxes over 100 pages, about 12 per fold. Headline, BodyText and Subtitle stay close to the original. The folds spread by about ten points.">
+  <div class="eyebrow rise">9 · Fine-tuning result</div><h2 class="rise" style="--i:1">Where the loss comes from</h2>
+  <div class="row" style="gap:50px;align-items:center">
+    <div style="flex:1"><div class="card stat rise" style="--i:2"><div class="n rd" data-count="61">0</div><div class="l">caption boxes in all 100 pages (about 12 per fold)</div></div>
+      <div class="card stat rise" style="--i:3;margin-top:22px"><div class="n am">85 → 33</div><div class="l">Caption AP[50:95], original → fine-tuned</div></div>
+      <p class="rise" style="--i:4;margin-top:22px">Headline, Subtitle and BodyText stay close to the originals. With only 61 Caption examples, fine-tuning replaced what the checkpoint already knew about Caption.</p></div>
+    <div style="flex:1.2"><h3 class="mut rise" style="--i:2;font-size:28px">mAP[50:95] per fold (boost)</h3><div id="foldv" style="height:500px"></div></div>
+  </div>
+</section>
+
+<!-- 21 OCR -->
+<section class="slide" id="s21" data-title="Transcription" data-notes="The human-checked transcription of the 100 pages: 8,074 regions, over 1.5 million characters, 99.7 percent Bengali letters. It can serve as the reference for scoring any OCR engine. Gemini helped with the first draft; annotators checked every region.">
+  <div class="eyebrow rise">10 · Text reference</div><h2 class="rise" style="--i:1">A human-checked Bengali transcription</h2>
+  <div class="grid g4">
+    <div class="card stat rise" style="--i:2"><div class="n hl" data-count="8074" data-fmt="int">0</div><div class="l">regions with a transcription</div></div>
+    <div class="card stat rise" style="--i:3"><div class="n am" data-count="1542581" data-fmt="int">0</div><div class="l">characters in total</div></div>
+    <div class="card stat rise" style="--i:4"><div class="n gr" data-count="99.7" data-dec="1" data-suffix=" %">0</div><div class="l">of the letters are Bengali</div></div>
+    <div class="card stat rise" style="--i:5"><div class="n vi" data-count="80.7" data-dec="1">0</div><div class="l">regions per page (mean)</div></div>
+  </div>
+  <div class="row" style="gap:50px;margin-top:40px">
+    <div style="flex:1"><h3 class="mut rise" style="--i:6;font-size:28px">Mean characters per region</h3><div id="chars"></div></div>
+    <div style="flex:1"><div class="card rise" style="--i:7"><h3>Why it matters</h3><p>A ready reference for scoring any OCR engine on Bengali newspaper text.</p><p style="margin-top:14px;font-size:24px">Annotated in <a class="lk ext" href="https://labelstud.io" target="_blank" rel="noopener">Label Studio</a>.</p></div></div>
+  </div>
+</section>
+
+<!-- 22 LIMITS -->
+<section class="slide" id="s22" data-title="Limitations" data-notes="The scope of the system and the conditions it was measured under.">
+  <div class="eyebrow rise">11 · Scope</div><h2 class="rise" style="--i:1">Scope and boundaries</h2>
+  <div class="grid g3" id="lim" style="gap:22px"></div>
+</section>
+
+<!-- 23 CONCLUSION -->
+<section class="slide" id="s23" data-title="Conclusion" data-notes="Summarise the findings and the future work.">
+  <div class="eyebrow rise">12 · Conclusion</div><h2 class="rise" style="--i:1">What was delivered, and what comes next</h2>
+  <div class="row" style="gap:44px">
+    <div style="flex:1.1;display:flex;flex-direction:column;gap:18px" id="concl"></div>
+    <div style="flex:1"><h3 class="am rise" style="--i:6">Future work</h3><ul style="padding-left:30px" class="rise" style="--i:7" id="fut"></ul></div>
+  </div>
+</section>
+
+<!-- 23a ACKNOWLEDGEMENTS -->
+<section class="slide" id="s23a" data-title="Acknowledgements" data-notes="Thank the mentor, Ritam Ghose, AI4Bharat and the IndicDLP authors, NDLI and the fellow interns.">
+  <div class="eyebrow rise">Acknowledgements</div><h2 class="rise" style="--i:1">With thanks</h2>
+  <div class="grid g3" style="gap:26px">
+    <div class="card rise" style="--i:2"><h3 class="hl">Mentorship and support</h3>
+      <p style="margin-top:14px"><b style="color:var(--ink)">Dr. Sujoy Kumar Biswas</b><br><span class="mut">Mentorship and guidance</span></p>
+      <p style="margin-top:22px"><b style="color:var(--ink)">Ritam Ghose</b><br><span class="mut">Discussions, feedback, project support and the Label Studio setup</span></p></div>
+    <div class="card rise" style="--i:3"><h3 class="hl">Data and models</h3>
+      <p style="margin-top:14px"><b style="color:var(--ink)">AI4Bharat and the IndicDLP authors</b><br><span class="mut">The dataset, the models and the code, released openly</span></p>
+      <p style="margin-top:22px"><b style="color:var(--ink)">National Digital Library of India</b><br><span class="mut">The <i>Jugantar</i> scans</span></p></div>
+    <div class="card rise" style="--i:4"><h3 class="hl">Fellow interns</h3>
+      <p class="mut" style="margin-top:14px;margin-bottom:10px">Shared annotation work</p>
+      <p style="line-height:1.75"><b style="color:var(--ink)">Abhinav Dey<br>Advay Mishra<br>Agniva Roy<br>Anish Goswami<br>Gaurav Vyas<br>Shreyosee Sen<br>Sritama Kolay</b></p></div>
+  </div>
+</section>
+
+<!-- 24 THANKS -->
+<section class="slide" id="s24" data-title="Thank you" data-notes="Thank the audience and invite questions.">
+  <div style="position:absolute;left:148px;right:128px;top:210px">
+    <div class="eyebrow rise">The end</div>
+    <h1 class="rise" style="--i:1">Thank you</h1>
+    <h2 class="rise" style="--i:3;margin-top:30px;font-size:84px;color:var(--cy)">Any questions?</h2>
+    <div class="linkrow rise" style="--i:6;margin-top:60px"><a class="btn ext" href="https://github.com/RajdipDhar2007/IndicDLP-Live-Layout-Studio" target="_blank" rel="noopener">This project on GitHub</a><a class="btn ext" href="https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf" target="_blank" rel="noopener">Full report (PDF)</a><a class="btn ext" href="https://github.com/AI4Bharat/IndicDLP" target="_blank" rel="noopener">IndicDLP</a><a class="btn ext" href="https://zenodo.org/records/15881917" target="_blank" rel="noopener">Model checkpoints</a><a class="btn" data-goto="s1" href="#">Back to start ↺</a></div>
+  </div>
+</section>
+
+</div></div>
+
+<div id="hud"><button onclick="go(-1)">◀</button><button onclick="go(1)">▶</button><button onclick="toggleNav()">navigator</button><button onclick="toggle('ov')">overview</button><button onclick="toggleNotes()">notes</button><button onclick="fs()">fullscreen</button><button id="apb" onclick="autoplay()">autoplay</button><button onclick="toggle('help')">?</button></div>
+<div id="notes"></div>
+<div id="ov"><h3 style="margin-bottom:20px">Slide overview <span class="mut" style="font:400 16px var(--mono)">click to jump · O to close</span></h3><div id="ovg"></div></div>
+<div id="help"><h3>Keyboard</h3><div>
+→ / Space / PageDown ........ next step or slide<br>← / PageUp ................. previous step or slide<br>↓ / ↑ ...................... next / previous slide<br>Home / End ................. first / last slide<br>S slide navigator · P autoplay · F fullscreen · O overview · N speaker notes · B blank · ? this help<br>Links: underlined text opens a website; arrows (→) jump to another slide. Touch: swipe left / right · Click right/left edge to step</div></div>
+<div id="blank"></div>
+<script src="assets/page4_regions.js"></script>
+<script>
+/* ============ data (all figures from the report) ============ */
+const AGENDA=[["1","Motivation","Why Bengali newspapers are hard"],["2","Objectives","Five goals"],["3","Data","800 pages · 8 interns"],["4","Background","What was read first"],["5","Methodology","Flow, architecture, fusion"],["6","Results","Live demo and the ensemble"],["7","Analysis","Models, speed, agreement"],["8","Evaluation","Human labels · fine-tuning"]];
+const OBJ=[["Unify two detectors","Wrap YOLOv10x and DocLayout-YOLO so both return the same record per region."],["Fuse their output","Combine multi-scale inference and Weighted Boxes Fusion."],["Build a usable studio","Streamlit interface with live reveal, English/Bengali labels, OCR, translation and export."],["Benchmark it","Speed, count, confidence and agreement on 100 newspaper pages."],["Evaluate and fine-tune","Score against human annotation; fine-tune YOLOv10x with cross-validation."]];
+const BATCH=[["01","Abhinav Dey","1–14 Jan"],["02","Advay Mishra","14–27 Jan"],["03","Agniva Roy","28 Jan – 11 Feb"],["04","Anish Goswami","11–25 Feb"],["05","Gaurav Vyas","26 Feb – 11 Mar"],["06","Rajdip Dhar","11–26 Mar"],["07","Shreyosee Sen","27 Mar – 10 Apr"],["08","Sritama Kolay","10–25 Apr"]];
+const BG=[["IndicDLP","119,806 pages, 12 document types, 1,856,241 boxes in 42 classes. The checkpoints used here were trained on it."],["YOLOv10","Real-time detector trained for one prediction per object, so it needs no non-maximum suppression."],["DocLayout-YOLO","YOLOv10-derived, pretrained on synthetic layout pages, with a module for page-level structure and small regions."],["Weighted Boxes Fusion","Averages overlapping same-class boxes, weighted by confidence, instead of discarding the weaker ones."],["Label Studio","Where the group drew and reviewed boxes and transcriptions."],["Gemini API","Image understanding for the Bengali transcription, text generation for the English translation."]];
+const LIM=[["Layout","Rectangular region boxes, ordered by a geometric XY-cut."],["Text","Gemini reads and translates each region; the Batch 06 transcription is the reference for scoring OCR."],["Reference labels","Annotators corrected the ensemble’s pre-annotations; scores report agreement with the corrected labels."],["Data","One newspaper and period: Jugantar, March 1946, with four to five coarse classes."],["Privacy","Region images go to Google Gemini for OCR, and the OCR text goes to Gemini for translation."],["Throughput","On the Gemini free tier, a page of about 120 regions takes around ten minutes."]];
+const CONCL=["Two research checkpoints now run behind one interface: live reveal, clickable cutouts, English/Bengali labels, OCR, translation, multi-page PDFs and six export formats.","Ensemble fusion finds more regions (10,193 vs 7,966 and 8,222) at about 0.37 s per page.","Against the human-corrected labels the ensemble scores 97.9 mAP[50:95].","Cross-validated fine-tuning of YOLOv10x did not help: 70.7 against 89.1, almost all from Caption."];
+const FUT=["Evaluate on the IndicDLP validation and test splits (all 42 classes).","Annotate pages without starting from the ensemble’s proposals.","Collect human reading-order labels; score Gemini and Bengali OCR against the transcription.","Annotate more Caption boxes; fine-tune DocLayout-YOLO the same way; test on other newspapers.","Add retry, resume and per-page settings to batch mode."];
+const HEADS=["রণজি ক্রিকেট প্রতিযোগিতার ফাইনাল খেলা শুরু","মোহনবাগান ক্লাবের অগ্রগতি","রাজবন্দীদের মুক্তি প্রশ্ন?","আহারের অব্যবহিত পরে একমাত্র আরাম"];
+
+/* ============ engine ============ */
+const slides=[...document.querySelectorAll('.slide')];let cur=-1,step=0;
+const $=s=>document.querySelector(s);
+function fit(){const W=innerWidth-(document.body.classList.contains('nav-open')?300:0);const s=Math.min(W/1920,innerHeight/1080);$('#stage').style.transform='scale('+s+')'}
+addEventListener('resize',fit);fit();
+function stepsOf(i){return [...slides[i].querySelectorAll('[data-step]')]}
+function setStep(n){const st=stepsOf(cur);step=Math.max(0,Math.min(n,st.length));st.forEach((e,k)=>e.classList.toggle('on',k<step))}
+function show(i,back){
+  i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)return;
+  const prev=cur;
+  slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('past',k<i)});
+  cur=i;
+  if(prev>=0)leave(prev);
+  enter(slides[i].id);
+  const st=stepsOf(i);st.forEach(e=>e.classList.remove('on'));step=0;if(back){st.forEach(e=>e.classList.add('on'));step=st.length}
+  $('#bar').style.width=((i+1)/slides.length*100)+'%';
+  $('#notes').textContent=slides[i].dataset.notes||'';
+  history.replaceState(null,'','#'+(i+1));updateNav(i);
+  document.querySelectorAll('#ovg button').forEach((b,k)=>b.classList.toggle('cur',k===i));
+}
+function go(d){
+  if(d>0){const st=stepsOf(cur);if(step<st.length){setStep(step+1);stepHook();return}if(cur<slides.length-1)show(cur+1)}
+  else{if(step>0){setStep(step-1);return}if(cur>0)show(cur-1,true)}
+}
+function stepHook(){if(slides[cur].id==='s9')runDemo()}
+function toggle(id){$('#'+id).classList.toggle('show')}
+let ap=null;function autoplay(){if(ap){clearInterval(ap);ap=null;$('#apb').textContent='autoplay'}else{$('#apb').textContent='pause';ap=setInterval(()=>{if(cur>=slides.length-1){autoplay();return}go(1)},7000)}}
+function toggleNotes(){$('#notes').classList.toggle('show')}
+function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.target.tagName==='INPUT'){if(e.key==='Escape')e.target.blur();return}
+  const k=e.key;
+  if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();k===' '&&slides[cur].id==='s9'?runDemo():go(1)}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(-1)}
+  else if(k==='ArrowDown'){show(cur+1)}else if(k==='ArrowUp'){show(cur-1)}
+  else if(k==='Home')show(0);else if(k==='End')show(slides.length-1);
+  else if(k==='f'||k==='F')fs();else if(k==='o'||k==='O')toggle('ov');
+  else if(k==='n'||k==='N')toggleNotes();else if(k==='p'||k==='P')autoplay();else if(k==='s'||k==='S')toggleNav();else if(k==='b'||k==='B')toggle('blank');
+  else if(k==='?')toggle('help');else if(k==='Escape'){['ov','help','blank'].forEach(i=>$('#'+i).classList.remove('show'))}
+});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(d<0?1:-1);tx=null});
+addEventListener('click',e=>{if(e.target.closest('#hud,#ov,#help,#notes,#nav,#navopen,input,button,a'))return;const r=$('#viewport').getBoundingClientRect();const x=(e.clientX-r.left)/r.width;if(x>.85)go(1);else if(x<.15&&x>=0)go(-1)});
+document.addEventListener('mousemove',()=>{const h=$('#hud');h.classList.add('show');clearTimeout(window._h);window._h=setTimeout(()=>h.classList.remove('show'),2200)});
+
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-goto]');if(!a)return;e.preventDefault();const i=slides.findIndex(x=>x.id===a.dataset.goto);if(i>=0)show(i,i<cur);a.blur()},true);
+/* slide navigator */
+const NAVT={s1:'Title',s2:'Roadmap',s3:'The problem',s4:'Objectives',s5:'Data: 800 pages',s6:'Background survey',s7:'Project workflow',s8:'Architecture',s9:'Live detection demo',s9b:'Region to English',s10:'Ensemble on a dense page',s11:'Fusion explained',s12:'Published models',s13:'Speed and volume',s14:'Model agreement',s15:'Held-out accuracy',s16:'Per-class AP',s17:'Fusion weights',s18:'Cross-validation design',s19:'Fine-tuning results',s20:'Where the loss comes from',s21:'Transcription reference',s22:'Scope and boundaries',s23:'Conclusion and next steps',s23a:'Acknowledgements',s24:'Thank you'};
+const GRP={s1:'Opening',s2:'Opening',s3:'Motivation',s4:'Motivation',s5:'Data and background',s6:'Data and background',s7:'Methodology',s8:'Methodology',s9:'Results',s9b:'Results',s10:'Results',s11:'Results',s12:'Analysis',s13:'Analysis',s14:'Analysis',s15:'Evaluation',s16:'Evaluation',s17:'Evaluation',s18:'Fine-tuning',s19:'Fine-tuning',s20:'Fine-tuning',s21:'Text reference',s22:'Close',s23:'Close',s23a:'Close',s24:'Close'};
+slides.forEach(sl=>{if(NAVT[sl.id])sl.dataset.title=NAVT[sl.id]});
+(function(){let last='',h='';slides.forEach((sl,i)=>{const g=GRP[sl.id]||'';if(g!==last){h+='<div class="ng">'+g+'</div>';last=g}h+='<button class="ni" data-i="'+i+'"><b>'+(i+1)+'</b><span>'+sl.dataset.title+'</span></button>'});
+  $('#nl').innerHTML=h;
+  $('#nl').addEventListener('click',e=>{const b=e.target.closest('.ni');if(b){const i=+b.dataset.i;show(i,i<cur)}});
+  $('#nq').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#nl .ni').forEach(b=>b.style.display=(!q||b.textContent.toLowerCase().indexOf(q)>-1)?'':'none');document.querySelectorAll('#nl .ng').forEach(g=>g.style.display=q?'none':'')})})();
+function updateNav(i){document.querySelectorAll('#nl .ni').forEach((b,k)=>b.classList.toggle('cur',k===i));const c=document.querySelector('#nl .ni.cur');if(c)c.scrollIntoView({block:'nearest'})}
+function toggleNav(f){const o=f===undefined?!document.body.classList.contains('nav-open'):f;document.body.classList.toggle('nav-open',o);try{localStorage.setItem('navopen',o?'1':'0')}catch(e){}fit()}
+/* overview */
+slides.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b>'+s.dataset.title;b.onclick=()=>{$('#ov').classList.remove('show');show(i)};$('#ovg').appendChild(b)});
+
+/* helpers */
+const fmt=(v,f)=>f==='int'?Math.round(v).toLocaleString('en-US'):v;
+function countUp(el){
+  if(parseFloat(el.dataset.count)>=1e6)el.style.fontSize='62px';
+  const to=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),f=el.dataset.fmt,suf=el.dataset.suffix||'',t0=performance.now()+400,D=1700;
+  (function f2(t){const p=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-p,4),v=to*e;
+    el.textContent=(f?fmt(v,f):v.toFixed(dec))+suf;if(p<1&&el.isConnected&&slides[cur].contains(el))requestAnimationFrame(f2)})(performance.now());
+}
+function bars(host,rows,o={}){
+  host.innerHTML=rows.map((r,i)=>{const txt=r.t||(r.v<=100?r.v.toFixed(1):''+r.v);const num=parseFloat(txt.replace(/,/g,''));const dec=(txt.split('.')[1]||'').length;const isInt=txt.indexOf(',')>-1;
+    return `<div class="bar rise" style="--i:${i+(o.delay||2)};--lw:${o.lw||420}px"><div class="lab">${r.l}</div><div class="trk"><div class="fill" data-w="${r.v/(o.max||100)*100}" style="--c1:${r.c1||'#1d6fa5'};--c2:${r.c2||'#1d6fa5'}"></div></div><div class="val" style="color:${r.c1||'#1d6fa5'}" data-count="${num}" data-dec="${dec}" ${isInt?'data-fmt="int"':''}>0</div></div>`}).join('');
+  setTimeout(()=>host.querySelectorAll('.fill').forEach((f,i)=>setTimeout(()=>f.style.width=f.dataset.w+'%',i*180)),500);
+}
+function mk(h){const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+
+/* ============ per-slide builders ============ */
+const B={};
+B.s2=()=>{const AG=['s3','s4','s5','s6','s7','s9','s12','s15'];$('#agenda').innerHTML=AGENDA.map((a,i)=>`<a class="card rise" data-goto="${AG[i]}" href="#" style="--i:${i+2}"><div class="hl" style="font:600 22px var(--mono)">PART ${a[0]}</div><h3 style="margin-top:12px">${a[1]}</h3><p class="mut" style="font-size:24px">${a[2]}</p></a>`).join('')};
+B.s4=()=>{const h=$('#objs');h.innerHTML=OBJ.map((o,i)=>`<div class="card" data-step style="display:flex;gap:28px;align-items:center"><div class="grad" style="font:700 64px var(--head);width:70px">${i+1}</div><div><h3>${o[0]}</h3><p style="font-size:27px">${o[1]}</p></div></div>`).join('')};
+B.s5=()=>{$('#batches').innerHTML=BATCH.map((b,i)=>{const me=b[0]==='06';return `<div class="rise" style="--i:${i+2};display:grid;grid-template-columns:70px 280px 1fr;align-items:center;gap:18px;margin:12px 0"><div style="font:600 28px var(--mono);color:${me?'var(--am)':'var(--mut)'}">${b[0]}</div><div style="font-size:28px;${me?'font-weight:700;color:var(--ink)':''}">${b[1]}</div><div style="height:38px;border-radius:10px;background:${me?'var(--am)':'var(--navy)'};display:flex;align-items:center;padding-left:16px;font:500 21px var(--mono);color:${me?'#2a1a00':'#cfe0ff'};transform-origin:left;animation:grow 1s ${.4+i*.1}s both"> ${b[2]} 1946</div></div>`}).join('')};
+const st=document.createElement('style');st.textContent='@keyframes grow{from{transform:scaleX(0)}to{transform:none}}';document.head.appendChild(st);
+const BGU=["https://github.com/AI4Bharat/IndicDLP","https://github.com/THU-MIG/yolov10","https://github.com/opendatalab/DocLayout-YOLO","https://github.com/ZFTurbo/Weighted-Boxes-Fusion","https://labelstud.io","https://ai.google.dev/gemini-api/docs"];
+B.s6=()=>{$('#bg').innerHTML=BG.map((b,i)=>`<div class="card rise" style="--i:${i+2}"><h3 class="hl">${b[0]}</h3><p style="font-size:25px">${b[1]}</p><p style="margin-top:12px;font-size:24px"><a class="lk ext" href="${BGU[i]}" target="_blank" rel="noopener">Open ${b[0]}</a></p></div>`).join('')};
+function flowNode(x,y,w,h,cls,t,sub,d){return `<div class="node ${cls} pop" style="animation-delay:${d}s;left:${x}px;top:${y}px;width:${w}px;height:${h}px">${t}<small>${sub||''}</small></div>`}
+function flowSvg(w,h,paths,delays){return `<svg class="flow" width="${w}" height="${h}"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>${paths.map((p,i)=>`<path class="ln" pathLength="1" marker-end="url(#ah)" style="animation-delay:${delays[i]}s" d="${p}"/><circle class="dot" r="7" style="animation-delay:${delays[i]+.8}s"><animateMotion dur="3.4s" begin="${delays[i]+.8}s" repeatCount="indefinite" path="${p}"/></circle>`).join('')}</svg>`}
+B.s7=()=>{
+  const N=[["Read papers","IndicDLP, YOLOv10, WBF","a"],["Wrap detectors","one record per region","a"],["Multi-scale + WBF","fuse scales, then models","b"],["Streamlit studio","reveal, OCR, translate, export","c"],["Benchmark","100 pages: speed, agreement","d"],["Human evaluation","vs Label Studio labels","e"],["Fine-tune","YOLOv10x, 5-fold CV","b"]];
+  const W=230,gap=36,xs=N.map((_,i)=>i%4*(W+gap+66)),ys=N.map((_,i)=>i<4?40:360);
+  const pos=N.map((_,i)=>i<4?[i*(W+80),40]:[(6-i)*(W+80)+0,380]);
+  pos[4]=[3*(W+80),380];pos[5]=[2*(W+80),380];pos[6]=[1*(W+80),380];
+  let h=N.map((n,i)=>flowNode(pos[i][0],pos[i][1],W,150,n[2],n[0],n[1],i*.55+.3)).join('');
+  const c=i=>[pos[i][0]+W/2,pos[i][1]+75];
+  const P=[`M${pos[0][0]+W},115 L${pos[1][0]},115`,`M${pos[1][0]+W},115 L${pos[2][0]},115`,`M${pos[2][0]+W},115 L${pos[3][0]},115`,`M${pos[3][0]+W/2},190 L${pos[3][0]+W/2},380`,`M${pos[4][0]},455 L${pos[5][0]+W},455`,`M${pos[5][0]},455 L${pos[6][0]+W},455`];
+  $('#flow1').innerHTML=h+flowSvg(1160,640,P,[0,1,2,3,4,5].map(i=>.7+i*.55));
+  $('#flow1').style.width='1160px';$('#flow1').style.margin='10px auto 0';$('#flow1').style.transform='scale(1.25)';$('#flow1').style.transformOrigin='top center';
+};
+B.s8=()=>{
+  const A=$('#arch');
+  const nodes=[
+   [0,260,200,110,'a','Input','image or PDF<br>150 dpi'],
+   [290,110,260,110,'a','YOLOv10x','1024 px + 1280 px'],
+   [290,400,260,110,'b','DocLayout-YOLO','1024 px + 1280 px'],
+   [640,260,220,110,'c','WBF fusion','scales → models'],
+   [950,260,230,110,'d','XY-cut','reading order'],
+   [1270,110,250,110,'e','Gemini OCR','one call per region'],
+   [1270,400,250,110,'e','Translate','Bengali → English'],
+   [1560-30,260,0,0,'','','']];
+  let h=nodes.slice(0,7).map((n,i)=>flowNode(n[0]+0,n[1],n[2],n[3],n[4],n[5],n[6],[.3,1,1.2,2,2.7,3.4,3.6][i])).join('');
+  h+=`<div class="node c pop" style="--i:9;left:1560px;top:250px;width:210px;height:130px;margin-left:-130px;display:none"></div>`;
+  const P=['M200,315 C245,315 245,165 290,165','M200,315 C245,315 245,455 290,455','M550,165 C600,165 600,315 640,315','M550,455 C600,455 600,315 640,315','M860,315 L950,315','M1180,315 C1225,315 1225,165 1270,165','M1180,315 C1225,315 1225,455 1270,455'];
+  A.innerHTML=h+flowSvg(1700,700,P,[.7,.8,1.5,1.6,2.4,3.1,3.2]);
+  A.insertAdjacentHTML('beforeend',`<div class="row rise" style="--i:10;position:absolute;left:0;top:590px;gap:16px"><a class="chip ext" href="https://streamlit.io" target="_blank" rel="noopener">Streamlit UI</a><a class="chip" data-goto="s9" href="#">See it live →</a><span class="chip">Exports: PNG · JSON · COCO · PAGE-XML · HTML · text</span><span class="chip">EN / বাংলা interface</span></div>`);
+  A.style.width='1700px';
+};
+/* demo */
+let demoT=0;
+function buildDemo(){
+  const pg=$('#pg');pg.querySelectorAll('.rg').forEach(e=>e.remove());
+  const col={H:'var(--H)',S:'var(--S)',B:'var(--B)'};
+  window._rg=PAGE4.regions.map(r=>{const d=document.createElement('div');d.className='rg';d.style.cssText=`--c:${col[r[0]]};left:${r[1]*100}%;top:${r[2]*100}%;width:${r[3]*100}%;height:${r[4]*100}%`;pg.appendChild(d);return {el:d,c:r[0],y:r[2]}});
+  window._rg.sort((a,b)=>a.y-b.y);
+}
+function runDemo(){
+  const my=++demoT;buildDemo();
+  const sc=$('#scan'),pgH=875,D=6500,t0=performance.now();
+  const cnt={H:0,S:0,B:0};['H','S','B'].forEach(k=>$('#c'+k).textContent='0');
+  let i=0;$('#ocr').textContent='';
+  (function tick(t){
+    if(my!==demoT)return;
+    const p=Math.min(1,(t-t0)/D);sc.style.opacity=p<1?1:0;sc.style.top=(p*pgH)+'px';
+    while(i<_rg.length&&_rg[i].y<=p){_rg[i].el.classList.add('on');cnt[_rg[i].c]++;i++}
+    ['H','S','B'].forEach(k=>$('#c'+k).textContent=cnt[k]);
+    if(p<1)requestAnimationFrame(tick);else typeHeads(my);
+  })(performance.now());
+}
+function typeHeads(my){
+  let hi=0,ci=0;const el=$('#ocr');
+  (function t(){if(my!==demoT)return;const s=HEADS[hi%HEADS.length];
+    if(ci<=s.length){el.textContent=s.slice(0,ci++);setTimeout(t,60)}else{setTimeout(()=>{hi++;ci=0;t()},1600)}})();
+}
+B.s9=()=>{setTimeout(()=>{if(slides[cur].id==='s9')runDemo()},500)};
+/* WBF animation */
+B.s11=()=>{
+  const s=$('#wbf');
+  s.innerHTML=`<rect x="1" y="1" width="898" height="558" rx="20" fill="#ffffff" stroke="#d9dce3"/>
+  <text x="40" y="56" fill="#667085" font-family="Inter,sans-serif" font-size="24">same headline, two detectors</text>
+  <g style="animation:wA 7s ease-in-out infinite"><rect id="ba" x="150" y="170" width="520" height="150" rx="6" fill="rgba(29,111,165,.10)" stroke="#1d6fa5" stroke-width="5"/><text x="150" y="150" fill="#1d6fa5" font-size="26" font-family="Inter,sans-serif">YOLOv10x · 0.71</text></g>
+  <g style="animation:wB 7s ease-in-out infinite"><rect x="185" y="190" width="520" height="155" rx="6" fill="rgba(192,122,12,.12)" stroke="#c07a0c" stroke-width="5"/><text x="185" y="380" fill="#c07a0c" font-size="26" font-family="Inter,sans-serif">DocLayout-YOLO · 0.64</text></g>
+  <g style="animation:wF 7s ease-in-out infinite"><rect x="168" y="180" width="520" height="152" rx="6" fill="rgba(35,120,94,.18)" stroke="#23785e" stroke-width="6"/><text x="180" y="262" fill="#14213d" font-size="30" font-weight="600" font-family="Source Serif 4,serif">fused box</text></g>
+  <style>@keyframes wA{0%,12%{opacity:0;transform:translateX(-30px)}22%,52%{opacity:1;transform:none}70%,100%{opacity:0}}
+  @keyframes wB{0%,22%{opacity:0;transform:translateX(30px)}32%,52%{opacity:1;transform:none}70%,100%{opacity:0}}
+  @keyframes wF{0%,52%{opacity:0;transform:scale(1.15)}68%,92%{opacity:1;transform:none}100%{opacity:0}}</style>
+  <text x="40" y="500" fill="#2b3445" font-size="26" font-family="Inter,sans-serif">confidence-weighted average of the coordinates</text>`;
+};
+B.s12=()=>bars($('#pub'),[{l:'YOLOv10x (UED-mini)',v:57.7,c1:'#1d6fa5'},{l:'YOLOv10x (no UED-mini)',v:55.0,c1:'#8c97ab',c2:'#8c97ab'},{l:'DocLayout-YOLO',v:54.5,c1:'#c07a0c',c2:'#c07a0c'}],{max:65,lw:430});
+B.s13=()=>{
+  bars($('#regs'),[{l:'YOLOv10x',v:7966,t:'7,966'},{l:'DocLayout-YOLO',v:8222,t:'8,222',c1:'#c07a0c',c2:'#c07a0c'},{l:'Ensemble',v:10193,t:'10,193',c1:'#23785e',c2:'#23785e'}],{max:10500,lw:260,delay:3});
+  bars($('#times'),[{l:'YOLOv10x',v:195,t:'195',c1:'#1d6fa5'},{l:'DocLayout',v:169,t:'169',c1:'#c07a0c',c2:'#c07a0c'},{l:'Ensemble',v:369,t:'369',c1:'#23785e',c2:'#23785e'}],{max:420,lw:180,delay:3});
+};
+B.s14=()=>{
+  const R=[["86.3 %","YOLOv10x boxes found by DocLayout-YOLO",86.3,'#1d6fa5'],["83.7 %","DocLayout-YOLO boxes found by YOLOv10x",83.7,'#c07a0c'],["99.2 %","YOLOv10x boxes kept in the ensemble",99.2,'#23785e'],["99.4 %","DocLayout-YOLO boxes kept in the ensemble",99.4,'#54457f']];
+  $('#rings').innerHTML=R.map((r,i)=>{const C=2*Math.PI*90;return `<div class="card rise" style="--i:${i+2};text-align:center"><svg width="240" height="240" viewBox="0 0 240 240"><circle cx="120" cy="120" r="90" fill="none" stroke="#e9ebf0" stroke-width="22"/><circle cx="120" cy="120" r="90" fill="none" stroke="${r[3]}" stroke-width="22" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 120 120)" style="transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1) ${.5+i*.2}s" data-o="${C*(1-r[2]/100)}"/><text x="120" y="134" text-anchor="middle" fill="#14213d" font-family="Source Serif 4" font-weight="700" font-size="46">${r[0]}</text></svg><p style="font-size:24px">${r[1]}</p></div>`}).join('');
+  setTimeout(()=>document.querySelectorAll('#rings circle[data-o]').forEach(c=>c.style.strokeDashoffset=c.dataset.o),300);
+  document.querySelectorAll('#rings text').forEach((t,i)=>{const to=R[i][2],t0=performance.now()+500+i*200;(function f(n){const q=Math.max(0,Math.min(1,(n-t0)/1800)),e=1-Math.pow(1-q,4);t.textContent=(to*e).toFixed(1)+' %';if(q<1&&slides[cur].id==='s14')requestAnimationFrame(f)})(performance.now())});
+};
+B.s15=()=>bars($('#prog'),[{l:'YOLOv10x, single scale',v:84.1,c1:'#8c97ab',c2:'#8c97ab'},{l:'DocLayout-YOLO, single scale',v:85.0,c1:'#8c97ab',c2:'#8c97ab'},{l:'YOLOv10x, multi-scale boost',v:89.8,c1:'#1d6fa5'},{l:'DocLayout-YOLO, multi-scale boost',v:90.3,c1:'#c07a0c',c2:'#c07a0c'},{l:'Ensemble fusion (equal weights)',v:97.9,c1:'#23785e',c2:'#23785e'}],{max:100,lw:520});
+B.s16=()=>{
+  const rows=[["Headline",683,82.7,89.3,87.4,92.6,96.6],["Subtitle",745,71.1,76.7,87.2,94.1,97.1],["BodyText","2,963",92.5,95.1,92.8,95.3,97.9],["Caption",22,80.1,92.4,66.4,76.2,98.8],["Image",693,94.3,95.8,91.3,93.5,98.9]];
+  const heat=v=>`background:rgba(29,111,165,${((v-60)/40*.45).toFixed(2)})`;
+  $('#pc').innerHTML=`<tr><th>CLASS</th><th class="num">GT BOXES</th><th class="num">YOLOv10x</th><th class="num">+ boost</th><th class="num">DocLayout</th><th class="num">+ boost</th><th class="num">ENSEMBLE</th></tr>`+rows.map((r,k)=>`<tr class="rw" style="animation-delay:${.7+k*.2}s"><td><b>${r[0]}</b></td><td class="num mut">${r[1]}</td>${r.slice(2).map(v=>`<td class="num" style="${heat(v)}">${v.toFixed(1)}</td>`).join('')}</tr>`).join('');
+};
+B.s17=()=>{
+  const d=[[.5,96.5],[.75,97.8],[1,98.4],[1.5,97.7],[2,97.4]];
+  const X=v=>100+(v-.5)/1.5*800,Y=v=>480-(v-96)/3*400;
+  const pts=d.map(p=>[X(p[0]),Y(p[1])]);const path='M'+pts.map(p=>p.join(' ')).join(' L');
+  $('#wline').innerHTML=`<rect x="1" y="1" width="998" height="558" rx="20" fill="#ffffff" stroke="#d9dce3"/>
+  ${[96,97,98,99].map(v=>`<line x1="100" x2="900" y1="${Y(v)}" y2="${Y(v)}" stroke="#d9dce3"/><text x="80" y="${Y(v)+8}" fill="#667085" text-anchor="end" font-size="24" font-family="Inter">${v}</text>`).join('')}
+  ${d.map(p=>`<text x="${X(p[0])}" y="530" fill="#667085" text-anchor="middle" font-size="24" font-family="Inter">${p[0]}</text>`).join('')}
+  <path d="${path}" fill="none" stroke="#1d6fa5" stroke-width="6" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="animation:ln 2.2s .6s forwards ease-out"/>
+  ${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i===2?16:10}" fill="${i===2?'#c07a0c':'#1d6fa5'}" opacity="0" style="animation:fi .5s ${1+i*.4}s forwards"/><text x="${p[0]}" y="${p[1]-26}" text-anchor="middle" fill="#14213d" font-size="26" font-weight="600" font-family="Source Serif 4" opacity="0" style="animation:fi .5s ${1.1+i*.4}s forwards">${d[i][1]}</text>`).join('')}
+  <text x="500" y="42" fill="#667085" text-anchor="middle" font-size="24" font-family="Inter">DocLayout-YOLO weight relative to YOLOv10x</text>
+  <path d="${path} L${pts[4][0]} 480 L${pts[0][0]} 480 Z" fill="rgba(29,111,165,.10)" opacity="0" style="animation:fi 1s 2.6s forwards"/><circle cx="${pts[2][0]}" cy="${pts[2][1]}" r="16" fill="none" stroke="#c07a0c" stroke-width="3" style="animation:pulse 1.8s 2s ease-out infinite"/><style>@keyframes ln{to{stroke-dashoffset:0}}@keyframes fi{to{opacity:1}}</style>`;
+};
+B.s18=()=>{
+  let h='';for(let f=0;f<6;f++){
+    let cells='';for(let i=0;i<50;i++){ // 50 blocks, each = 2 pages
+      let c='#2a3b66';const pos=i;
+      if(f<5){const isTest=(Math.floor(i))%5===f; // page-level pattern
+        c=isTest?'#23785e':(i%4===1?'#c07a0c':'#1d3557')}
+      else c=(i%4===1?'#c07a0c':'#1d3557');
+      cells+=`<i style="background:${c};animation-delay:${(f*.18+i*.012+.5).toFixed(2)}s"></i>`}
+    h+=`<div class="rise" style="--i:${f+3};display:grid;grid-template-columns:150px 1fr 210px;gap:20px;align-items:center;margin:14px 0"><div style="font:600 26px var(--mono);color:${f<5?'var(--ink)':'var(--am)'}">${f<5?'fold '+f:'final'}</div><div class="cells">${cells}</div><div class="mut" style="font:500 22px var(--mono)">${f<5?'20 test pages':'90 train'}</div></div>`}
+  $('#folds').innerHTML=`<div class="legend rise" style="--i:2;margin-bottom:4px"><span><i class="sw" style="background:#1d3557"></i>train (70)</span><span><i class="sw" style="background:#c07a0c"></i>checkpoint selection (10)</span><span><i class="sw" style="background:#23785e"></i>unseen test (20)</span></div>`+h;
+  const s=document.createElement('style');s.id='cellst';if(!$('#cellst')){s.textContent='.cells{display:grid;grid-template-columns:repeat(50,1fr);gap:4px}.cells i{height:42px;border-radius:5px;display:block;opacity:0;animation:cp .4s both}@keyframes cp{from{opacity:0;transform:scaleY(.2)}to{opacity:1;transform:none}}';document.head.appendChild(s)}
+};
+B.s19=()=>{
+  bars($('#ftb'),[{l:'Ensemble (originals)',v:97.7,c1:'#23785e',c2:'#23785e'},{l:'Original YOLOv10x, boost',v:89.1,c1:'#1d6fa5'},{l:'Fine-tuned, boost (CV)',v:70.7,c1:'#a8323f',c2:'#a8323f'},{l:'Fine-tuned, single (CV)',v:69.7,c1:'#a8323f',c2:'#a8323f'}],{max:100,lw:400});
+  const C=[["Headline",83.0,80.3],["Subtitle",73.8,74.8],["BodyText",92.8,90.4],["Caption",85.4,33.2]];
+  $('#ftc').innerHTML=C.map((c,i)=>`<div class="rise" style="--i:${i+3};margin:18px 0"><div style="font-size:26px;margin-bottom:6px">${c[0]}</div><div style="display:grid;grid-template-columns:1fr 90px;gap:14px;align-items:center;margin:4px 0"><div class="trk" style="height:26px;background:#e9ebf0;border-radius:8px;overflow:hidden"><div class="fill" data-w="${c[1]}" style="height:100%;width:0;background:#8c97ab;border-radius:8px;transition:width 1.3s ${.6+i*.15}s"></div></div><b style="font:600 26px var(--head)">${c[1]}</b></div><div style="display:grid;grid-template-columns:1fr 90px;gap:14px;align-items:center"><div class="trk" style="height:26px;background:#e9ebf0;border-radius:8px;overflow:hidden"><div class="fill" data-w="${c[2]}" style="height:100%;width:0;background:${c[0]==='Caption'?'#a8323f':'#1d6fa5'};border-radius:8px;transition:width 1.3s ${.8+i*.15}s"></div></div><b style="font:600 26px var(--head);color:${c[0]==='Caption'?'#a8323f':'#1d6fa5'}">${c[2]}</b></div></div>`).join('')+`<p class="mut" style="font-size:22px">grey: original · colour: fine-tuned (cross-validated)</p>`;
+  setTimeout(()=>document.querySelectorAll('#ftc .fill').forEach(f=>f.style.width=f.dataset.w+'%'),500);
+};
+B.s20=()=>{
+  const v=[66.5,76.5,76.6,68.9,73.2];
+  $('#foldv').innerHTML=`<div style="position:relative;height:100%;display:flex;align-items:flex-end;gap:26px;padding:0 10px 40px;border-bottom:2px solid var(--line)">${v.map((x,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><b style="font:600 30px var(--head);margin-bottom:10px;opacity:0;animation:fi .5s ${1.2+i*.15}s forwards">${x}</b><div style="width:100%;height:0;background:#1d6fa5;border-radius:4px 4px 0 0;transition:height 1.4s cubic-bezier(.2,.8,.2,1) ${.4+i*.15}s" data-h="${x/100*400}"></div><span class="mut" style="position:absolute;bottom:0;font:500 22px var(--mono);margin-top:8px">fold ${i}</span></div>`).join('')}</div><div class="am" style="font:600 26px var(--mono);margin-top:10px">mean 72.3 · range 66.5–76.6</div>`;
+  const labs=$('#foldv').querySelectorAll('span');labs.forEach((s,i)=>{s.style.position='static';s.style.marginTop='8px'});
+  setTimeout(()=>$('#foldv').querySelectorAll('[data-h]').forEach(b=>b.style.height=b.dataset.h+'px'),300);
+  if(!$('#fist')){const s=document.createElement('style');s.id='fist';s.textContent='@keyframes fi{to{opacity:1}}';document.head.appendChild(s)}
+};
+B.s21=()=>bars($('#chars'),[{l:'BodyText',v:278.4,c1:'#1d6fa5'},{l:'Caption',v:73.7,c1:'#23785e',c2:'#23785e'},{l:'Headline',v:30.6,c1:'#a8323f',c2:'#a8323f'},{l:'Subtitle',v:28.2,c1:'#c07a0c',c2:'#c07a0c'}],{max:300,lw:170,delay:7});
+B.s22=()=>{$('#lim').innerHTML=LIM.map((l,i)=>`<div class="card rise" style="--i:${i+2}"><h3 class="am">${l[0]}</h3><p style="font-size:25px">${l[1]}</p></div>`).join('')};
+B.s23=()=>{queueMicrotask(()=>{const o=$('#l23');if(o)o.remove();$('#fut').insertAdjacentHTML('afterend','<div id="l23" class="linkrow rise" style="--i:12"><a class="chip" data-goto="s9" href="#">Live demo →</a><a class="chip" data-goto="s15" href="#">Evaluation →</a><a class="chip" data-goto="s19" href="#">Fine-tuning →</a><a class="chip ext" href="https://github.com/RajdipDhar2007/IndicDLP-Live-Layout-Studio" target="_blank" rel="noopener">Repository</a><a class="chip ext" href="https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf" target="_blank" rel="noopener">Full report (PDF)</a></div>')});
+  $('#concl').innerHTML=CONCL.map((c,i)=>`<div class="card rise" style="--i:${i+2};padding:22px 28px"><p style="font-size:27px"><span class="gr">●</span>&nbsp; ${c}</p></div>`).join('');
+  $('#fut').innerHTML=FUT.map((f,i)=>`<li class="rise" style="--i:${i+6};margin:10px 0;font-size:27px">${f}</li>`).join('');
+};
+B.s1=()=>{const pg=$('#pg1');if(pg.dataset.b)return;pg.dataset.b=1;const col={H:'var(--H)',S:'var(--S)',B:'var(--B)'};PAGE4.regions.forEach(r=>{const d=document.createElement('div');d.className='rg on';d.style.cssText=`--c:${col[r[0]]};left:${r[1]*100}%;top:${r[2]*100}%;width:${r[3]*100}%;height:${r[4]*100}%;opacity:0;animation:rgi .5s ${(1.2+r[2]*4.5).toFixed(2)}s both`;pg.insertBefore(d,$('#scan1'))})};
+let pipeTok=0;
+const ENG=["The Ranji cricket tournament final begins","Progress of the Mohun Bagan Club","The question of releasing political prisoners?","The only relief immediately after a meal"];
+B.s9b=()=>{
+  const my=++pipeTok;const L=$('#plist');
+  L.innerHTML=HEADS.map((h,i)=>`<div class="it" id="pit${i}"><b>${i+1}</b><span>${h}</span></div>`).join('');
+  const bn=$('#pbn'),en=$('#pen');
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const type=async(el,txt,sp)=>{el.classList.add('caret');for(let k=1;k<=txt.length;k++){if(my!==pipeTok)return false;el.textContent=txt.slice(0,k);await wait(sp)}el.classList.remove('caret');return true};
+  (async()=>{
+    await wait(1200);
+    for(let r=0;;r++){
+      const i=r%HEADS.length;
+      if(i===0&&r>0){L.querySelectorAll('.it').forEach(e=>e.className='it');await wait(500)}
+      if(my!==pipeTok)return;
+      $('#pidx').textContent='region '+(i+1)+' of '+HEADS.length;bn.textContent='';en.textContent='';
+      L.querySelectorAll('.it').forEach((e,k)=>{if(k===i)e.classList.add('cur')});
+      if(!await type(bn,HEADS[i],55))return;await wait(450);
+      if(!await type(en,ENG[i],32))return;await wait(1300);
+      if(my!==pipeTok)return;
+      const it=$('#pit'+i);it.classList.remove('cur');it.classList.add('done');
+    }
+  })();
+};
+B.s24=()=>{};B.s3=()=>{};B.s10=()=>{};
+function enter(id){
+  (B[id]||(()=>{}))();
+  slides[cur].querySelectorAll('[data-count]').forEach(countUp);
+}
+function leave(i){demoT++;pipeTok++;}
+
+
+/* init: build steps-bearing slides once */
+slides.forEach((s,i)=>{if(i>0)s.insertAdjacentHTML('beforeend','<div class="pn">'+(i+1)+' / '+slides.length+'</div>')});
+let _sv=null;try{_sv=localStorage.getItem('navopen')}catch(e){}
+toggleNav(_sv===null?innerWidth>=1200:_sv==='1');
+show((+location.hash.slice(1)||1)-1);
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# IndicDLP Live Layout Studio (app.py)
+# Extracting Data From Historical Newspaper Scans: IndicDLP Live Layout Studio (app.py)
 # Python 3.10 or newer. CPU-only machines work too, just slower.
 
 streamlit>=1.57          # tested with 1.64.0
