@@ -295,6 +295,10 @@ The number of regions varies from page to page: the same detectors handle a page
 
 ![Human-checked regions on a sparse, a typical and a dense page](figures/n5_density.jpg)
 
+The same two bands of page 4 as predicted by YOLOv10x alone, DocLayout-YOLO alone and the fused ensemble (confidence 0.5 or higher). Over the whole page the three keep 81, 77 and 93 regions. In the top band DocLayout-YOLO leaves the middle headline (*Mohun Bagan*) unboxed, while YOLOv10x and the ensemble box all three headlines (10 regions against 8); in the lower band the two single models find 13 regions each and the ensemble 14.
+
+![YOLOv10x alone, DocLayout-YOLO alone and the fused ensemble on the same page regions](figures/n7_models.jpg)
+
 ### 5.2 Descriptive analysis
 
 **Mean over the 100 Batch 06 pages**
