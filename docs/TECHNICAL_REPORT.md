@@ -55,6 +55,16 @@ Layout analysis turns it into a list of **boxes**, each a rectangle `(x1, y1, x2
 This list is needed before text can be read, searched, indexed or made accessible.
 India has a very large body of Bengali and other Indic print, much of it archival, and layout models trained mostly on English scientific papers transfer poorly to it.
 
+### The problem in pictures
+
+Four details cut from one page of *Jugantar* show why a 1946 Bengali page is hard to read by machine: tiny type in narrow columns, faded and skewed headlines in conjunct letters, decorative advertisements, and pictures printed as dots.
+
+![Four reasons a 1946 Bengali page is hard to read by machine](figures/n1_problem.jpg)
+
+Pages of the same newspaper also differ widely, from 11 regions on one page of Batch 06 to 140 on another.
+
+![Four pages from Batch 06](figures/n2_pages.jpg)
+
 ### 2.2 Technology involved
 
 | Area | Technology |
@@ -175,6 +185,12 @@ flowchart LR
 12. **Benchmarking.** `evaluation/benchmark.py` measures size, parameters, latency, detections, confidence, and inter-model agreement on the 100 Batch 06 pages.
 13. **Evaluation against human annotation.** `evaluation/evaluate_fusion.py` computes per-class COCO-style AP (`evaluation/detmetrics.py`) for each single model, the multi-scale boost and ensemble fusion on the 100 annotated pages (Section 5.4). Even-numbered pages tune the per-model fusion weights (grid 0.5-2.0); odd-numbered pages are held out for scoring. The same script runs on the IndicDLP test split when that dataset is downloaded.
 
+The figures below follow one page through the pipeline: detected regions, cutouts, the Bengali text read from each cutout, and the English translation; then more cutouts with their human-checked text, by region class.
+
+![From scan to text in two languages](figures/n3_pipeline.jpg)
+
+![Cutouts and human-checked Bengali text by region class](figures/n4_cutouts.jpg)
+
 ### 4.3 Data
 
 | Item | Details |
@@ -275,6 +291,10 @@ xychart-beta
 
 YOLOv10x leads by 3.2 points, and its UED-mini pretraining adds about 2.7 points (57.7 vs 55.0).
 
+The number of regions varies from page to page: the same detectors handle a page of 11 regions and a page of 140.
+
+![Human-checked regions on a sparse, a typical and a dense page](figures/n5_density.jpg)
+
 ### 5.2 Descriptive analysis
 
 **Mean over the 100 Batch 06 pages**
@@ -313,6 +333,10 @@ OCR was not timed here: the app reads text with Gemini (cloud) and the text refe
 No hypothesis test or confidence interval was computed. The speed benchmark (100 pages) is descriptive and has no ground truth, and the 50 held-out pages of Section 5.4 come from one newspaper and period. Differences of about one point in mAP between pipelines are therefore descriptive and should not be read as statistically significant.
 
 ### 5.4 Evaluation against human annotation (Batch 06)
+
+The reference was made in a loop: the ensemble proposed boxes and annotators corrected them in Label Studio. This is why the scores measure agreement with a corrected reference and not independent accuracy.
+
+![The annotation loop: scan, ensemble proposal, corrected reference](figures/n6_loop.jpg)
 
 **Data.** 100 scanned pages of the Bengali newspaper *Jugantar* (11-26 March 1946, NDLI) from the Label Studio export of 2026-11-21 (kept locally as `export_2026-11-21/`, not in the repository): 9,621 regions in 5 classes (BodyText 5,232, Image 1,547, Subtitle 1,530, Headline 1,251, Caption 61). The other five classes of the earlier export (Header, Footer, Folio, PageNumber, Flag) are no longer annotated, so they have no ground truth and are shown as "-". The 50 even-numbered pages tune the fusion weights; the 50 odd-numbered pages (5,106 regions, counts per class below) are held out and scored. The detectors' 42 classes are folded onto the annotation classes (`LS_CLASS_MAP` in `evaluation/evaluate_fusion.py`; advertisements are counted as `Image`, all other text classes as `BodyText`, which is an assumption). Metric: COCO-style AP over IoU 0.50-0.95 (101-point), confidence cut-off 0.001, inference size 1024 (second scale 1280). The models are run on the **original** page images (`batch_06/`); the export's own `images/` folder has the boxes drawn on it and must not be used for scoring or training. Reproduce with:
 
