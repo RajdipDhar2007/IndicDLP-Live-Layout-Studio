@@ -406,6 +406,10 @@ AP[50:95] per class. Per-fold mAP[50:95] of the fine-tuned boost: 66.5, 76.5, 76
 
 **Reading the result.** Fine-tuning did **not** beat the originals: 70.7 against 89.1 for the same model before fine-tuning. Headline, BodyText and Subtitle land close to (Subtitle slightly above) the originals, and almost the whole gap is Caption, which has only 61 boxes in 100 pages (about 12 per fold), so the model has too few examples to keep what the checkpoint already knew. The originals are also flattered by the circularity of Section 5.4 (the annotators corrected their own output), whereas the cross-validated scores are the honest, unseen-page ones, so the two groups of rows are not on equal footing. The final model trained on 90 pages is not scored here, because every page is already used. The fine-tuned detector is not used in the app. One seed, one newspaper, four classes.
 
+Counting boxes makes the Caption failure concrete. At confidence 0.25 and IoU 0.5, the original checkpoint finds 56 of the 61 human-labelled captions as Caption, while the cross-validated fine-tuned models find 14. Three captions the original found and the fine-tuned model (which had not seen those pages) missed:
+
+![Three held-out captions: found by the original checkpoint, missed by the fine-tuned model](figures/n8_caption.jpg)
+
 ### 5.6 OCR text of Batch 06 (human-checked reference)
 
 For the 100 Batch 06 pages the OCR text is taken from the annotator's folder `Rajdip_Dhar/2_readable_export/json` (one file per page, every region with its class, box and transcription). No OCR engine is run to produce it. `evaluation/ocr_reference_stats.py` summarises it into `results/batch06_ocr_reference.json`. The transcription was kept while annotating (Gemini helped with it), so it is a very good reference but not independent ground truth.
