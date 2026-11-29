@@ -3,7 +3,7 @@ rem One-click start: Label Studio (9091) + OCR backend (9090) + OCR driver for a
 rem Safe to re-run any time: regions that already have text are skipped, so only blank ones use Gemini requests.
 setlocal
 rem Paths are relative to this bat file (backend folder is a sibling of this one), so moving the project won't break it.
-set "WORK_DIR=%~dp0"
+set "WORK_DIR=%~dp0.."
 if "%WORK_DIR:~-1%"=="\" set "WORK_DIR=%WORK_DIR:~0,-1%"
 set "BACKEND_DIR=%WORK_DIR%\..\newspaper-ocr-backend-master"
 
@@ -26,7 +26,7 @@ if errorlevel 1 (
 echo [2/3] OCR backend...
 curl -s -m 3 -o nul http://localhost:9090/health
 if errorlevel 1 (
-  start "OCR backend" /min /d "%BACKEND_DIR%" cmd /c ""backend-env\Scripts\python.exe" app.py > "%WORK_DIR%\backend.log" 2>&1"
+  start "OCR backend" /min /d "%BACKEND_DIR%" cmd /c ""backend-env\Scripts\python.exe" app.py > "%WORK_DIR%\data\backend.log" 2>&1"
   call :wait http://localhost:9090/health 60
 ) else (
   echo       already running - NOTE: it keeps the settings it was started with
@@ -34,9 +34,9 @@ if errorlevel 1 (
 
 start "" http://localhost:9091/projects/2/data
 
-echo [3/3] OCR driver - leave this window open. Progress: ocr_progress.json
+echo [3/3] OCR driver - leave this window open. Progress: data\ocr_progress.json
 cd /d "%WORK_DIR%"
-"%BACKEND_DIR%\backend-env\Scripts\python.exe" ocr_driver.py
+"%BACKEND_DIR%\backend-env\Scripts\python.exe" "%WORK_DIR%\annotation\ocr_driver.py"
 echo.
 echo Driver stopped. See the last lines above (daily quota / error / finished).
 pause

@@ -24,7 +24,7 @@ from ultralytics import YOLO
 # ========================================================================================
 # 1. Configuration & Paths
 # ========================================================================================
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parents[1]
 
 # Set your input directory containing 10 broadsheet scans:
 INPUT_SCANS_DIR = os.environ.get("INPUT_SCANS_DIR", str(BASE_DIR / "scans"))

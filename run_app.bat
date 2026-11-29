@@ -15,7 +15,7 @@ if errorlevel 1 (
 )
 
 echo Starting the app. A browser tab will open; close this window to stop it.
-"%PY%" -m streamlit run app.py
+"%PY%" -m streamlit run studio/app.py
 if errorlevel 1 (
     echo.
     echo The app stopped with an error. If a package is missing, run:  "%PY%" -m pip install -r requirements.txt

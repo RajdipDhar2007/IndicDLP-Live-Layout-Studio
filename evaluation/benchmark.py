@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image
 import torch
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 IMGS = sorted(p for p in (ROOT / "batch_06").glob("*") if p.suffix.lower() in {".png", ".jpg"})
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
 CONF, IOU, SIZE, REPS = 0.25, 0.70, 1024, 3
@@ -119,7 +119,7 @@ def main():
         "yolo_in_ens": st.mean(agreement(boosted[n]["YOLOv10x"], boosted[n]["Ensemble"]) for n in single),
         "doclayout_in_ens": st.mean(agreement(boosted[n]["DocLayout-YOLO"], boosted[n]["Ensemble"]) for n in single),
     }
-    (ROOT / "benchmark_results.json").write_text(json.dumps(res, indent=2))
+    (ROOT / "results" / "benchmark_results.json").write_text(json.dumps(res, indent=2))
     print("done", res["agreement"])
 
 

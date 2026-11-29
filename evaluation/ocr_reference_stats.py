@@ -12,7 +12,7 @@ import json
 import statistics
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def script_of(ch: str) -> str:
@@ -29,7 +29,7 @@ def script_of(ch: str) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--json-dir", default=str(ROOT / "Rajdip_Dhar" / "2_readable_export" / "json"))
-    ap.add_argument("--out", default=str(ROOT / "batch06_ocr_reference.json"))
+    ap.add_argument("--out", default=str(ROOT / "results" / "batch06_ocr_reference.json"))
     a = ap.parse_args()
 
     files = sorted(Path(a.json_dir).glob("*.json"))

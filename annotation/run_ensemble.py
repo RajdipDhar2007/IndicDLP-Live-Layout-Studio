@@ -8,7 +8,7 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "studio"))
 import app as A  # noqa: E402  (importing runs only module-level setup; main() is guarded)
 from PIL import Image  # noqa: E402
 

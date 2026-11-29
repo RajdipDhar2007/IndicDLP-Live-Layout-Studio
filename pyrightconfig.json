@@ -1,4 +1,4 @@
 {
-  "extraPaths": ["."],
-  "include": ["*.py", "tests"]
+  "extraPaths": ["studio", "evaluation"],
+  "include": ["studio", "evaluation", "training", "annotation", "experiments", "tests"]
 }

@@ -171,7 +171,7 @@ Non-maximum suppression keeps the single best box and drops the rest. **WBF aver
 | Translation | Google Gemini, Bengali to English, with its own API key |
 | Super-resolution | ESPCN ×2 (OpenCV) for small cutouts |
 | PDF input | PyMuPDF |
-| Reading order, exports | Recursive XY-cut; COCO JSON, PAGE-XML and HTML writers; per-class AP in `detmetrics.py` |
+| Reading order, exports | Recursive XY-cut; COCO JSON, PAGE-XML and HTML writers; per-class AP in `evaluation/detmetrics.py` |
 | Interface | Streamlit with a small JavaScript component for clickable boxes |
 | Runtime | Python, PyTorch (CUDA or CPU), Pillow, NumPy, OpenCV |
 
@@ -187,7 +187,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1                       # Linux/macOS: source .venv/bin/activate
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128   # CPU only: pip install torch torchvision
 pip install -r requirements.txt
-python -m streamlit run app.py                     # opens http://localhost:8501
+python -m streamlit run studio/app.py                     # opens http://localhost:8501
 ```
 
 1. On first launch the sidebar offers a **Download weights** button for each missing checkpoint (about 225 MB, [Zenodo record 15881917](https://zenodo.org/records/15881917)).
@@ -307,8 +307,8 @@ The weight of DocLayout-YOLO relative to YOLOv10x was varied on the 50 tuning pa
 Reproduce with:
 
 ```bash
-python benchmark.py                                                         # speed and agreement (100 pages)
-python evaluate_fusion.py --ls-images batch_06 --ls-json export_2026-11-21/json --out-prefix batch06
+python evaluation/benchmark.py                                                         # speed and agreement (100 pages)
+python evaluation/evaluate_fusion.py --ls-images batch_06 --ls-json export_2026-11-21/json --out-prefix batch06
 ```
 
 ---
@@ -328,7 +328,7 @@ flowchart LR
     style Z fill:#1d3557,color:#fff
 ```
 
-*Setup:* 4 classes (Headline, Subtitle, BodyText, Caption), 40 epochs, 1024 px, batch 2, early-stopping patience 15, no flips or rotation, seed 0. Code: [`cv_finetune.py`](cv_finetune.py). Results: [`cv_batch06_results.json`](cv_batch06_results.json).
+*Setup:* 4 classes (Headline, Subtitle, BodyText, Caption), 40 epochs, 1024 px, batch 2, early-stopping patience 15, no flips or rotation, seed 0. Code: [`training/cv_finetune.py`](training/cv_finetune.py). Results: [`results/cv_batch06_results.json`](results/cv_batch06_results.json).
 
 | Pipeline (100 pages) | mAP50 | mAP[50:95] |
 |---|:---:|:---:|
@@ -440,23 +440,18 @@ pie showData
 
 ## 🗂️ Repository map
 
-| Path | Purpose |
+| Folder | Contents |
 |---|---|
-| [`app.py`](app.py) | Streamlit app: inference, fusion, reveal animation, results, exports |
-| [`i18n.py`](i18n.py) | The 42 class names and all interface text in English and Bengali |
-| [`annotation_view/`](annotation_view) | Custom component for clickable boxes and in-browser cutouts |
-| [`layout_order.py`](layout_order.py) | XY-cut reading order and text assembly |
-| [`exports.py`](exports.py), [`pdfio.py`](pdfio.py) | COCO / PAGE-XML / HTML writers; PDF rendering |
-| [`benchmark.py`](benchmark.py), [`benchmark_results.json`](benchmark_results.json) | Speed and agreement benchmark and its output |
-| [`evaluate_fusion.py`](evaluate_fusion.py), [`detmetrics.py`](detmetrics.py) | Per-class AP and fusion-weight tuning |
-| [`cv_finetune.py`](cv_finetune.py), [`kaggle_train_cv.py`](kaggle_train_cv.py) | 5-fold cross-validated fine-tuning (local and Kaggle) |
-| [`cv_batch06_results.json`](cv_batch06_results.json) | Cross-validation scores |
-| [`batch06_*.json`](batch06_evaluation_results.json) | Evaluation, fusion weights and OCR-reference statistics |
-| [`doclayout-yolo/`](doclayout-yolo) | Train / evaluate / predict scripts for DocLayout-YOLO |
+| [`studio/`](studio) | The Live Layout Studio: [`app.py`](studio/app.py) (Streamlit app), [`i18n.py`](studio/i18n.py), [`layout_order.py`](studio/layout_order.py), [`exports.py`](studio/exports.py), [`pdfio.py`](studio/pdfio.py), [`model_inference.py`](studio/model_inference.py), the [`annotation_view/`](studio/annotation_view) component and [`assets/`](studio/assets) |
+| [`evaluation/`](evaluation) | [`benchmark.py`](evaluation/benchmark.py) (speed and agreement), [`evaluate_fusion.py`](evaluation/evaluate_fusion.py) and [`detmetrics.py`](evaluation/detmetrics.py) (per-class AP, fusion weights), [`ocr_reference_stats.py`](evaluation/ocr_reference_stats.py) |
+| [`training/`](training) | 5-fold cross-validated fine-tuning ([`cv_finetune.py`](training/cv_finetune.py), [`kaggle_train_cv.py`](training/kaggle_train_cv.py), [`finetune_batch06.py`](training/finetune_batch06.py)) and the [`doclayout-yolo/`](training/doclayout-yolo) scripts |
+| [`annotation/`](annotation) | Label Studio tooling: pre-annotation, export, import, OCR driver, backup, and the IndicDLP [`guidelines/`](annotation/guidelines) |
+| [`experiments/ad_classifier/`](experiments/ad_classifier) | The advertisement-classifier side experiment |
+| [`results/`](results) | Every result file: benchmark, evaluation, fusion weights, fine-tuning, cross-validation, OCR reference |
+| [`Rajdip_Dhar/`](Rajdip_Dhar) | The Batch 06 deliverable: annotations, images and transcriptions |
 | [`tests/`](tests) | Unit tests (`python -m pytest tests -q`) |
-| [`docs/index.html`](docs/index.html) | The presentation (served by GitHub Pages) |
-| [`docs/TECHNICAL_REPORT.md`](docs/TECHNICAL_REPORT.md) | The full technical report as text |
-| [`guidelines/`](guidelines) | The IndicDLP annotation guideline |
+| [`docs/`](docs) | The presentation ([`index.html`](docs/index.html), served by GitHub Pages), the [report PDF](docs/report.pdf) and the [text report](docs/TECHNICAL_REPORT.md) |
+| `data/`, `weights/`, `runs/`, `batch_06/` | Local working data, model weights and training runs (not committed; see above) |
 
 ---
 

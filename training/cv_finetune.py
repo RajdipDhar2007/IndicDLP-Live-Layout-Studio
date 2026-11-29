@@ -26,13 +26,14 @@ os.environ["TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD"] = "1"  # DocLayout-YOLO checkpoin
 import numpy as np
 from PIL import Image
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evaluation"))
 from detmetrics import evaluate
 from evaluate_fusion import (SCALE_IOU, MODEL_IOU, class_names, ls_remap, predict, wbf, load_model)
 
 if not hasattr(np, "trapz"):  # doclayout_yolo still calls np.trapz, which NumPy 2 renamed to trapezoid
     np.trapz = np.trapezoid
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 IMAGES = ROOT / "batch_06"
 LABELS = ROOT / "Rajdip_Dhar" / "2_readable_export" / "json"
 DATA = ROOT / "data" / "cv_batch06"
@@ -210,7 +211,7 @@ def cmd_eval() -> None:
         idx = [i for i, f in enumerate(files) if f in folds[k]["test"]]
         p = build([cv_raw[i] for i in idx], [sizes[i] for i in idx], cv_keys, "boost:yolov10x")
         res["fold_boost_map50_95"].append(evaluate(p, [gts[i] for i in idx], len(CLASSES))["map50_95"])
-    (ROOT / "cv_batch06_results.json").write_text(json.dumps(res, indent=2))
+    (ROOT / "results" / "cv_batch06_results.json").write_text(json.dumps(res, indent=2))
     print(json.dumps(res["fold_boost_map50_95"]))
 
 

@@ -14,10 +14,11 @@ from google import genai
 
 # Configure Paths
 REPO_DIR = os.path.dirname(os.path.abspath(__file__))
-INPUT_DIR = os.environ.get("INPUT_SCANS_DIR", os.path.join(REPO_DIR, "scans"))
-OUTPUT_JSON = os.environ.get("OUTPUT_JSON_PATH", os.path.join(REPO_DIR, "label_studio_preannotated.json"))
+ROOT_DIR = os.path.dirname(REPO_DIR)
+INPUT_DIR = os.environ.get("INPUT_SCANS_DIR", os.path.join(ROOT_DIR, "scans"))
+OUTPUT_JSON = os.environ.get("OUTPUT_JSON_PATH", os.path.join(ROOT_DIR, "label_studio_preannotated.json"))
 
-sys.path.append(REPO_DIR)
+sys.path.append(os.path.join(os.path.dirname(REPO_DIR), "studio"))
 from model_inference import load_model, predict_once
 
 # 1. Setup Official google-genai Client

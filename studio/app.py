@@ -47,13 +47,13 @@ try:
 except ImportError:  # python-dotenv is optional; environment variables still work
     load_dotenv = None
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 if load_dotenv:
     load_dotenv(ROOT / ".env")
 WEIGHTS = ROOT / "weights"
-ESPCN_MODEL = ROOT / "ESPCN_x2.pb"
+ESPCN_MODEL = Path(__file__).resolve().parent / "assets" / "ESPCN_x2.pb"
 EXAMPLE_DIRS = [ROOT / "batch_06"]  # the Sample gallery lists the Batch 06 pages
-annotation_view = components.declare_component("indicdlp_annotation_view", path=str(ROOT / "annotation_view"))
+annotation_view = components.declare_component("indicdlp_annotation_view", path=str(Path(__file__).resolve().parent / "annotation_view"))
 ZENODO = "https://zenodo.org/records/15881917/files/{}?download=1"
 DEFAULTS = dict(ocr_on=True, conf=0.25, iou=0.70, imgsz=1024, speed="Normal", boost=True, fuse=True, lang="en",
                 gemini_model="Gemini 3.1 Flash-Lite (faster)", translate_model="Gemini 3.1 Flash-Lite (faster)", simplify=False, skip_media=True)
@@ -367,7 +367,7 @@ def reading_order(dets: list[dict], size: tuple[int, int] | None = None) -> list
 
 def tuned_fusion_weights(model_keys: list[str]) -> list[float] | None:
     """Per-model fusion weights written by evaluate_fusion.py (fusion_weights.json), if present and complete."""
-    f = ROOT / "fusion_weights.json"
+    f = ROOT / "results" / "fusion_weights.json"
     try:
         w = json.loads(f.read_text())
         return [float(w[k]) for k in model_keys]
@@ -1578,7 +1578,7 @@ def detections_json(dets: list[dict], size: tuple[int, int], lang: str, source: 
 
 def benchmark_rows() -> list[dict]:
     """Model benchmark table: published mAP plus the measurements stored in benchmark_results.json (see benchmark.py)."""
-    path = ROOT / "benchmark_results.json"
+    path = ROOT / "results" / "benchmark_results.json"
     try:
         data = json.loads(path.read_text(encoding="utf-8"))["models"]
     except (OSError, ValueError, KeyError):

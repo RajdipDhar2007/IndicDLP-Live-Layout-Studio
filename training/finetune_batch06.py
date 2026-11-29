@@ -22,10 +22,11 @@ from pathlib import Path
 
 from PIL import Image
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evaluation"))
 from detmetrics import evaluate
 from evaluate_fusion import LS_CLASSES, list_images, load_ls_gt, predict, wbf, SCALE_IOU
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "weights" / "md2_PT_indicdlp_FT.pt"
 OUT = ROOT / "weights" / "yolov10x_batch06_ft.pt"
 DATA = ROOT / "data" / "batch06_yolo"  # generated; not committed
@@ -89,7 +90,7 @@ def main() -> int:
         boost.append(wbf([p1, p2], img.size, SCALE_IOU))
     out = {"test_pages": len(gts), "train_pages": len(splits["train"]), "classes": LS_CLASSES,
            "single": evaluate(single, gts, len(LS_CLASSES)), "boost": evaluate(boost, gts, len(LS_CLASSES))}
-    (ROOT / "batch06_finetune_results.json").write_text(json.dumps(out, indent=2))
+    (ROOT / "results" / "batch06_finetune_results.json").write_text(json.dumps(out, indent=2))
     for k in ("single", "boost"):
         print(k, f"mAP50 {out[k]['map50'] * 100:.1f}  mAP50-95 {out[k]['map50_95'] * 100:.1f}")
     for c, n in enumerate(LS_CLASSES):

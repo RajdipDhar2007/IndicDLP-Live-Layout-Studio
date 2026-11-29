@@ -15,7 +15,7 @@ import sqlite3
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]
 LS_DIR = Path(os.path.expanduser(r"~\AppData\Local\label-studio\label-studio"))
 DB = LS_DIR / "label_studio.sqlite3"
 MEDIA = LS_DIR / "media"

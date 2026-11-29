@@ -23,12 +23,15 @@ data/batch06_yolo/
 # Batch 06 working data: page images, Label Studio exports/backups, ensemble output, OCR logs
 batch_06/
 export_*/
-out/
-backup/
-backend*.log
-ocr_progress.json
+data/ensemble_out/
+data/backup/
+data/backend*.log
+data/ocr_progress.json
 
 # CV fine-tune working copies (page images duplicated from batch_06/) and the Kaggle upload bundle
 data/cv_batch06/
-kaggle_pack/
-kaggle_pack.zip
+data/kaggle_pack/
+
+# Other tools' local folders
+.kilo/
+.pytest_cache/

@@ -10,9 +10,9 @@ import time
 import urllib.request
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-LOG = HERE / "backend.log"
-PROGRESS = HERE / "ocr_progress.json"
+HERE = Path(__file__).resolve().parents[1]
+LOG = HERE / "data" / "backend.log"
+PROGRESS = HERE / "data" / "ocr_progress.json"
 IDS = range(1, 101)
 MAX_PASSES = 3
 

@@ -7,7 +7,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+ROOT = Path(__file__).resolve().parents[1]
+for sub in ("studio", "evaluation"):
+    sys.path.insert(0, str(ROOT / sub))
 import detmetrics  # noqa: E402
 import exports  # noqa: E402
 import layout_order  # noqa: E402

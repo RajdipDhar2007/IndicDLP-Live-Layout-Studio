@@ -37,7 +37,7 @@ from PIL import Image
 
 from detmetrics import evaluate
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 SPECS = {"yolov10x": ("md2_PT_indicdlp_FT.pt", "yolo"), "doclayout": ("doclayout_yolo_indicdlp.pt", "doclayout")}
 CONF_AP = 0.001  # AP needs the full precision-recall curve, so the confidence cut-off is very low
 SCALE_IOU, MODEL_IOU = 0.60, 0.55
@@ -227,7 +227,7 @@ def main() -> int:
         sizes, gts, raw = collect(tune_files, tune_gt_of, keys, a.imgsz, device)
         weights, trials = tune_weights(raw, sizes, gts, keys, n, remap)
         print("Best weights:", weights)
-        (ROOT / f"{pre}fusion_weights.json").write_text(json.dumps(weights, indent=2))
+        (ROOT / "results" / f"{pre}fusion_weights.json").write_text(json.dumps(weights, indent=2))
         del raw
 
     print("Evaluating on the held-out test pages ...")
@@ -244,7 +244,7 @@ def main() -> int:
 
     out = {"pages": len(gts), "tune_pages": len(tune_files), "classes": names, "imgsz": a.imgsz, "tuned_weights": weights,
            "tuning_trials": trials, "results": results, "seconds": round(time.time() - t0)}
-    (ROOT / f"{pre}evaluation_results.json").write_text(json.dumps(out, indent=2))
+    (ROOT / "results" / f"{pre}evaluation_results.json").write_text(json.dumps(out, indent=2))
 
     lines = ["| Pipeline | mAP50 | mAP50-95 |", "|---|---|---|"]
     lines += [f"| {k} | {v['map50'] * 100:.1f} | {v['map50_95'] * 100:.1f} |" for k, v in results.items()]
@@ -253,7 +253,7 @@ def main() -> int:
         row = [results[k]["ap50_95"][c] for k in results]
         lines.append(f"| {name} | {next(iter(results.values()))['n_gt'][c]} | "
                      + " | ".join("-" if np.isnan(v) else f"{v * 100:.1f}" for v in row) + " |")
-    (ROOT / f"{pre}evaluation_per_class.md").write_text("\n".join(lines), encoding="utf-8")
+    (ROOT / "results" / f"{pre}evaluation_per_class.md").write_text("\n".join(lines), encoding="utf-8")
     print("\n".join(lines))
     print(f"Wrote {pre}evaluation_results.json and {pre}evaluation_per_class.md")
     return 0
