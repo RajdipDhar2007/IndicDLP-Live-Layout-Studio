@@ -483,11 +483,58 @@ td{border-bottom:1px solid var(--line);color:var(--ink);font-size:28px}
 .pullq{position:absolute;left:110px;right:110px;top:650px;text-align:center;font:italic 700 50px/1.2 var(--head);color:var(--ink);border-top:3px double var(--ink);border-bottom:3px double var(--ink);padding:26px 0 20px}
 .pullq small{display:block;font:italic 400 28px var(--body);color:var(--mut);margin-top:10px}
 #p_end .fp p{font-size:29px;line-height:1.45}
+
+/* ================= MORE MOTION ================= */
+/* ink-in headlines */
+.w{display:inline-block;opacity:0}
+.w.go{animation:inkw .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes inkw{0%{opacity:0;filter:blur(12px);transform:translateY(.45em) scale(1.14)}55%{opacity:1;filter:blur(1.5px)}100%{opacity:1;filter:none;transform:none}}
+/* highlighter marker sweep on emphasised words */
+h2 .hl,p .hl,.lead .hl{background:linear-gradient(transparent 58%,rgba(176,122,20,.34) 58%) 0 0/0% 100% no-repeat}
+h2 .hl.go,p .hl.go,.lead .hl.go{animation:mk .9s .9s ease forwards}
+@keyframes mk{to{background-size:100% 100%}}
+/* typewriter */
+.tw .c{opacity:0}.tw .c.on{opacity:1}
+/* ink-roll image reveal */
+.rv img{clip-path:inset(0 100% 0 0)}
+.rv.go img{animation:rvw 1.35s .3s cubic-bezier(.6,.1,.2,1) forwards}
+@keyframes rvw{from{clip-path:inset(0 100% 0 0);filter:sepia(.9) contrast(1.4) blur(3px)}to{clip-path:inset(0 0 0 0);filter:sepia(.38) contrast(1.06)}}
+/* rubber stamps that slam down */
+.stamp.slam{opacity:0}
+.stamp.slam.go{animation:slam .62s cubic-bezier(.2,1.5,.4,1) forwards;animation-delay:var(--sd,1.5s)}
+@keyframes slam{0%{opacity:0;transform:rotate(-15deg) scale(3.4)}55%{opacity:1;transform:rotate(-4deg) scale(.9)}78%{transform:rotate(-4deg) scale(1.06)}100%{opacity:1;transform:rotate(-4deg) scale(1)}}
+.stamp.slam{position:relative;background:rgba(248,240,218,.5);white-space:nowrap}
+#stage.shake{animation:shk .3s}
+@keyframes shk{0%,100%{transform:translate(0,0)}20%{transform:translate(-3px,2px)}40%{transform:translate(3px,-2px)}60%{transform:translate(-2px,-1px)}80%{transform:translate(2px,1px)}}
+/* cards fly in from alternating sides */
+@keyframes riseL{from{opacity:0;transform:translateX(-80px) rotateY(16deg)}to{opacity:1;transform:none}}
+@keyframes riseR{from{opacity:0;transform:translateX(80px) rotateY(-16deg)}to{opacity:1;transform:none}}
+@keyframes riseZ{from{opacity:0;transform:scale(.76) rotate(-2.5deg)}to{opacity:1;transform:none}}
+.slide.active .pnl.cur .card.rise:nth-child(3n+1){animation-name:riseL}
+.slide.active .pnl.cur .card.rise:nth-child(3n+2){animation-name:riseZ}
+.slide.active .pnl.cur .card.rise:nth-child(3n){animation-name:riseR}
+.card,.tcard{transition:translate .25s ease,box-shadow .25s ease}
+.card:hover,.tcard:hover{translate:0 -6px;box-shadow:8px 10px 0 rgba(40,25,5,.16)}
+/* reading lamp that follows the pointer */
+#lamp{position:fixed;inset:0;pointer-events:none;z-index:7;background:radial-gradient(circle 520px at var(--mx,50%) var(--my,40%),rgba(255,246,214,.5),rgba(255,246,214,0) 72%);mix-blend-mode:soft-light}
+/* direction-aware page-turn edge */
+#sweep{position:fixed;top:0;bottom:0;left:0;right:auto;width:36vw;height:auto;inset:auto;top:0;bottom:0;left:0;transform:translateX(110vw);opacity:0;pointer-events:none;z-index:10;background:linear-gradient(90deg,rgba(45,28,8,0),rgba(45,28,8,.36) 52%,rgba(255,250,236,.6) 61%,rgba(255,250,236,0))}
+#sweep.go{animation:swF 1.1s cubic-bezier(.45,.1,.3,1)}
+#sweep.goB{animation:swB 1.1s cubic-bezier(.45,.1,.3,1)}
+@keyframes swF{0%{transform:translateX(105vw);opacity:0}15%{opacity:1}100%{transform:translateX(-42vw);opacity:0}}
+@keyframes swB{0%{transform:translateX(-42vw);opacity:0}15%{opacity:1}100%{transform:translateX(105vw);opacity:0}}
+/* panel dots pulse */
+.pdots i.on{animation:dotp 1.5s ease-in-out infinite}
+@keyframes dotp{50%{box-shadow:0 0 0 6px rgba(140,42,29,.18)}}
+/* news ticker */
+.ticker{position:absolute;left:110px;right:110px;top:868px;height:46px;overflow:hidden;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);background:rgba(232,216,172,.55)}
+.ticker .tk{display:inline-block;white-space:nowrap;font:400 24px/44px var(--mono);letter-spacing:.06em;padding-left:100%;animation:tkr 52s linear infinite}
+@keyframes tkr{to{transform:translateX(-100%)}}
 </style>
 </head>
 <body>
 
-<div id="bar"></div><div id="grain"></div><div id="vig"></div><div id="sweep"></div><div id="dip"></div><div id="lb1"></div><div id="lb2"></div>
+<div id="bar"></div><div id="lamp"></div><div id="grain"></div><div id="vig"></div><div id="sweep"></div><div id="dip"></div><div id="lb1"></div><div id="lb2"></div>
 <aside id="nav"><div class="nh"><span>Slide navigator</span><button onclick="toggleNav()" title="Hide (S)">‹</button></div><input id="nq" type="search" placeholder="Search slides…" autocomplete="off"><div id="nl"></div></aside>
 <button id="navopen" onclick="toggleNav()" title="Show slide navigator (S)">☰</button>
 <div id="viewport"><div id="stage">
@@ -499,8 +546,8 @@ td{border-bottom:1px solid var(--line);color:var(--ink);font-size:28px}
   <div class="mtop dbl"><span>ISI IDEAS · TIH · Autumn Internship 2026</span><span>Special edition · what I built and how I measured it</span><span>By Rajdip Dhar</span></div></div>
   <div class="fp">
     <div class="rise" style="--i:4"><div class="kick">The lead story</div><div class="lead">I taught two layout detectors to read a 1946 Bengali front page</div>
-      <p class="dc">I annotated Batch 06 of <i>Jugantar</i> by hand, built the IndicDLP Live Layout Studio around two fused detectors, and measured it on 100 pages. Gemini reads every region and translates it, and the result exports in six formats.</p>
-      <div style="margin-top:14px"><span class="stamp">My work</span></div></div>
+      <p class="dc tw">I annotated Batch 06 of <i>Jugantar</i> by hand, built the IndicDLP Live Layout Studio around two fused detectors, and measured it on 100 pages. Gemini reads every region and translates it, and the result exports in six formats.</p>
+      <div style="margin-top:14px"><span class="stamp slam" data-an style="--sd:2.4s">My work</span></div></div>
     <div class="hero3d pop" style="--i:5"><div class="hero"><div class="pagebox" id="pg1" style="width:440px;height:621px;margin:0 auto"><img src="assets/page4.jpg" alt="Jugantar page 4"><div class="scan" id="scan1" style="opacity:1;animation:sc1 4.5s linear infinite"></div></div></div><figcaption style="font:italic 21px var(--body);color:var(--mut);text-align:center;margin-top:12px">Page 4, 23 March 1946, as read by my Studio</figcaption></div>
     <div class="rise" style="--i:6"><div class="kick">Inside this edition</div><ul><li><b>A</b> The problem and my aims</li><li><b>B</b> How I annotated and built it</li><li><b>C</b> The Studio, live</li><li><b>D</b> What I measured</li><li><b>E</b> The Bengali text</li><li><b>F</b> Beside my work: the group</li></ul>
       <div class="linkrow" style="margin-top:20px"><a class="btn ext" href="https://github.com/RajdipDhar2007/IndicDLP-Live-Layout-Studio" target="_blank" rel="noopener">Code</a><a class="btn ext" href="https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf" target="_blank" rel="noopener">Report</a></div></div>
@@ -515,7 +562,7 @@ td{border-bottom:1px solid var(--line);color:var(--ink);font-size:28px}
       <div class="linkrow rise" style="--i:8"><a class="btn ext" href="https://github.com/AI4Bharat/IndicDLP" target="_blank" rel="noopener">IndicDLP</a><a class="btn ext" href="https://zenodo.org/records/15881917" target="_blank" rel="noopener">Checkpoints</a></div></div>
       <div class="ringwrap rise" id="ring" style="--i:3;flex:1;margin-top:20px"></div></div>
 </div><div class="pnl"><div class="eyebrow rise">The problem</div><h2 class="rise" style="--i:1;font-size:52px">Four reasons a 1946 page is hard to read by machine</h2>
-      <div class="row" style="gap:36px;align-items:flex-start"><div class="kbw rise" style="--i:2;flex:none;width:1060px"><img src="assets/n1_problem.jpg" style="width:100%"></div>
+      <div class="row" style="gap:36px;align-items:flex-start"><div class="kbw rise rv" data-an style="--i:2;flex:none;width:1060px"><img src="assets/n1_problem.jpg" style="width:100%"></div>
       <div style="flex:1"><div class="card rise" style="--i:3;margin-bottom:14px;padding:16px 24px"><h3>1 · Small, crowded print</h3><p style="font-size:23px">About 100 regions per page, many only 20 px high.</p></div><div class="card rise" style="--i:4;margin-bottom:14px;padding:16px 24px"><h3>2 · Degraded scans</h3><p style="font-size:23px">Faded ink, creases, film-strip borders.</p></div><div class="card rise" style="--i:5;margin-bottom:14px;padding:16px 24px"><h3>3 · Bengali script</h3><p style="font-size:23px">Conjuncts, no spaces inside a headline.</p></div><div class="card rise" style="--i:6;margin-bottom:14px;padding:16px 24px"><h3>4 · A domain gap</h3><p style="font-size:23px">Published detectors saw modern, mostly English pages.</p></div><div class="card rise" style="--i:7;padding:16px 24px"><h3>5 · Scarce labels</h3><p style="font-size:23px">So I annotated 100 pages by hand.</p></div></div></div>
       <p class="mut rise" style="--i:8;margin-top:18px;font-size:24px">Pages differ too: one page of my Batch 06 holds 11 regions, another 140.</p></div></div>
 </section>
@@ -532,9 +579,9 @@ td{border-bottom:1px solid var(--line);color:var(--ink);font-size:28px}
 <section class="slide" id="p_annot" data-kicker="THE PRESERVATION GAZETTE  ·  Section B · The Method" data-title="How I annotated" data-notes="IndicDLP has forty-two labels, but reading a newspaper needs five roles. Watch the labels sort themselves, then click the button to show the twenty-one used for scoring. Press right: the same page before and after my annotation, with the column-rule example. A class rename is not a boundary correction.">
 <div class="pstack"><div class="pnl"><div class="eyebrow rise">How I annotated</div><h2 class="rise" style="--i:1;margin-bottom:12px">42 IndicDLP labels, <span class="hl">five newspaper roles</span></h2>
     <div id="lfun" style="position:relative;width:1700px;height:600px"></div>
-    <div class="row rise" style="--i:6;gap:14px;margin-top:4px;align-items:center;flex-wrap:wrap"><span class="chip">Early: six labels, ads were a sixth</span><span class="hl">→</span><span class="chip">Final: five classes</span><span class="hl">→</span><span class="chip">Ads: a separate binary problem</span><button class="cb" id="lftog" style="margin-left:20px;padding:6px 16px;font-size:20px">Show the 21 scoring labels only</button></div></div><div class="pnl"><div class="row" style="gap:46px;align-items:flex-start"><div style="flex:none;width:540px"><div class="cmp rise" id="cmp" style="--i:2;width:540px;height:762px"><img src="assets/gr_scan_0101.jpg" alt="source scan"><div class="top"><img src="assets/gr_overlay_0101.jpg" alt="annotation overlay"></div><div class="knob"></div><span class="tag" style="left:12px">Source scan</span><span class="tag" style="right:12px">Five-class overlay</span></div>
+    <div class="row rise" style="--i:6;gap:14px;margin-top:4px;align-items:center;flex-wrap:wrap"><span class="chip">Early: six labels, ads were a sixth</span><span class="hl">→</span><span class="chip">Final: five classes</span><span class="hl">→</span><span class="chip">Ads: a separate binary problem</span><button class="cb" id="lftog" style="margin-left:20px;padding:6px 16px;font-size:20px">Show the 21 scoring labels only</button></div></div><div class="pnl"><div class="row" style="gap:46px;align-items:flex-start"><div style="flex:none;width:540px"><div class="cmp rise rv" data-an id="cmp" style="--i:2;width:540px;height:762px"><img src="assets/gr_scan_0101.jpg" alt="source scan"><div class="top"><img src="assets/gr_overlay_0101.jpg" alt="annotation overlay"></div><div class="knob"></div><span class="tag" style="left:12px">Source scan</span><span class="tag" style="right:12px">Five-class overlay</span></div>
       <div class="legend" style="margin:12px 0 0;font-size:20px;gap:6px 14px;flex-wrap:wrap;max-width:540px"><span><i class="sw" style="background:#8c2a1d"></i>Heading</span><span><i class="sw" style="background:#b07a14"></i>Subheading</span><span><i class="sw" style="background:#2c4766"></i>Body</span><span><i class="sw" style="background:#5d4261"></i>Image</span><span><i class="sw" style="background:#46603f"></i>Caption</span></div></div>
-      <div style="flex:1"><div class="eyebrow rise">How I annotated</div><h2 class="rise" style="--i:1;font-size:48px;margin-bottom:16px">Gemini drafts, Bengali readers correct</h2>
+      <div style="flex:1"><div class="eyebrow rise">How I annotated</div><h2 class="rise" style="--i:1;font-size:48px;margin-bottom:16px">Gemini drafts, I check every region</h2>
       <div class="dual rise" style="--i:3"><div class="tcard"><div class="mut" style="font:400 19px var(--mono);letter-spacing:.08em">HEADING CROP · BENGALI OCR</div><img src="assets/gr_heading_crop.jpg" style="width:100%;margin:10px 0 6px"><div class="ocr" style="font-size:34px;min-height:0">প্যালেষ্টাইন ভারতের ক্ষুদ্র সংস্করণ</div></div>
       <div class="tcard"><div class="stat"><div class="n hl" data-count="65">0</div><div class="l">saved boxes on this page</div></div><p class="mini mut" style="margin-top:12px">Same front page, 1 January 1946 (Batch 01 release).</p></div></div>
       <div class="tcard rise" style="--i:5;margin-top:20px"><div class="mut" style="font:400 19px var(--mono);letter-spacing:.08em;margin-bottom:8px">A BOX THAT CROSSES THE COLUMN RULE</div><img src="assets/gr_column_rule.jpg" style="width:100%"><p class="mini" style="margin-top:8px">Released <code>paragraph</code> box → mapped to <b>BodyText</b>, same coordinates → reviewed into <b>two BodyText boxes</b>.</p></div></div></div></div></div>
@@ -593,26 +640,26 @@ td{border-bottom:1px solid var(--line);color:var(--ink);font-size:28px}
 </section>
 
 <section class="slide" id="p_acc" data-kicker="THE PRESERVATION GAZETTE  ·  Section D · The Evidence" data-title="Against my annotation" data-notes="On fifty held-out pages the boost lifts both detectors from about 85 to 90 and the ensemble reaches 97.9. I must be clear: I corrected the ensemble's own pre-annotations, so this is agreement with a corrected reference, not independent accuracy. Press right for the per-class table and the fusion-weight tuning. Equal weights scored best.">
-<div class="pstack"><div class="pnl"><div class="row" style="gap:30px;align-items:flex-start"><div style="flex:1.5"><div class="eyebrow rise">Against my annotation</div><h2 class="rise" style="--i:1;font-size:50px;margin-bottom:0">Held-out mAP[50:95], 50 pages</h2><div class="sc3 rise" id="c3a" style="--i:2;height:620px"></div><div class="leg3" id="c3al"></div></div>
+<div class="pstack"><div class="pnl"><div class="stamp slam" data-an style="position:absolute;right:60px;top:470px;--sd:2.8s">Agreement, not accuracy</div><div class="row" style="gap:30px;align-items:flex-start"><div style="flex:1.5"><div class="eyebrow rise">Against my annotation</div><h2 class="rise" style="--i:1;font-size:50px;margin-bottom:0">Held-out mAP[50:95], 50 pages</h2><div class="sc3 rise" id="c3a" style="--i:2;height:620px"></div><div class="leg3" id="c3al"></div></div>
     <div style="flex:1;padding-top:10px;display:flex;flex-direction:column;gap:20px"><div class="card stat rise" style="--i:3"><div class="n gr" data-count="97.9" data-dec="1">0</div><div class="l">ensemble, equal weights · 89.8 and 90.3 for the boosted singles</div></div>
-    <div class="callout bad rise" style="--i:6"><p><b>How I made the reference.</b> I corrected the ensemble’s pre-annotations, so these scores report agreement with my corrected labels, not independent accuracy.</p></div></div></div></div><div class="pnl"><div class="eyebrow rise">Against my annotation</div><h2 class="rise" style="--i:1;font-size:50px">Per-class AP[50:95], and the fusion weight</h2>
+    <div class="callout bad rise" style="--i:6"><p class="tw"><b>How I made the reference.</b> I corrected the ensemble’s pre-annotations, so these scores report agreement with my corrected labels, not independent accuracy.</p></div></div></div></div><div class="pnl"><div class="eyebrow rise">Against my annotation</div><h2 class="rise" style="--i:1;font-size:50px">Per-class AP[50:95], and the fusion weight</h2>
     <div class="row" style="gap:40px;align-items:flex-start"><div style="flex:1.25"><table class="rise" style="--i:2" id="pc"></table><p class="mut rise" style="--i:4;margin-top:16px;font-size:23px">With the boost, DocLayout-YOLO leads on Subtitle (94.1 vs 76.7) and YOLOv10x on Caption (92.4 vs 76.2).</p></div>
     <div style="flex:1"><svg id="wline" viewBox="0 0 1000 560" width="720" height="404"></svg><p class="mut rise" style="--i:6;font-size:23px">Equal weights scored best on the 50 tuning pages (98.4), so the default stays.</p></div></div></div></div>
 </section>
 
 <section class="slide" id="p_ft" data-kicker="THE PRESERVATION GAZETTE  ·  Section D · The Evidence" data-title="My fine-tuning" data-notes="I fine-tuned YOLOv10x on all 100 pages with five-fold cross-validation, so every page is scored by a model that never saw it. Press right: it did not beat the original, 70.7 against 89.1. Press right again: almost the whole loss is Caption, 61 boxes in 100 pages, and here are three captions the fine-tuned model missed.">
 <div class="pstack"><div class="pnl"><div class="eyebrow rise">My fine-tuning</div><h2 class="rise" style="--i:1;font-size:50px">5-fold cross-validation on all 100 pages</h2><div id="folds" style="margin-top:6px"></div>
-    <div class="row rise" style="--i:8;gap:14px;margin-top:16px;flex-wrap:wrap"><span class="chip">YOLOv10x · IndicDLP checkpoint</span><span class="chip">4 classes</span><span class="chip">40 epochs · 1024 px · batch 2</span><span class="chip">patience 15 · no flips</span></div></div><div class="pnl"><div class="eyebrow rise">My fine-tuning</div><h2 class="rise" style="--i:1;font-size:50px">Fine-tuning did <span class="hl">not</span> beat the original</h2>
+    <div class="row rise" style="--i:8;gap:14px;margin-top:16px;flex-wrap:wrap"><span class="chip">YOLOv10x · IndicDLP checkpoint</span><span class="chip">4 classes</span><span class="chip">40 epochs · 1024 px · batch 2</span><span class="chip">patience 15 · no flips</span></div></div><div class="pnl"><div class="stamp slam" data-an style="position:absolute;right:20px;top:-4px;--sd:2.0s">No gain</div><div class="eyebrow rise">My fine-tuning</div><h2 class="rise" style="--i:1;font-size:50px">Fine-tuning did <span class="hl">not</span> beat the original</h2>
     <div class="row" style="gap:50px"><div style="flex:1.1"><div id="ftb"></div><div class="callout rise" style="--i:6;margin-top:18px"><p style="font-size:24px">Cross-validated scores are on pages the model never saw during training.</p></div></div>
     <div style="flex:1"><h3 class="mut rise" style="--i:2;font-size:26px">AP[50:95] per class: original vs fine-tuned</h3><div id="ftc"></div></div></div></div><div class="pnl"><div class="eyebrow rise">My fine-tuning</div><h2 class="rise" style="--i:1;font-size:50px">Where the loss comes from: <span class="hl">Caption</span></h2>
-    <div class="row" style="gap:40px;align-items:flex-start"><div class="kbw rise" style="--i:2;flex:none;width:1020px"><img src="assets/n8_caption.jpg" style="width:100%"></div>
+    <div class="row" style="gap:40px;align-items:flex-start"><div class="kbw rise rv" data-an style="--i:2;flex:none;width:1020px"><img src="assets/n8_caption.jpg" style="width:100%"></div>
     <div style="flex:1;display:flex;flex-direction:column;gap:18px"><div class="card stat rise" style="--i:3"><div class="n rd" data-count="61">0</div><div class="l">caption boxes in all 100 pages (about 12 per fold)</div></div><div class="card stat rise" style="--i:4"><div class="n am">85 → 33</div><div class="l">Caption AP[50:95], original → fine-tuned</div></div><p class="mini rise" style="--i:5">The original finds 56 of the 61 captions; the cross-validated models find 14.</p></div></div></div></div>
 </section>
 
 <section class="slide" id="p_text" data-kicker="THE PRESERVATION GAZETTE  ·  Section E · The Text" data-title="The Bengali text" data-notes="For Batch 06 I have a human-checked Bengali transcription: 8,074 regions, over one and a half million characters, 99.7 percent Bengali letters. Press right: how Bengali OCR engines compare, from the other interns' audits. Gemini agreed best with Google Lens, 11.3 percent character error against 45.7 for EasyOCR. Local OCR is not there yet.">
-<div class="pstack"><div class="pnl"><div class="eyebrow rise">The Bengali text</div><h2 class="rise" style="--i:1;font-size:52px">A human-checked transcription of my 100 pages</h2>
+<div class="pstack"><div class="pnl"><div class="stamp slam" data-an style="position:absolute;right:20px;top:-4px;--sd:2.2s">Every region checked by me</div><div class="eyebrow rise">The Bengali text</div><h2 class="rise" style="--i:1;font-size:52px">A human-checked transcription of my 100 pages</h2>
     <div class="grid g4"><div class="card stat rise" style="--i:2"><div class="n hl" data-count="8074" data-fmt="int">0</div><div class="l">regions with a transcription</div></div><div class="card stat rise" style="--i:3"><div class="n am" data-count="1542581" data-fmt="int">0</div><div class="l">characters in total</div></div><div class="card stat rise" style="--i:4"><div class="n gr" data-count="99.7" data-dec="1" data-suffix=" %">0</div><div class="l">of the letters are Bengali</div></div><div class="card stat rise" style="--i:5"><div class="n vi" data-count="80.7" data-dec="1">0</div><div class="l">regions per page (mean)</div></div></div>
-    <div class="row" style="gap:50px;margin-top:34px"><div style="flex:1"><h3 class="mut rise" style="--i:6;font-size:27px">Mean characters per region</h3><div id="chars"></div></div><div style="flex:1"><div class="card rise" style="--i:7"><h3>Why it matters</h3><p>Gemini drafted each region and annotators who read Bengali checked it: a ready reference for scoring any OCR engine. I have not yet scored Gemini against it.</p></div></div></div></div><div class="pnl"><div class="eyebrow rise">Context · the other interns’ audits (not re-run by me)</div><h2 class="rise" style="--i:1;font-size:50px">Gemini agrees best, local OCR is not there yet</h2>
+    <div class="row" style="gap:50px;margin-top:34px"><div style="flex:1"><h3 class="mut rise" style="--i:6;font-size:27px">Mean characters per region</h3><div id="chars"></div></div><div style="flex:1"><div class="card rise" style="--i:7"><h3>Why it matters</h3><p>Gemini drafted each region and I checked every one: a ready reference for scoring any OCR engine. I have not yet scored Gemini against it.</p></div></div></div></div><div class="pnl"><div class="eyebrow rise">Context · the other interns’ audits (not re-run by me)</div><h2 class="rise" style="--i:1;font-size:50px">Gemini agrees best, local OCR is not there yet</h2>
     <div class="row" style="gap:50px;align-items:flex-start"><div style="flex:1"><h3 class="mut rise" style="--i:2;font-size:26px">Mean character error vs Google Lens, 20 regions</h3><div id="cer"></div>
     <div class="grid g3 rise" style="--i:9;gap:14px;margin-top:20px"><div class="card stat" style="padding:16px 20px"><div class="n hl" style="font-size:48px" data-count="8065" data-fmt="int">0</div><div class="l" style="font-size:19px">crop-text pairs kept</div></div><div class="card stat" style="padding:16px 20px"><div class="n am" style="font-size:48px" data-count="2437" data-fmt="int">0</div><div class="l" style="font-size:19px">fields changed by NFC</div></div><div class="card stat" style="padding:16px 20px"><div class="n rd" style="font-size:48px">8/18</div><div class="l" style="font-size:19px">exact in human spot check</div></div></div></div>
     <div style="flex:1"><h3 class="mut rise" style="--i:2;font-size:26px">Local OCR pilot · rank-8 LoRA · 48 unseen crops</h3>
@@ -622,14 +669,14 @@ td{border-bottom:1px solid var(--line);color:var(--ink);font-size:28px}
 </section>
 
 <section class="slide" id="p_ctx" data-kicker="THE PRESERVATION GAZETTE  ·  Section F · Beside My Work" data-title="Beside my work" data-notes="To place my work in context, here is what the other interns measured; I did not re-run it. Six batches passed quality control: 600 scans, 35,798 boxes. My Batch 06 has the densest pages. Press right: their issue-level fine-tuning. The best model scored 51.33 against 50.81, half a point, and the interval includes zero. It agrees with my own result.">
-<div class="pstack"><div class="pnl"><div class="eyebrow rise">Context · the other interns’ data (not re-run by me)</div><h2 class="rise" style="--i:1;font-size:50px">35,798 boxes, and where they are uneven</h2>
+<div class="pstack"><div class="pnl"><div class="stamp slam" data-an style="position:absolute;right:20px;top:-4px;--sd:2.0s">Not re-run by me</div><div class="eyebrow rise">Context · the other interns’ data (not re-run by me)</div><h2 class="rise" style="--i:1;font-size:50px">35,798 boxes, and where they are uneven</h2>
     <div class="row" style="gap:56px;align-items:flex-start"><div style="flex:1"><h3 class="mut rise" style="--i:2;font-size:26px">Share of all boxes (%)</h3><div id="shares"></div><div class="row rise" style="--i:8;gap:12px;margin-top:10px;flex-wrap:wrap"><span class="chip">22,209 body</span><span class="chip">7,334 subheadings</span><span class="chip">5,566 headings</span><span class="chip">356 images</span><span class="chip">333 captions</span></div></div>
     <div style="flex:1"><h3 class="mut rise" style="--i:2;font-size:26px">Text boxes per page, by batch (dashed line: median 58.3)</h3><div id="dens" class="rise" style="--i:3"></div><div class="callout bad rise" style="--i:9;margin-top:16px"><p style="font-size:22px"><b>Batch 06 (mine) and 07</b> fall outside the 25 % band around the median of 58.3. Subheading share varies most.</p></div></div></div></div><div class="pnl"><div class="row" style="gap:30px;align-items:flex-start"><div style="flex:1.45"><div class="eyebrow rise">Context · issue-level benchmark (not re-run by me)</div><h2 class="rise" style="--i:1;font-size:48px;margin-bottom:6px">Fine-tuning moved the needle by <span class="hl">0.52 points</span></h2><div class="sc3 rise" id="c3b" style="--i:2;height:610px"></div><div class="leg3" id="c3bl"></div></div>
     <div style="flex:1;display:flex;flex-direction:column;gap:16px;padding-top:10px"><div class="card stat rise" style="--i:3"><div class="n gr" data-count="51.33" data-dec="2">0</div><div class="l">best fine-tuned mAP (YOLOv10x, 1024 px) vs <b>50.81</b> released</div></div><div class="card rise" style="--i:4"><h3 class="am">95 % bootstrap interval</h3><p style="font-size:24px">−4.68 to +3.37 over 14 test issues: <b>it includes zero</b>.</p></div><div class="callout rise" style="--i:6"><p style="font-size:22px">My own 5-fold run agrees: <b>70.7 vs 89.1</b>, almost all from Caption.</p></div></div></div></div></div>
 </section>
 
 <section class="slide" id="p_beyond" data-kicker="THE PRESERVATION GAZETTE  ·  Section F · Beside My Work" data-title="Beyond the layout" data-notes="Three more results from the other interns, to show where my Studio connects. First, advertisements: a ResNet-18 classifier with hard negatives reaches 85 percent accuracy. Press right: a second newspaper, Amrita Bazar Patrika, with local Qwen3-VL reading headers and issue checks. Press right again: article grouping improved on every real page, but the reading-order rule broke on the front page.">
-<div class="pstack"><div class="pnl"><div class="row" style="gap:46px;align-items:flex-start"><div style="flex:none;width:540px"><div class="pagebox shine3 rise" id="adpg" style="--i:2;width:540px;height:762px;margin-top:-4px"><img src="assets/gr_ad_page.jpg" alt="ad classifier output"><div class="scanner" id="adsc"></div></div><div class="mut" style="font-size:19px;margin-top:6px">1 Jan 1946, page 1 · green: proposed ads · blue: editorial</div></div>
+<div class="pstack"><div class="pnl"><div class="row" style="gap:46px;align-items:flex-start"><div style="flex:none;width:540px"><div class="pagebox shine3 rise rv" data-an id="adpg" style="--i:2;width:540px;height:762px;margin-top:-4px"><img src="assets/gr_ad_page.jpg" alt="ad classifier output"><div class="scanner" id="adsc"></div></div><div class="mut" style="font-size:19px;margin-top:6px">1 Jan 1946, page 1 · green: proposed ads · blue: editorial</div></div>
     <div style="flex:1"><div class="eyebrow rise">Context · advertisements (Abhinav Dey)</div><h2 class="rise" style="--i:1;font-size:46px">Telling advertisements from framed news</h2>
     <table class="rise sadsT" style="--i:3"><tr><th>Metric</th><th class="num">LeNet-5</th><th class="num">ResNet-18</th></tr><tr><td>Accuracy</td><td class="num">82.41 %</td><td class="num"><b class="gr">85.01 %</b></td></tr><tr><td>Ad precision</td><td class="num">75.47 %</td><td class="num"><b class="gr">80.48 %</b></td></tr><tr><td>Ad recall</td><td class="num"><b class="gr">89.84 %</b></td><td class="num">87.73 %</td></tr><tr><td>F1 · ROC-AUC</td><td class="num">0.820 · 0.913</td><td class="num"><b class="gr">0.840 · 0.933</b></td></tr><tr><td>Editorial flagged / ads missed</td><td class="num">888 / 309</td><td class="num"><b class="gr">647</b> / 373</td></tr></table>
     <div class="grid g3 rise" style="--i:7;gap:14px;margin-top:20px"><div class="card stat" style="padding:16px 20px"><div class="n hl" style="font-size:50px" data-count="367">0</div><div class="l" style="font-size:19px">ads reported, 30 pages</div></div><div class="card stat" style="padding:16px 20px"><div class="n gr" style="font-size:50px" data-count="2247" data-fmt="int">0</div><div class="l" style="font-size:19px">regions kept as editorial</div></div><div class="card stat" style="padding:16px 20px"><div class="n am" style="font-size:50px" data-count="4.85" data-dec="2">0</div><div class="l" style="font-size:19px">seconds per page</div></div></div>
@@ -642,11 +689,11 @@ td{border-bottom:1px solid var(--line);color:var(--ink);font-size:28px}
 </section>
 
 <section class="slide" id="p_lim" data-kicker="THE PRESERVATION GAZETTE  ·  Closing" data-title="Scope and limits" data-notes="These are the conditions my results were measured under. The most important: my reference is circular, so my scores measure agreement.">
-<div class="pstack"><div class="pnl"><div class="eyebrow rise">Scope</div><h2 class="rise" style="--i:1">What my numbers can and cannot say</h2><div class="grid g3" id="lim" style="gap:22px"></div></div></div>
+<div class="pstack"><div class="pnl"><div class="stamp slam" data-an style="position:absolute;right:20px;top:-4px;--sd:1.8s">Read with care</div><div class="eyebrow rise">Scope</div><h2 class="rise" style="--i:1">What my numbers can and cannot say</h2><div class="grid g3" id="lim" style="gap:22px"></div></div></div>
 </section>
 
 <section class="slide" id="p_conc" data-kicker="THE PRESERVATION GAZETTE  ·  Closing" data-title="Conclusion" data-notes="Summarise what I built, what I measured and what comes next. The longer-term goal is an offline, locally deployable system in the spirit of Sarvam Akshar.">
-<div class="pstack"><div class="pnl"><div class="eyebrow rise">Conclusion</div><h2 class="rise" style="--i:1">What I built, and what comes next</h2><div class="row" style="gap:44px"><div style="flex:1.1;display:flex;flex-direction:column;gap:16px" id="concl"></div><div style="flex:1"><h3 class="am rise" style="--i:6">Next</h3><ul style="padding-left:30px" id="fut"></ul></div></div></div></div>
+<div class="pstack"><div class="pnl"><div class="stamp slam" data-an style="position:absolute;right:20px;top:-4px;--sd:2.0s">Built · measured · honest</div><div class="eyebrow rise">Conclusion</div><h2 class="rise" style="--i:1">What I built, and what comes next</h2><div class="row" style="gap:44px"><div style="flex:1.1;display:flex;flex-direction:column;gap:16px" id="concl"></div><div style="flex:1"><h3 class="am rise" style="--i:6">Next</h3><ul style="padding-left:30px" id="fut"></ul></div></div></div></div>
 </section>
 
 <section class="slide" id="p_end" data-title="Thank you" data-notes="Thank the audience. Name the mentor, Ritam Ghose, AI4Bharat and the IndicDLP authors, NDLI and the fellow interns. Invite questions.">
@@ -655,6 +702,7 @@ td{border-bottom:1px solid var(--line);color:var(--ink);font-size:28px}
     <div class="rise" style="--i:4"><div class="kick">Mentorship and support</div><p><b>Dr. Sujoy K. Biswas</b>, for mentorship and guidance.</p><p><b>Ritam Ghose</b>, for discussions, feedback, project support and the Label Studio setup.</p></div>
     <div class="rise" style="--i:5"><div class="kick">Data and models</div><p><b>AI4Bharat and the IndicDLP authors</b>, for the dataset, models and code, released openly.</p><p><b>National Digital Library of India</b>, for the <i>Jugantar</i> scans.</p></div>
     <div class="rise" style="--i:6"><div class="kick">Fellow interns</div><p style="line-height:1.55">Abhinav Dey · Advay Mishra · Agniva Roy · Anish Goswami · Gaurav Vyas · Shreyosee Sen · Sritama Kolay, for the shared annotation work.</p></div></div>
+  <div class="ticker rise" style="--i:6"><div class="tk">★ EXTRA ★ My ensemble finds 157 regions on the densest page ★ 10,193 regions against 7,966 and 8,222, at about 0.37 s per page ★ 97.9 mAP[50:95] on my corrected labels: agreement, not independent accuracy ★ Cross-validated fine-tuning: 70.7 vs 89.1 ★ 8,074 regions of Bengali text, every one checked by me ★ The Live Layout Studio reads, translates and exports ★</div></div>
   <div class="pullq rise" style="--i:7">“Text cannot be read until we know where it sits.”<small>I built the Live Layout Studio to find out, one region at a time.</small></div>
   <div class="linkrow rise" style="--i:8;position:absolute;left:110px;bottom:60px"><a class="btn ext" href="https://github.com/RajdipDhar2007/IndicDLP-Live-Layout-Studio" target="_blank" rel="noopener">This project on GitHub</a><a class="btn ext" href="https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf" target="_blank" rel="noopener">Full report (PDF)</a><a class="btn ext" href="https://github.com/AI4Bharat/IndicDLP" target="_blank" rel="noopener">IndicDLP</a><a class="btn" data-goto="p_title" href="#">Back to the front page ↺</a></div>
 </section>
@@ -1051,7 +1099,7 @@ addEventListener('mousemove',e=>{const l=$('#laser');if(l&&laserOn){l.style.left
 document.addEventListener('click',e=>{const st=e.target.closest('.stat');if(st)st.querySelectorAll('[data-count]').forEach(countUp)},true);
 /* ====================== v2: story structure, 3D scenes, group-report slides ====================== */
 let v2Tok=0;
-function fx(prev,i){if(prev<0)return;const sw=$('#sweep');sw.classList.remove('go');void sw.offsetWidth;sw.classList.add('go')}
+function fx(prev,i){if(prev<0)return;const sw=$('#sweep');sw.className='';void sw.offsetWidth;sw.classList.add(i<prev?'goB':'go')}
 function pairs(host,rows,max,ca,cb){
   ca=ca||'#a39a85';cb=cb||'#46603f';
   host.innerHTML=rows.map((r,i)=>`<div class="rise" style="--i:${i+2}"><div class="pairbar" style="margin-bottom:0"><div class="nm">${r.n}</div><div class="t"><div data-w="${r.a/max*100}" style="background:${ca}"></div></div><b style="color:#6a5f47">${r.fa}</b></div><div class="pairbar" style="margin-top:2px;margin-bottom:18px"><div class="nm"></div><div class="t"><div data-w="${r.b/max*100}" style="background:${cb}"></div></div><b style="color:${cb}">${r.fb}</b></div></div>`).join('');
@@ -1198,10 +1246,40 @@ function panelSync(){
   v2Tok++;const keys=(PK[sl.id]||[[]])[ps.length?step:0]||[];curKeys=keys;
   keys.forEach(k=>{try{(B[k]||(()=>{}))()}catch(e){console.error('panel',k,e)}});
   (ps.length?ps[step]:sl).querySelectorAll('[data-count]').forEach(countUp);
+  animPanel(ps.length?ps[step]:sl);
 }
 function enterSlide(){curKeys=[];panelSync()}
 slides.forEach(sl=>{const n=sl.querySelectorAll('.pstack>.pnl').length;if(n>1)sl.insertAdjacentHTML('beforeend','<div class="pdots"><span>press →</span>'+'<i></i>'.repeat(n)+'</div>')});
-if(/static/.test(location.search)){const s=document.createElement('style');s.textContent='*{animation:none!important;transition:none!important}.rise,.pop,.pnl.cur .rise{opacity:1!important}.wipe{clip-path:none!important}.cells i,tr.rw,.c3 .f{opacity:1!important}.ring{transform:rotateY(-20deg)}';document.head.appendChild(s)}
+/* ===== v3: more motion ===== */
+function inkSplit(h){
+  if(!h.dataset.s){h.dataset.s=1;let n=0;
+    (function walk(node){[...node.childNodes].forEach(c=>{
+      if(c.nodeType===3){const f=document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t))}else{const s=document.createElement('span');s.className='w';s.style.setProperty('--d',(n++*.075+.15).toFixed(2)+'s');s.textContent=t;f.appendChild(s)}});
+        c.replaceWith(f)}
+      else if(c.nodeType===1&&!c.classList.contains('w'))walk(c)})})(h)}
+  h.querySelectorAll('.w').forEach(w=>{w.classList.remove('go');void w.offsetWidth;w.classList.add('go')});
+  h.querySelectorAll('.hl').forEach(m=>{m.classList.remove('go');void m.offsetWidth;m.classList.add('go')});
+}
+function typeIn(el){
+  if(!el._o)el._o=el.innerHTML;el.innerHTML=el._o;const tok=el._t=(el._t||0)+1,cs=[];
+  (function walk(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{const s=document.createElement('span');s.className='c';s.textContent=ch;f.appendChild(s);cs.push(s)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)})})(el);
+  const t0=performance.now()+700,sp=15;
+  (function step(t){if(el._t!==tok||!el.isConnected)return;const k=Math.max(0,Math.floor((t-t0)/sp));for(let i=0;i<Math.min(k,cs.length);i++)cs[i].classList.add('on');if(k<cs.length)requestAnimationFrame(step)})(performance.now());
+}
+function animPanel(host){
+  host.querySelectorAll('h2').forEach(inkSplit);
+  host.querySelectorAll('p .hl,.lead .hl').forEach(m=>{m.classList.remove('go');void m.offsetWidth;m.classList.add('go')});
+  host.querySelectorAll('.tw').forEach(typeIn);
+  host.querySelectorAll('[data-an]').forEach(e=>{
+    e.classList.remove('go');void e.offsetWidth;e.classList.add('go');
+    if(e.classList.contains('slam')){const d=parseFloat(getComputedStyle(e).getPropertyValue('--sd'))||1.5;
+      setTimeout(()=>{if(!e.isConnected||!slides[cur].contains(e))return;const st=$('#stage');st.classList.remove('shake');void st.offsetWidth;st.classList.add('shake')},d*1000+360)}
+  });
+}
+addEventListener('mousemove',e=>{const r=document.documentElement.style;r.setProperty('--mx',e.clientX+'px');r.setProperty('--my',e.clientY+'px')},{passive:true});
+
+if(/static/.test(location.search)){const s=document.createElement('style');s.textContent='*{animation:none!important;transition:none!important}.w,.tw .c{opacity:1!important;filter:none!important}.rv img{clip-path:none!important}.stamp.slam{opacity:1!important;transform:rotate(-4deg)!important}h2 .hl,p .hl{background-size:100% 100%!important}.rise,.pop,.pnl.cur .rise{opacity:1!important}.wipe{clip-path:none!important}.cells i,tr.rw,.c3 .f{opacity:1!important}.ring{transform:rotateY(-20deg)}';document.head.appendChild(s)}
 /* init: build steps-bearing slides once */
 slides.forEach((s,i)=>{if(i>0)s.insertAdjacentHTML('beforeend','<div class="pn">'+(i+1)+' / '+slides.length+'</div>')});
 let _sv=null;try{_sv=localStorage.getItem('navopen')}catch(e){}

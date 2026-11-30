@@ -9,7 +9,7 @@
 <br>
 
 [![Presentation](https://img.shields.io/badge/%F0%9F%8E%9E%EF%B8%8F_Presentation-live_slides-1d3557?style=for-the-badge)](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/)
-[![Report](https://img.shields.io/badge/%F0%9F%93%84_Report-PDF,_13_pages-a8323f?style=for-the-badge)](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf)
+[![Report](https://img.shields.io/badge/%F0%9F%93%84_Report-PDF,_14_pages-a8323f?style=for-the-badge)](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf)
 [![Technical report](https://img.shields.io/badge/%F0%9F%93%9A_Technical_report-Markdown-23785e?style=for-the-badge)](docs/TECHNICAL_REPORT.md)
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
@@ -78,7 +78,7 @@ I tested it on **100 pages of the Bengali newspaper *Jugantar*** (11 to 26 March
 |---|---|
 | 🖥️ **Built the Live Layout Studio** | Wrapped YOLOv10x and DocLayout-YOLO so each returns one record per region; fused them with multi-scale inference (1024 + 1280 px) and Weighted Boxes Fusion; ordered regions with a recursive XY-cut; wrote the Streamlit interface, the English/Bengali switch and six exporters |
 | 🔤 **Read and translated every region** | Gemini OCR with one request per region, four in parallel; a second Gemini key for the English translation; edit, redo and re-translate per region |
-| 🗞️ **Annotated Batch 06** | 100 *Jugantar* pages (11–26 March 1946), 9,621 regions in five classes, corrected in Label Studio from the ensemble's proposals; Gemini drafted each text region and Bengali readers checked it into an 8,074-region transcription |
+| 🗞️ **Annotated Batch 06** | 100 *Jugantar* pages (11–26 March 1946), 9,621 regions in five classes, corrected in Label Studio from the ensemble's proposals; Gemini drafted each text region and I personally checked every one into an 8,074-region transcription |
 | 📊 **Benchmarked and evaluated** | Speed and agreement on 100 pages; per-class AP on 50 held-out pages with fusion weights tuned on the other 50; I state plainly that this reference is circular |
 | 🧪 **Tried fine-tuning** | YOLOv10x with 5-fold cross-validation on all 100 pages: 70.7 against 89.1, so I do not use it |
 
@@ -119,11 +119,28 @@ Reviewed regions feed **layout detection** (my Studio) and **Bengali OCR** in pa
 
 **Why five labels.** IndicDLP has 42 labels, including folios, footers, page numbers and list levels. To read a newspaper I need the headline and subtitle, the body text, and the links between images and captions, so I fold the 42 onto five roles. An early six-label scheme had *Advertisement* as a sixth class; I dropped it during clean-up and left advertisements to a separate binary classifier.
 
+### 🧮 My simplified classes and the IndicDLP classes inside them
+
+My Batch 06 evaluator folds the 42 IndicDLP classes onto five simplified classes (every IndicDLP class appears exactly once; `evaluation/evaluate_fusion.py`).
+
+| Simplified class | What it covers | IndicDLP classes included |
+|---|---|---|
+| **Headline** (1) | the main headline of a story | `headline` |
+| **Subtitle** (6) | titles and sub-headlines below the main headline | `sub-headline`, `subsub-headline`, `chapter-title`, `section-title`, `sub-section-title`, `subsub-section-title` |
+| **BodyText** (24) | running text and every other text block | `paragraph`, `quote`, `sidebar`, `author`, `reference`, `footnote`, `ordered-list`, `sub-ordered-list`, `subsub-ordered-list`, `unordered-list`, `sub-unordered-list`, `subsub-unordered-list`, `table-of-contents`, `index`, `dateline`, `jumpline`, `first-level-question`, `second-level-question`, `third-level-question`, `options`, `answer`, `contact-info`, `placeholder-text`, `website-link` |
+| **Caption** (2) | text printed under pictures and tables | `figure-caption`, `table-caption` |
+| **Image** (4) | pictures, advertisements, tables and formulas | `figure`, `advertisement`, `table`, `formula` |
+| *Page furniture* (5) | scored separately, outside the five | `header`, `footer`, `folio`, `page-number`, `flag` |
+
+Advertisements count as Image and every text class not listed counts as BodyText: that is my assumption. The other interns' issue-level benchmark used a slightly different grouping (next table), which folds header, footer, folio and page-number into BodyText and flag into Image.
+
 | Stage | Labels | Treatment of advertising |
 |---|---|---|
 | Early annotation | Heading, subheading, body text, image, caption, advertisement | Advertisement was a sixth label |
 | Final annotation | Heading, subheading, body text, image, caption | The 100-page release removed commercial boxes during editorial clean-up |
 | Separate classifier | Advertisement / non-advertisement | A binary model studies ads as a distinct visual recognition problem |
+
+*The other interns' grouping for their issue-level benchmark:*
 
 | Role | Labels used in scoring (21) | Additional IndicDLP labels (21) |
 |---|---|---|
@@ -438,7 +455,7 @@ flowchart LR
 
 ## 🔤 Text reference for Batch 06
 
-The text side of Batch 06 is a **human-checked Bengali transcription**: Gemini produced a first draft of each region and annotators who read Bengali corrected it against the source crop. It is the reference for scoring any OCR engine on this material.
+The text side of Batch 06 is a **human-checked Bengali transcription**: Gemini produced a first draft of each region and I personally checked every one against the source crop. It is the reference for scoring any OCR engine on this material.
 
 <div align="center">
 
