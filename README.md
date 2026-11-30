@@ -9,7 +9,7 @@
 <br>
 
 [![Presentation](https://img.shields.io/badge/%F0%9F%8E%9E%EF%B8%8F_Presentation-live_slides-1d3557?style=for-the-badge)](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/)
-[![Report](https://img.shields.io/badge/%F0%9F%93%84_Report-PDF,_15_pages-a8323f?style=for-the-badge)](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf)
+[![Report](https://img.shields.io/badge/%F0%9F%93%84_Report-PDF,_15_pages-a8323f?style=for-the-badge)](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/RAJDIP_DHAR_AUT_INT_10WK_42.pdf)
 [![Technical report](https://img.shields.io/badge/%F0%9F%93%9A_Technical_report-Markdown-23785e?style=for-the-badge)](docs/TECHNICAL_REPORT.md)
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
@@ -20,7 +20,7 @@
 ![Gemini](https://img.shields.io/badge/Gemini-OCR%20%2B%20translation-8E75B2?logo=googlegemini&logoColor=white)
 ![Dataset](https://img.shields.io/badge/IndicDLP-119%2C806_pages-4cc9f0)
 
-**[Presentation](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/)** &nbsp;·&nbsp; **[Report (PDF)](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf)** &nbsp;·&nbsp; **[Quick start](#-quick-start)** &nbsp;·&nbsp; **[Results](#-results)** &nbsp;·&nbsp; **[Repository map](#-repository-map)**
+**[Presentation](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/)** &nbsp;·&nbsp; **[Report (PDF)](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/RAJDIP_DHAR_AUT_INT_10WK_42.pdf)** &nbsp;·&nbsp; **[Quick start](#-quick-start)** &nbsp;·&nbsp; **[Results](#-results)** &nbsp;·&nbsp; **[Repository map](#-repository-map)**
 
 <sub>ISI IDEAS · TIH · Autumn Internship 2026 &nbsp;|&nbsp; Rajdip Dhar, Heritage Institute of Technology &nbsp;|&nbsp; Mentor: Dr. Sujoy Kumar Biswas</sub>
 
@@ -645,7 +645,7 @@ An industry-grade, **locally deployable** document-understanding system inspired
 | [`results/`](results) | Every result file: benchmark, evaluation, fusion weights, fine-tuning, cross-validation, OCR reference |
 | [`Rajdip_Dhar/`](Rajdip_Dhar) | The Batch 06 deliverable: annotations, images and transcriptions |
 | [`tests/`](tests) | Unit tests (`python -m pytest tests -q`) |
-| [`docs/`](docs) | The presentation ([`index.html`](docs/index.html), served by GitHub Pages), the [report PDF](docs/report.pdf) and the [text report](docs/TECHNICAL_REPORT.md) |
+| [`docs/`](docs) | The presentation ([`index.html`](docs/index.html), served by GitHub Pages), the [report PDF](docs/RAJDIP_DHAR_AUT_INT_10WK_42.pdf) and the [text report](docs/TECHNICAL_REPORT.md) |
 | `data/`, `weights/`, `runs/`, `batch_06/` | Local working data, model weights and training runs (not committed; see above) |
 
 ---
@@ -692,7 +692,7 @@ The full reference list is in the [technical report](docs/TECHNICAL_REPORT.md#ap
 <div align="center">
 <br>
 
-**[🎞️ Presentation](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/)** &nbsp;·&nbsp; **[📄 Report](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf)** &nbsp;·&nbsp; **[⬆ Back to top](#)**
+**[🎞️ Presentation](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/)** &nbsp;·&nbsp; **[📄 Report](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/RAJDIP_DHAR_AUT_INT_10WK_42.pdf)** &nbsp;·&nbsp; **[⬆ Back to top](#)**
 
 <sub>Anyone reusing the dataset or the checkpoints should follow their licences and cite the IndicDLP paper.</sub>
 </div>

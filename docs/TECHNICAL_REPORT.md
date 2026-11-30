@@ -2,7 +2,7 @@
 
 # Preserving Bengali Historical Print: Newspaper Layout Analysis and OCR
 
-*Full technical report (text version). See the [project page](../README.md), the [presentation](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/) and the [PDF report](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf).*
+*Full technical report (text version). See the [project page](../README.md), the [presentation](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/) and the [PDF report](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/RAJDIP_DHAR_AUT_INT_10WK_42.pdf).*
 
 **Name:** Rajdip Dhar  
 **Course/Batch:** Computer Science and Engineering  
@@ -580,7 +580,7 @@ Other interns' repositories (not part of this repository):
 - Evaluation on human-annotated pages: `results/batch06_evaluation_results.json`, `results/batch06_evaluation_per_class.md`, `results/batch06_fusion_weights.json`, produced by `evaluation/evaluate_fusion.py`. The annotated pages themselves are in the local folder `export_2026-11-21` (100 pages, 9,621 regions, 8,071 with OCR text; not in the repository). A later hand-in copy of the same 100 pages with four classes (Headline, Subtitle, BodyText, Caption; no Image boxes) is in `Rajdip_Dhar/` (also not in the repository).
 - IndicDLP annotation guideline: `guidelines/ANNOTATION_GUIDELINE_BY_CATEGORY.pdf` (repository root).
 - Group report: *Preserving Bengali Historical Print: Newspaper Layout Analysis and OCR* (final group report) (eight authors, IDEAS-TIH, 2026). Sections 2.6, 2.7 and 5.8 of this document adapt material from it; the PDF is not stored in the repository.
-- Copy of this report: this document. The [PDF report](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf) and the [presentation](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/) are hosted on GitHub Pages.
+- Copy of this report: this document. The [PDF report](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/RAJDIP_DHAR_AUT_INT_10WK_42.pdf) and the [presentation](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/) are hosted on GitHub Pages.
 
 ### Appendix 5: The 42 region classes
 
