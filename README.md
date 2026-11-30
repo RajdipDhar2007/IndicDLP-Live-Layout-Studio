@@ -4,12 +4,12 @@
 
 <br>
 
-**A group project on a 1946 Bengali newspaper, and the Live Layout Studio built for it:<br>two fused detectors, Gemini OCR, English translation and export, plus the group's annotation, OCR, advertisement and article-grouping results.**
+**My part of a group project on a 1946 Bengali newspaper:<br>I built the Live Layout Studio (two fused detectors, Gemini OCR, English translation, export), annotated Batch 06 and measured it, with the other interns' results as context.**
 
 <br>
 
 [![Presentation](https://img.shields.io/badge/%F0%9F%8E%9E%EF%B8%8F_Presentation-live_slides-1d3557?style=for-the-badge)](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/)
-[![Report](https://img.shields.io/badge/%F0%9F%93%84_Report-PDF,_46_pages-a8323f?style=for-the-badge)](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf)
+[![Report](https://img.shields.io/badge/%F0%9F%93%84_Report-PDF,_13_pages-a8323f?style=for-the-badge)](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf)
 [![Technical report](https://img.shields.io/badge/%F0%9F%93%9A_Technical_report-Markdown-23785e?style=for-the-badge)](docs/TECHNICAL_REPORT.md)
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
@@ -31,14 +31,14 @@
 ## 📑 Contents
 
 1. [At a glance](#-at-a-glance)
-   - [The group project](#-the-group-project)
+   - [My part in the group project](#-my-part-in-the-group-project)
 2. [The problem](#-the-problem)
 3. [What the application does](#-what-the-application-does)
 4. [How it works](#-how-it-works)
 5. [Quick start](#-quick-start)
 6. [Results](#-results)
 7. [Fine-tuning experiment](#-fine-tuning-experiment)
-   - [Group results](#-group-results)
+   - [Context: the other interns' results](#-context-the-other-interns-results)
 8. [Text reference](#-text-reference-for-batch-06)
 9. [Scope and boundaries](#-scope-and-boundaries)
 10. [Future work](#-future-work)
@@ -64,50 +64,60 @@
 
 The public **IndicDLP** dataset (119,806 pages, 42 region classes) and the detectors trained on it solve the modelling side of document layout analysis, but they ship as research checkpoints with no interface. This project puts two of them, **YOLOv10x** and **DocLayout-YOLO**, behind one Streamlit screen, merges their predictions with multi-scale inference and **Weighted Boxes Fusion**, and then goes further: Gemini reads the text of every region, a second Gemini call translates it into English, and the result exports as PNG, JSON, COCO JSON, PAGE-XML, HTML and reading-order text.
 
-It was tested on **100 pages of the Bengali newspaper *Jugantar*** (11 to 26 March 1946, National Digital Library of India), annotated by the author as **Batch 06** of an eight-intern group project on 800 pages.
+I tested it on **100 pages of the Bengali newspaper *Jugantar*** (11 to 26 March 1946, National Digital Library of India), that I annotated as **Batch 06** of an eight-intern group project on 800 pages.
 
 ---
 
-## 👥 The group project
+## 🧭 My part in the group project
 
-*Preserving Bengali Historical Print: Newspaper Layout Analysis and OCR* was carried out by eight interns under **Dr. Sujoy K. Biswas** (Head of Research & Innovation, IDEAS-TIH, ISI Kolkata; Principal Scientist & Founder, AIMP Labs). The group drew inspiration from **IIT Jodhpur's work on historical handwritten manuscripts** (a platform that separates layout analysis from handwriting recognition and refers uncertain readings to scholars) and applied the same separation to **printed Bengali newspapers**. **Sarvam Akshar**, which links extracted text to labelled blocks on an *Amrita Bazar Patrika* page, was the reference for an interface where a reader compares a region and its text with the source image.
+*Preserving Bengali Historical Print: Newspaper Layout Analysis and OCR* is a group project of eight interns under **Dr. Sujoy K. Biswas** (Head of Research & Innovation, IDEAS-TIH, ISI Kolkata; Principal Scientist & Founder, AIMP Labs). It was inspired by **IIT Jodhpur's work on historical handwritten manuscripts**, which separates layout analysis from recognition and refers uncertain readings to scholars; we applied the same separation to **printed Bengali newspapers**. **Sarvam Akshar**, which links extracted text to labelled blocks on an *Amrita Bazar Patrika* page, was my reference for the interface.
+
+**This repository is what I did and how I did it:**
+
+| What I did | How I did it |
+|---|---|
+| 🖥️ **Built the Live Layout Studio** | Wrapped YOLOv10x and DocLayout-YOLO so each returns one record per region; fused them with multi-scale inference (1024 + 1280 px) and Weighted Boxes Fusion; ordered regions with a recursive XY-cut; wrote the Streamlit interface, the English/Bengali switch and six exporters |
+| 🔤 **Read and translated every region** | Gemini OCR with one request per region, four in parallel; a second Gemini key for the English translation; edit, redo and re-translate per region |
+| 🗞️ **Annotated Batch 06** | 100 *Jugantar* pages (11–26 March 1946), 9,621 regions in five classes, corrected in Label Studio from the ensemble's proposals; Gemini drafted each text region and Bengali readers checked it into an 8,074-region transcription |
+| 📊 **Benchmarked and evaluated** | Speed and agreement on 100 pages; per-class AP on 50 held-out pages with fusion weights tuned on the other 50; I state plainly that this reference is circular |
+| 🧪 **Tried fine-tuning** | YOLOv10x with 5-fold cross-validation on all 100 pages: 70.7 against 89.1, so I do not use it |
 
 <div align="center">
 
 | 📰 **800** | 🗂️ **600** | 🔲 **35,798** | 🔤 **8,065** | 🇬🇧 **11,506** |
 |:---:|:---:|:---:|:---:|:---:|
-| *Jugantar* scans from NDLI (1 Jan – 25 Apr 1946) | scans through Label Studio quality control (six batches) | bounding boxes, about 98 % text | Bengali crop–text pairs retained | English text regions from the *Amrita Bazar Patrika* pilot |
+| *Jugantar* scans from NDLI (the group's corpus) | scans through Label Studio quality control | boxes in those six batches | Bengali crop–text pairs (another intern) | English text regions of the *Amrita Bazar Patrika* pilot (another intern) |
 
-<img src="docs/figures/g13_numbers.png" alt="The group project in numbers" width="70%">
+<img src="docs/figures/g13_numbers.png" alt="The project in numbers" width="70%">
 </div>
 
-### 🔁 Group workflow
+### 🔁 Where my work sits in the group workflow
 
-<div align="center"><img src="docs/figures/g12_group_pipeline.png" alt="Group workflow: scans, Label Studio, detectors, Gemini OCR" width="90%"></div>
+<div align="center"><img src="docs/figures/g12_group_pipeline.png" alt="Workflow: scans, Label Studio, detectors, Gemini OCR" width="90%"></div>
 
-Reviewed regions feed **layout detection** and **Bengali OCR** in parallel; **advertisement classification** was evaluated separately. Boxes were drawn or proposed in Label Studio and reviewed; Gemini drafted the text of each region and Bengali readers corrected it.
+Reviewed regions feed **layout detection** (my Studio) and **Bengali OCR** in parallel; **advertisement classification** was evaluated separately by another intern.
 
 ### 🗓️ The eight batches on a calendar
 
 <div align="center"><img src="docs/figures/g11_batch_timeline.png" alt="Batches on a calendar of 1946" width="88%"></div>
 
-Batches 03 and 04 did not complete the Label Studio workflow; separate region-box exports from them were used only in the group's experimental layout benchmark.
+**Batch 06 (amber) is the one I annotated.** Batches 03 and 04 did not complete the Label Studio workflow; their region boxes were used only in another intern's layout benchmark.
 
-### 🗞️ One front page, before and after annotation
+### 🗞️ How I annotated, in pictures
 
 <div align="center">
 <img src="docs/figures/gr_scan_0101.jpg" alt="Source scan, 1 January 1946" width="38%"> &nbsp; <img src="docs/figures/gr_overlay_0101.jpg" alt="Five-class annotation overlay" width="38%">
 
-<sub><b>Left:</b> the source scan. <b>Right:</b> the same front page with 65 saved annotations (<i>Jugantar</i>, 1 January 1946, Batch 01 release). Red heading · orange subheading · blue body text · purple image · green caption.</sub>
+<sub><b>Left:</b> a source scan. <b>Right:</b> the same front page with 65 saved annotations (<i>Jugantar</i>, 1 January 1946, Batch 01 release). Red heading · orange subheading · blue body text · purple image · green caption.</sub>
 </div>
 
 <div align="center">
 <img src="docs/figures/gr_heading_crop.jpg" alt="Heading crop" height="70"> &nbsp;&nbsp; <img src="docs/figures/gr_caption_crop.jpg" alt="Caption crop" height="70">
 
-<sub>A heading crop with its stored transcription (<i>প্যালেষ্টাইন ভারতের ক্ষুদ্র সংস্করণ</i>) and a caption crop awaiting review.</sub>
+<sub>A heading crop with its transcription (<i>প্যালেষ্টাইন ভারতের ক্ষুদ্র সংস্করণ</i>) and a caption crop awaiting review.</sub>
 </div>
 
-### 🏷️ Six labels became five, and 42 IndicDLP labels map onto them
+**Why five labels.** IndicDLP has 42 labels, including folios, footers, page numbers and list levels. To read a newspaper I need the headline and subtitle, the body text, and the links between images and captions, so I fold the 42 onto five roles. An early six-label scheme had *Advertisement* as a sixth class; I dropped it during clean-up and left advertisements to a separate binary classifier.
 
 | Stage | Labels | Treatment of advertising |
 |---|---|---|
@@ -126,7 +136,7 @@ Batches 03 and 04 did not complete the Label Studio workflow; separate region-bo
 <div align="center">
 <img src="docs/figures/gr_column_rule.jpg" alt="A box that crosses the column rule" width="92%">
 
-<sub>A released IndicDLP <code>paragraph</code> box crosses a printed column rule (11 Jan 1946, page 1). Mapping to BodyText keeps the coordinates; only the review splits it into <b>two BodyText boxes</b>. A class rename is not a boundary correction.</sub>
+<sub>A released IndicDLP <code>paragraph</code> box crosses a printed column rule (11 Jan 1946, page 1). Mapping to BodyText keeps the coordinates; only review splits it into <b>two BodyText boxes</b>. A class rename is not a boundary correction.</sub>
 </div>
 
 ---
@@ -338,7 +348,7 @@ Reference: the human-corrected Label Studio annotation of Batch 06; 50 even-numb
 The multi-scale boost lifts mAP[50:95] by 5.3 to 5.7 points, and fusing the two boosted models adds a further 7.6 to 8.1.
 
 > [!IMPORTANT]
-> **How the reference was made.** Annotators corrected pre-annotations produced by this same ensemble, so the reference boxes follow its output. The scores report each pipeline's agreement with the corrected reference.
+> **How I made the reference.** I corrected pre-annotations produced by this same ensemble, so the reference boxes follow its output. The scores report each pipeline's agreement with the corrected reference.
 
 ---
 
@@ -456,10 +466,10 @@ pie showData
 
 ---
 
-## 🤝 Group results
+## 🧩 Context: the other interns' results
 
 > [!NOTE]
-> These results were produced by other interns' code and data (final group report); they are summarised here and were not re-run by the author.
+> These results were produced by the other interns' code and data (final group report). I summarise them to place my own work in context; I did not re-run them.
 
 ### 🗃️ Annotation inventory and quality control
 
@@ -477,7 +487,7 @@ Batches average 58.5 text boxes per page (43.4 – 73.9); **Batches 06 and 07 ex
 
 ### 📐 Layout: Batch 06 comparison and issue-level fine-tuning
 
-Two more rows complete the held-out comparison on Batch 06 (50 pages; the group's YOLOv10x fine-tuning on 40 tuning pages reached **65.4 and 67.1 mAP[50:95]**, single and multi-scale). Mean GPU time per page in an 11-image run: **92 ms** YOLOv10x, **84 ms** DocLayout-YOLO, **394 ms** ensemble.
+Two more rows complete the held-out comparison on Batch 06 (50 pages; another intern's YOLOv10x fine-tuning on 40 tuning pages reached **65.4 and 67.1 mAP[50:95]**, single and multi-scale). Mean GPU time per page in an 11-image run: **92 ms** YOLOv10x, **84 ms** DocLayout-YOLO, **394 ms** ensemble.
 
 | Model and training setup | Training pages | Test mAP | Time |
 |---|:---:|:---:|---:|
@@ -553,7 +563,7 @@ On a 30-page full-page evaluation the pipeline reported **367 advertisements**, 
 
 Grouping improved on all three real pages, but on the front page the column-aware ordering rule moved internal headings ahead of body blocks, so **grouping and order must be scored separately**. One synthetic page and three selected pages were used, one of which also informed the rules: a pilot, not a benchmark.
 
-### 🛰️ Where the group is heading
+### 🛰️ Where this is heading
 
 An industry-grade, **locally deployable** document-understanding system inspired by Sarvam Akshar: layout detection, local Bengali OCR, reading order and article grouping, exporting structured results linked to their source regions. It needs independently drawn boxes and transcribed crops, end-to-end tests with networking disabled, throughput and memory measurements, rights-cleared sources and suitable model licences.
 
@@ -589,7 +599,7 @@ An industry-grade, **locally deployable** document-understanding system inspired
 
 - **Layout:** rectangular region boxes ordered by a geometric XY-cut.
 - **Text:** Gemini reads and translates each region; the Batch 06 transcription is the reference for scoring OCR.
-- **Reference labels:** annotators corrected the ensemble's pre-annotations, so scores report agreement with the corrected labels.
+- **Reference labels:** I corrected the ensemble's pre-annotations, so my scores report agreement with the corrected labels.
 - **Data:** one newspaper and period (*Jugantar*, March 1946) with four to five coarse classes.
 - **Privacy:** region images go to Google Gemini for OCR, and the OCR text goes to Gemini for translation.
 - **Throughput:** on the Gemini free tier, a page of about 120 regions takes around ten minutes.
@@ -625,7 +635,7 @@ An industry-grade, **locally deployable** document-understanding system inspired
 
 ## 👥 Team and acknowledgements
 
-The Live Layout Studio, the layout evaluation and the Batch 06 annotation are the author's work. The group's other components (the Batch 01 annotation and OCR pipeline, the Bengali OCR audits, the fine-tuning benchmark, the advertisement classifier, the *Amrita Bazar Patrika* pilot and the article-grouping prototype) live in separate repositories:
+The Live Layout Studio, the layout evaluation and the Batch 06 annotation are my work. The group's other components (the Batch 01 annotation and OCR pipeline, the Bengali OCR audits, the fine-tuning benchmark, the advertisement classifier, the *Amrita Bazar Patrika* pilot and the article-grouping prototype) live in separate repositories:
 
 | Component | Author | Repository |
 |---|---|---|

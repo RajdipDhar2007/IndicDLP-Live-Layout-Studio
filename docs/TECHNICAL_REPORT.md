@@ -40,9 +40,9 @@ It adds multi-scale inference and Weighted Boxes Fusion to merge several passes 
 It animates detection region by region, is available in English and Bengali (interface and 42 class names), reads the text of each region with Gemini OCR, and writes an English translation of it below the text.
 Multi-page PDFs can be processed as a batch, and results export as PNG, JSON, COCO JSON, PAGE-XML, HTML and text in reading order.
 The published checkpoints (57.7 and 54.5 mAP[50:95]) are used as released, and YOLOv10x is also fine-tuned on the annotated Bengali newspaper pages with 5-fold cross-validation.
-On 50 held-out, human-corrected Bengali newspaper pages the ensemble reached 97.9 mAP[50:95] against 89.8 and 90.3 for the two boosted single models, at about 0.37 s per page on a GPU. These figures are circular (the annotators corrected the ensemble's own output, Section 5.4), so they show agreement with that output rather than independent accuracy.
+On 50 held-out, human-corrected Bengali newspaper pages the ensemble reached 97.9 mAP[50:95] against 89.8 and 90.3 for the two boosted single models, at about 0.37 s per page on a GPU. These figures are circular (I corrected the ensemble's own output, Section 5.4), so they show agreement with that output rather than independent accuracy.
 The system makes layout detectors usable and inspectable, and its limits are listed for future work.
-The work is the author's part of an eight-intern group project on 800 pages of the Bengali newspaper *Jugantar* (1946, National Digital Library of India): the author annotated Batch 06 of that collection and built the Live Layout Studio (Section 2.7).
+This is my part of an eight-intern group project on 800 pages of the Bengali newspaper *Jugantar* (1946, National Digital Library of India): I annotated Batch 06 of that collection and built the Live Layout Studio (Section 2.7).
 
 ---
 
@@ -86,7 +86,7 @@ Pages of the same newspaper also differ widely, from 11 regions on one page of B
 - **DocLayout-YOLO** (Zhao et al., 2024): a YOLOv10-derived detector for documents, pretrained on synthetic layout pages and adding a Global-to-Local Controllable Receptive Module for page-level structure and small regions.
 - **Weighted Boxes Fusion** (Solovyev et al., 2021): instead of discarding overlapping boxes as NMS does, it averages the coordinates of overlapping boxes of the same class, weighted by confidence.
 - **Sarvam Akshar** (Sarvam AI): an example that links extracted text to labelled blocks on an *Amrita Bazar Patrika* page. It was the reference for an interface where a reader compares a region and its text with the source image.
-- **Label Studio** (HumanSignal): the annotation tool in which the group drew and reviewed the region boxes (rectangle labels with an editable transcription per region).
+- **Label Studio** (HumanSignal): the annotation tool in which I drew and reviewed my region boxes (rectangle labels with an editable transcription per region).
 - **Gemini API** (Google): image understanding, used for the region-level Bengali transcription, and text generation, used for the Bengali to English translation of each transcription (two separate API keys).
 
 ### 2.4 Procedure used
@@ -106,7 +106,7 @@ As listed in the group report for the IDEAS-TIH Section 2 schedule [reference 17
 
 ### 2.7 The group project this work belongs to
 
-This report is the author's individual part of the group project *Preserving Bengali Historical Print: Newspaper Layout Analysis and OCR* (layout detection, advertisement analysis and Bengali OCR), carried out by eight interns [reference 10]. The group report asks how to understand historical newspaper images by finding the regions of a page, deciding their roles and reading the text they contain.
+This report is my individual part of the group project *Preserving Bengali Historical Print: Newspaper Layout Analysis and OCR* (layout detection, advertisement analysis and Bengali OCR), carried out by eight interns [reference 10]. The group report asks how to understand historical newspaper images by finding the regions of a page, deciding their roles and reading the text they contain.
 
 **Corpus.** The group downloaded 800 pages of the Bengali newspaper *Jugantar* from the National Digital Library of India (NDLI) [reference 15], covering 1 January to 25 April 1946, and split them into eight batches of 100 pages, one per intern. The corpus is bounded by newspaper and date and was not sampled at random from the wider archive.
 
@@ -117,7 +117,7 @@ This report is the author's individual part of the group project *Preserving Ben
 | 03 | Agniva Roy | 28 January - 11 February |
 | 04 | Anish Goswami | 11-25 February |
 | 05 | Gaurav Vyas | 26 February - 11 March |
-| **06** | **Rajdip Dhar (the author of this report)** | **11-26 March** |
+| **06** | **Rajdip Dhar (me)** | **11-26 March** |
 | 07 | Shreyosee Sen | 27 March - 10 April |
 | 08 | Sritama Kolay | 10-25 April |
 
@@ -136,7 +136,7 @@ flowchart LR
 | Final annotation | Heading, subheading, body text, image, caption | Commercial boxes were removed during editorial cleanup |
 | Separate classifier | Advertisement / non-advertisement | A binary model treats ads as their own recognition problem |
 
-**What is in this repository.** The Live Layout Studio (layout detection, fusion, inspection, export), the layout evaluation and the Batch 06 annotation and transcription belong to this author. The group's other components, the Batch 01 annotation and OCR pipeline and the advertisement classifier (Abhinav Dey), and the *Amrita Bazar Patrika* pilot (Advay Mishra), are separate repositories; their reported results are summarised in Section 5.8 and were not re-run here.
+**What is in this repository.** The Live Layout Studio (layout detection, fusion, inspection, export), the layout evaluation and the Batch 06 annotation and transcription are my work. The other interns' components, the Batch 01 annotation and OCR pipeline and the advertisement classifier (Abhinav Dey), and the *Amrita Bazar Patrika* pilot (Advay Mishra), are separate repositories; their reported results are summarised in Section 5.8 and were not re-run here.
 
 ---
 
@@ -338,7 +338,7 @@ No hypothesis test or confidence interval was computed. The speed benchmark (100
 
 ### 5.4 Evaluation against human annotation (Batch 06)
 
-The reference was made in a loop: the ensemble proposed boxes and annotators corrected them in Label Studio. This is why the scores measure agreement with a corrected reference and not independent accuracy.
+The reference was made in a loop: the ensemble proposed boxes and I corrected them in Label Studio. This is why the scores measure agreement with a corrected reference and not independent accuracy.
 
 ![The annotation loop: scan, ensemble proposal, corrected reference](figures/n6_loop.jpg)
 
@@ -359,7 +359,7 @@ python evaluation/evaluate_fusion.py --ls-images batch_06 --ls-json export_2026-
 | **Ensemble fusion, equal weights** | **99.5** | **97.9** |
 | Ensemble fusion, tuned weights (equal, 1.0 / 1.0) | 99.5 | 97.9 |
 
-**Read this table with care: it is circular.** The annotators corrected pre-annotations produced by this very ensemble (`annotation/run_ensemble.py`, same settings as the app), so the ground-truth boxes are largely the ensemble's own output. The ensemble scoring 99.5 mAP50 is the signature of that. The table therefore measures how closely each pipeline reproduces the corrected ensemble output, not how accurate each is against independent ground truth. The earlier version of this section (an older, less-corrected export, scored on images with the boxes drawn on them) reported 33.7 mAP[50:95] for the ensemble; those figures are superseded and should not be compared with these.
+**Read this table with care: it is circular.** I corrected pre-annotations produced by this very ensemble (`annotation/run_ensemble.py`, same settings as the app), so the ground-truth boxes are largely the ensemble's own output. The ensemble scoring 99.5 mAP50 is the signature of that. The table therefore measures how closely each pipeline reproduces the corrected ensemble output, not how accurate each is against independent ground truth. The earlier version of this section (an older, less-corrected export, scored on images with the boxes drawn on them) reported 33.7 mAP[50:95] for the ensemble; those figures are superseded and should not be compared with these.
 
 **Per-class AP[50:95] (held-out pages)**
 
@@ -444,7 +444,7 @@ Image regions were left out of the transcription on purpose, so they carry no te
 
 ### 5.8 Group results (reported by other interns)
 
-The figures in this section come from the final group report, *Preserving Bengali Historical Print: Newspaper Layout Analysis and OCR*, and the component reports it cites. They were produced by other interns' code and data; the author did not re-run or check them, and they are included so the layout work can be read next to the rest of the project.
+The figures in this section come from the final group report, *Preserving Bengali Historical Print: Newspaper Layout Analysis and OCR*, and the component reports it cites. They were produced by other interns' code and data; I did not re-run or check them; I include them so my layout work can be read next to the rest of the project.
 
 **Annotation inventory and quality control.** The six batches that passed quality control (01, 02 and 05-08) contain **600 annotated scans and 35,798 bounding boxes**; Batches 03 and 04 did not complete the Label Studio workflow and fall outside these totals.
 
@@ -458,7 +458,7 @@ The figures in this section come from the final group report, *Preserving Bengal
 
 Text classes are 98.1 % of all boxes. Mean per-batch shares: body text 63.1 % (range 58.5-69.9 %, CV 0.07), heading 15.7 % (10.3-18.1 %, CV 0.18), subheading 21.2 % (13.9-28.6 %, CV 0.26). The batches average 58.5 text boxes per page (43.4-73.9); Batches 06 and 07 exceed the 25 % deviation threshold from the median of 58.3. Subheading consistency and box boundaries are the dataset-preparation priorities. Figures: `figures/g1_class_share.png`, `figures/g2_batch_density.png`.
 
-**Layout models.** On Batch 06 (50 held-out pages) the group's YOLOv10x fine-tuning on 40 tuning pages reached 65.4 (single scale) and 67.1 (multi-scale) mAP[50:95], against 84.1 and 89.8 for the original model. Mean GPU time in an 11-image run: 92 ms (YOLOv10x), 84 ms (DocLayout-YOLO), 394 ms (ensemble).
+**Layout models.** On Batch 06 (50 held-out pages) another intern's YOLOv10x fine-tuning on 40 tuning pages reached 65.4 (single scale) and 67.1 (multi-scale) mAP[50:95], against 84.1 and 89.8 for the original model. Mean GPU time in an 11-image run: 92 ms (YOLOv10x), 84 ms (DocLayout-YOLO), 394 ms (ensemble).
 
 Issue-level fine-tuning benchmark (599 training pages from 84 issues, 92 validation pages from 14 issues, 108 test pages from 14 issues; RTX 3060, batch size 2, at most 30 epochs):
 
@@ -530,7 +530,7 @@ Grouping improved on all three real pages, while on the front page the column-aw
 3. Collect human reading-order labels, evaluate the XY-cut against them and train a learned reading-order model; score Gemini and any Bengali-specialised OCR against the human-checked transcription of Batch 06 in `Rajdip_Dhar/`, and have a Bengali reader write reference English translations for a sample of regions so the translation can be scored too.
 4. Annotate more Caption boxes (or freeze the backbone and mix IndicDLP pages in) so fine-tuning stops forgetting rare classes; repeat with several seeds, fine-tune DocLayout-YOLO the same way, and test on other newspapers and on English pages. Merge the 4-class scheme back into the 42-class output before offering a fine-tuned model in the app.
 5. Add per-page quality controls to the batch mode (retry, resume, per-page settings) and larger PDF support.
-6. For the group work (group report): split the advertisement evaluation by issue rather than by crop, measure Bengali character and word error rates against direct human transcriptions, and add human reading-order and article-grouping annotations to test how regions connect across columns and pages.
+6. For the other interns' components (group report): split the advertisement evaluation by issue rather than by crop, measure Bengali character and word error rates against direct human transcriptions, and add human reading-order and article-grouping annotations to test how regions connect across columns and pages.
 
 ---
 
@@ -568,7 +568,7 @@ Not applicable. No survey was conducted.
 
 https://github.com/RajdipDhar2007/IndicDLP-Live-Layout-Studio
 
-Other repositories of the group (not part of this repository):
+Other interns' repositories (not part of this repository):
 
 - [100-page *Jugantar* annotation and OCR pipeline](https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR) (Abhinav Dey)
 - [Historical newspaper advertisement classifier](https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier) (Abhinav Dey)
