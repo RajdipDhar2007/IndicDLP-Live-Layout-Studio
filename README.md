@@ -9,7 +9,7 @@
 <br>
 
 [![Presentation](https://img.shields.io/badge/%F0%9F%8E%9E%EF%B8%8F_Presentation-live_slides-1d3557?style=for-the-badge)](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/)
-[![Report](https://img.shields.io/badge/%F0%9F%93%84_Report-PDF,_14_pages-a8323f?style=for-the-badge)](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf)
+[![Report](https://img.shields.io/badge/%F0%9F%93%84_Report-PDF,_15_pages-a8323f?style=for-the-badge)](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf)
 [![Technical report](https://img.shields.io/badge/%F0%9F%93%9A_Technical_report-Markdown-23785e?style=for-the-badge)](docs/TECHNICAL_REPORT.md)
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)

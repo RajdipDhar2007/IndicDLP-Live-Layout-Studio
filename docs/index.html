@@ -496,8 +496,8 @@ h2 .hl.go,p .hl.go,.lead .hl.go{animation:mk .9s .9s ease forwards}
 /* typewriter */
 .tw .c{opacity:0}.tw .c.on{opacity:1}
 /* ink-roll image reveal */
-.rv img{clip-path:inset(0 100% 0 0)}
-.rv.go img{animation:rvw 1.35s .3s cubic-bezier(.6,.1,.2,1) forwards}
+.slide.active .rv.go img{animation:rvw 1.35s .3s cubic-bezier(.6,.1,.2,1) both}
+.slide.active .kbw.rv img{animation:none}
 @keyframes rvw{from{clip-path:inset(0 100% 0 0);filter:sepia(.9) contrast(1.4) blur(3px)}to{clip-path:inset(0 0 0 0);filter:sepia(.38) contrast(1.06)}}
 /* rubber stamps that slam down */
 .stamp.slam{opacity:0}
