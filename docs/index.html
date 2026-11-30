@@ -661,11 +661,31 @@ body.inter #lb1,body.inter #lb2{height:9vh}
 /* the opening titles stand alone, no countdown */
 #cold .ring,#cold .reel{display:none!important}
 #cold .skip{bottom:9vh}
+
+/* ================= SMOOTHER, MORE CINEMATIC TRANSITIONS ================= */
+/* true crossfade: the outgoing slide stays visible and opaque until the incoming one is nearly in */
+.slide{z-index:1;backface-visibility:hidden;will-change:transform,opacity;visibility:hidden;
+  transform:translate3d(3.2%,0,0) scale(1.07);opacity:0;filter:blur(7px);
+  transition:opacity .55s .5s ease,transform 1.55s cubic-bezier(.22,.9,.18,1),filter 1s ease,visibility 0s 1.15s}
+.slide.past{transform:translate3d(-3.2%,0,0) scale(.94);opacity:0;filter:blur(6px)}
+.slide.active{z-index:2;visibility:visible;transform:none;opacity:1;filter:none;
+  transition:opacity .8s ease,transform 1.55s cubic-bezier(.22,.9,.18,1),filter .95s ease,visibility 0s}
+/* panels: expo-out whip pan, lighter blur */
+.pnl{will-change:transform,opacity;transition:opacity .6s ease,transform 1.15s cubic-bezier(.22,.9,.18,1),filter .8s ease,visibility 0s 1.15s,translate .6s ease-out}
+.pnl.cur{transition:opacity .75s .1s ease,transform 1.15s .05s cubic-bezier(.22,.9,.18,1),filter .8s ease,visibility 0s,translate .6s ease-out}
+@keyframes rack{from{filter:blur(6px)}to{filter:blur(0)}}
+/* soft bloom at the midpoint of every cut */
+#bloom{position:fixed;inset:0;pointer-events:none;z-index:10;opacity:0;mix-blend-mode:screen;background:radial-gradient(ellipse at 50% 46%,rgba(255,238,196,.5),rgba(255,226,160,.12) 48%,rgba(255,226,160,0) 72%)}
+#bloom.go{animation:bloom 1.2s ease-in-out}
+@keyframes bloom{0%{opacity:0}38%{opacity:1}100%{opacity:0}}
+/* gentler leak and flare */
+#leak.go{animation:leak 1.3s ease-in-out}
+#flare.go{animation:flare 1.25s cubic-bezier(.3,.6,.2,1)}
 </style>
 </head>
 <body>
 
-<div id="bar"></div><div id="lamp"></div><div id="film"><div class="fg"></div><div class="fs"></div><div class="ff"></div></div><div id="leak"></div><div id="inter"></div><div id="flare"></div><canvas id="dust"></canvas><div id="beam"></div><div id="cold"><div class="cb t"></div><div class="cb b"></div><div class="tc"><div class="t1">A Preservation Gazette production</div><div class="t2">ISI IDEAS · TIH · Autumn Internship 2026</div><div class="t3"><span class="big">Preserving Bengali Historical Print</span><span class="sub">Newspaper Layout Analysis and OCR</span></div><div class="flare"></div></div><div class="skip">press any key to skip</div></div><div id="grain"></div><div id="vig"></div><div id="sweep"></div><div id="dip"></div><div id="lb1"></div><div id="lb2"></div>
+<div id="bar"></div><div id="lamp"></div><div id="film"><div class="fg"></div><div class="fs"></div><div class="ff"></div></div><div id="leak"></div><div id="inter"></div><div id="flare"></div><div id="bloom"></div><canvas id="dust"></canvas><div id="beam"></div><div id="cold"><div class="cb t"></div><div class="cb b"></div><div class="tc"><div class="t1">A Preservation Gazette production</div><div class="t2">ISI IDEAS · TIH · Autumn Internship 2026</div><div class="t3"><span class="big">Preserving Bengali Historical Print</span><span class="sub">Newspaper Layout Analysis and OCR</span></div><div class="flare"></div></div><div class="skip">press any key to skip</div></div><div id="grain"></div><div id="vig"></div><div id="sweep"></div><div id="dip"></div><div id="lb1"></div><div id="lb2"></div>
 <aside id="nav"><div class="nh"><span>Slide navigator</span><button onclick="toggleNav()" title="Hide (S)">‹</button></div><input id="nq" type="search" placeholder="Search slides…" autocomplete="off"><div id="nl"></div></aside>
 <button id="navopen" onclick="toggleNav()" title="Show slide navigator (S)">☰</button>
 <div id="viewport"><div id="stage">
@@ -1231,7 +1251,7 @@ addEventListener('mousemove',e=>{const l=$('#laser');if(l&&laserOn){l.style.left
 document.addEventListener('click',e=>{const st=e.target.closest('.stat');if(st)st.querySelectorAll('[data-count]').forEach(countUp)},true);
 /* ====================== v2: story structure, 3D scenes, group-report slides ====================== */
 let v2Tok=0;
-function fx(prev,i){interTitle(prev,i);showSlate(i);if(prev<0)return;const fl=$('#flare');fl.className='';void fl.offsetWidth;fl.className='go';const lk=$('#leak');lk.style.setProperty('--lx',i<prev?'12%':'88%');lk.className='';void lk.offsetWidth;lk.className='go';const sw=$('#sweep');sw.className='';void sw.offsetWidth;sw.classList.add(i<prev?'goB':'go')}
+function fx(prev,i){interTitle(prev,i);showSlate(i);if(prev<0)return;const fl=$('#flare');fl.className='';void fl.offsetWidth;fl.className='go';const bl=$('#bloom');bl.className='';void bl.offsetWidth;bl.className='go';const lk=$('#leak');lk.style.setProperty('--lx',i<prev?'12%':'88%');lk.className='';void lk.offsetWidth;lk.className='go';const sw=$('#sweep');sw.className='';void sw.offsetWidth;sw.classList.add(i<prev?'goB':'go')}
 function pairs(host,rows,max,ca,cb){
   ca=ca||'#a39a85';cb=cb||'#46603f';
   host.innerHTML=rows.map((r,i)=>`<div class="rise" style="--i:${i+2}"><div class="pairbar" style="margin-bottom:0"><div class="nm">${r.n}</div><div class="t"><div data-w="${r.a/max*100}" style="background:${ca}"></div></div><b style="color:#6a5f47">${r.fa}</b></div><div class="pairbar" style="margin-top:2px;margin-bottom:18px"><div class="nm"></div><div class="t"><div data-w="${r.b/max*100}" style="background:${cb}"></div></div><b style="color:${cb}">${r.fb}</b></div></div>`).join('');
@@ -1460,7 +1480,7 @@ B.credits=()=>{};
     requestAnimationFrame(f)})(0);
 })();
 
-if(/static/.test(location.search)){const s=document.createElement('style');s.textContent='#film,#leak,#slate,#cold,#grain,#lb1,#lb2,#inter,#flare,#dust,#beam{display:none!important}.blk .wipe{color:#1c1a17!important;background:none!important;-webkit-background-clip:border-box!important}.credits .roll{top:0!important}*{animation:none!important;transition:none!important}.w,.tw .c{opacity:1!important;filter:none!important}.rv img{clip-path:none!important}.stamp.slam{opacity:1!important;transform:rotate(-4deg)!important}h2 .hl,p .hl{background-size:100% 100%!important}.rise,.pop,.pnl.cur .rise{opacity:1!important}.wipe{clip-path:none!important}.cells i,tr.rw,.c3 .f{opacity:1!important}.ring{transform:rotateY(-20deg)}';document.head.appendChild(s)}
+if(/static/.test(location.search)){const s=document.createElement('style');s.textContent='#film,#leak,#slate,#cold,#grain,#lb1,#lb2,#inter,#flare,#dust,#beam,#bloom{display:none!important}.blk .wipe{color:#1c1a17!important;background:none!important;-webkit-background-clip:border-box!important}.credits .roll{top:0!important}*{animation:none!important;transition:none!important}.w,.tw .c{opacity:1!important;filter:none!important}.rv img{clip-path:none!important}.stamp.slam{opacity:1!important;transform:rotate(-4deg)!important}h2 .hl,p .hl{background-size:100% 100%!important}.rise,.pop,.pnl.cur .rise{opacity:1!important}.wipe{clip-path:none!important}.cells i,tr.rw,.c3 .f{opacity:1!important}.ring{transform:rotateY(-20deg)}';document.head.appendChild(s)}
 /* init: build steps-bearing slides once */
 slides.forEach((s,i)=>{if(i>0)s.insertAdjacentHTML('beforeend','<div class="pn">'+(i+1)+' / '+slides.length+'</div>')});
 let _sv=null;try{_sv=localStorage.getItem('navopen')}catch(e){}
