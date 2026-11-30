@@ -605,11 +605,48 @@ body.cine #lb1,body.cine #lb2{height:8.5vh}
 /* title gleam */
 .blk .wipe{background:linear-gradient(100deg,#1c1a17 38%,#8c2a1d 50%,#1c1a17 62%) 160% 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gleam 6s 3s ease-in-out infinite}
 @keyframes gleam{0%{background-position:160% 0}45%,100%{background-position:-60% 0}}
+
+/* ================= MORE CINEMA ================= */
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+/* silent-film intertitles */
+#inter{position:fixed;inset:0;z-index:35;display:none;align-items:center;justify-content:center;background:#0d0a07;pointer-events:none}
+#inter.on{display:flex;animation:inter 1.4s ease both}
+@keyframes inter{0%{opacity:0}18%{opacity:1}76%{opacity:1}100%{opacity:0}}
+#inter:before{content:"";position:absolute;inset:0;background:url(assets/paper_noise.png);opacity:.32;mix-blend-mode:screen;animation:grn .6s steps(4) infinite}
+#inter .frame{position:relative;width:min(76vw,1280px);padding:8vh 5vw;border:3px double #cdb77a;text-align:center;color:#eadfc2}
+#inter .frame:before{content:"";position:absolute;inset:10px;border:1px solid rgba(205,183,122,.45)}
+#inter .it1{font:400 min(2.4vh,22px) 'Special Elite','Courier New',monospace;letter-spacing:.5em;text-transform:uppercase;color:#d9a441}
+#inter .it2{font:italic 700 min(12vh,118px)/1.05 'Playfair Display',Georgia,serif;margin:2.4vh 0 1.6vh;color:#f4e9ca}
+#inter .it3{font:italic 400 min(3.8vh,38px) 'Old Standard TT',Georgia,serif;color:#cdbf9d}
+#inter .orn{font:400 min(3vh,30px) serif;color:#cdb77a;letter-spacing:.6em;margin-top:2.4vh}
+#inter.on .it2{animation:itz 1.4s ease-out both}
+@keyframes itz{from{letter-spacing:.14em;transform:scale(1.06)}to{letter-spacing:0;transform:none}}
+body.inter #lb1,body.inter #lb2{height:9vh}
+/* anamorphic streak on every page turn */
+#flare{position:fixed;left:-10%;right:-10%;top:47%;height:3px;pointer-events:none;z-index:10;opacity:0;background:linear-gradient(90deg,transparent,rgba(143,208,255,.75) 28%,#fff 50%,rgba(255,179,90,.75) 72%,transparent);box-shadow:0 0 26px 6px rgba(160,205,255,.3);mix-blend-mode:screen}
+#flare.go{animation:flare 1s ease-out}
+@keyframes flare{0%{opacity:0;transform:scaleX(.2)}30%{opacity:.8}100%{opacity:0;transform:scaleX(1.2)}}
+/* opening titles inside the cold open */
+#cold .tc{position:absolute;inset:0;display:none;color:#eadfc2;text-align:center}
+#cold.titles .ring,#cold.titles .reel{display:none}
+#cold.titles .tc{display:block}
+#cold .tc>div{position:absolute;left:0;right:0;top:50%;opacity:0;transform:translateY(-50%)}
+#cold .tc .t1,#cold .tc .t2{font:400 min(2.8vh,26px) 'Special Elite','Courier New',monospace;letter-spacing:.5em;text-transform:uppercase;color:#d9a441}
+#cold .tc .t1.on,#cold .tc .t2.on{animation:tcard 1.3s ease both}
+@keyframes tcard{0%{opacity:0;letter-spacing:.9em}25%{opacity:1}78%{opacity:1}100%{opacity:0;letter-spacing:.5em}}
+#cold .tc .t3{top:46%}
+#cold .tc .t3.on{animation:tcard3 2.0s ease both}
+@keyframes tcard3{0%{opacity:0;transform:translateY(-50%) scale(1.1)}22%{opacity:1;transform:translateY(-50%) scale(1)}86%{opacity:1}100%{opacity:0}}
+#cold .tc .big{display:block;font:400 min(15vh,150px)/1.05 'UnifrakturMaguntia','Playfair Display',serif;color:#f4e9ca;text-shadow:0 0 40px rgba(232,200,120,.25)}
+#cold .tc .sub{display:block;font:italic 700 min(4.6vh,46px) 'Playfair Display',serif;color:#d9a441;margin-top:2vh}
+#cold .tc .flare{top:46%;left:-5%;right:-5%;height:4px;background:linear-gradient(90deg,transparent,rgba(143,208,255,.85) 30%,#fff 50%,rgba(255,179,90,.85) 70%,transparent);box-shadow:0 0 40px 10px rgba(160,205,255,.4);transform:translateY(-50%) scaleX(0)}
+#cold .tc .flare.on{animation:cflare 1.3s ease-out}
+@keyframes cflare{0%{opacity:0;transform:translateY(-50%) scaleX(.1)}35%{opacity:1}100%{opacity:0;transform:translateY(-50%) scaleX(1.1)}}
 </style>
 </head>
 <body>
 
-<div id="bar"></div><div id="lamp"></div><div id="film"><div class="fg"></div><div class="fs"></div><div class="ff"></div></div><div id="leak"></div><div id="cold"><div class="cb t"></div><div class="cb b"></div><div class="ring"><div class="wedge"></div><div class="hair"></div><div class="num">3</div></div><div class="reel">Reel I · Preserving Bengali Historical Print</div><div class="skip">press any key to skip</div></div><div id="grain"></div><div id="vig"></div><div id="sweep"></div><div id="dip"></div><div id="lb1"></div><div id="lb2"></div>
+<div id="bar"></div><div id="lamp"></div><div id="film"><div class="fg"></div><div class="fs"></div><div class="ff"></div></div><div id="leak"></div><div id="inter"></div><div id="flare"></div><canvas id="dust"></canvas><div id="cold"><div class="cb t"></div><div class="cb b"></div><div class="ring"><div class="wedge"></div><div class="hair"></div><div class="num">3</div></div><div class="reel">Reel I · Preserving Bengali Historical Print</div><div class="tc"><div class="t1">A Preservation Gazette production</div><div class="t2">ISI IDEAS · TIH · Autumn Internship 2026</div><div class="t3"><span class="big">Preserving Bengali Historical Print</span><span class="sub">Newspaper Layout Analysis and OCR</span></div><div class="flare"></div></div><div class="skip">press any key to skip</div></div><div id="grain"></div><div id="vig"></div><div id="sweep"></div><div id="dip"></div><div id="lb1"></div><div id="lb2"></div>
 <aside id="nav"><div class="nh"><span>Slide navigator</span><button onclick="toggleNav()" title="Hide (S)">‹</button></div><input id="nq" type="search" placeholder="Search slides…" autocomplete="off"><div id="nl"></div></aside>
 <button id="navopen" onclick="toggleNav()" title="Show slide navigator (S)">☰</button>
 <div id="viewport"><div id="stage">
@@ -1177,7 +1214,7 @@ addEventListener('mousemove',e=>{const l=$('#laser');if(l&&laserOn){l.style.left
 document.addEventListener('click',e=>{const st=e.target.closest('.stat');if(st)st.querySelectorAll('[data-count]').forEach(countUp)},true);
 /* ====================== v2: story structure, 3D scenes, group-report slides ====================== */
 let v2Tok=0;
-function fx(prev,i){showSlate(i);if(prev<0)return;const lk=$('#leak');lk.style.setProperty('--lx',i<prev?'12%':'88%');lk.className='';void lk.offsetWidth;lk.className='go';const sw=$('#sweep');sw.className='';void sw.offsetWidth;sw.classList.add(i<prev?'goB':'go')}
+function fx(prev,i){interTitle(prev,i);showSlate(i);if(prev<0)return;const fl=$('#flare');fl.className='';void fl.offsetWidth;fl.className='go';const lk=$('#leak');lk.style.setProperty('--lx',i<prev?'12%':'88%');lk.className='';void lk.offsetWidth;lk.className='go';const sw=$('#sweep');sw.className='';void sw.offsetWidth;sw.classList.add(i<prev?'goB':'go')}
 function pairs(host,rows,max,ca,cb){
   ca=ca||'#a39a85';cb=cb||'#46603f';
   host.innerHTML=rows.map((r,i)=>`<div class="rise" style="--i:${i+2}"><div class="pairbar" style="margin-bottom:0"><div class="nm">${r.n}</div><div class="t"><div data-w="${r.a/max*100}" style="background:${ca}"></div></div><b style="color:#6a5f47">${r.fa}</b></div><div class="pairbar" style="margin-top:2px;margin-bottom:18px"><div class="nm"></div><div class="t"><div data-w="${r.b/max*100}" style="background:${cb}"></div></div><b style="color:${cb}">${r.fb}</b></div></div>`).join('');
@@ -1360,27 +1397,63 @@ addEventListener('mousemove',e=>{const r=document.documentElement.style;r.setPro
 const takes={};
 function showSlate(i){
   const el=$('#slate');if(!el)return;takes[i]=(takes[i]||0)+1;
-  el.className='';void el.offsetWidth;
-  el.innerHTML='<span class="cl"></span><b>SCENE '+String(i+1).padStart(2,'0')+'</b><i>TAKE '+takes[i]+'</i><em>'+(NAVT[slides[i].id]||'')+'</em>';
-  el.classList.add('on');
+  const dl=window._interDelay||0;window._interDelay=0;
+  const go=()=>{el.className='';void el.offsetWidth;
+    el.innerHTML='<span class="cl"></span><b>SCENE '+String(i+1).padStart(2,'0')+'</b><i>TAKE '+takes[i]+'</i><em>'+(NAVT[slides[i].id]||'')+'</em>';el.classList.add('on')};
+  if(dl)setTimeout(go,dl);else go();
 }
+function toast(msg){const el=$('#slate');el.className='';void el.offsetWidth;el.innerHTML='<b>'+msg+'</b>';el.classList.add('on')}
 addEventListener('mousemove',e=>{const r=document.documentElement.style;r.setProperty('--px',(e.clientX/innerWidth*2-1).toFixed(3));r.setProperty('--py',(e.clientY/innerHeight*2-1).toFixed(3))},{passive:true});
+
+/* ---- cold open: film leader, opening titles, iris ---- */
 let coldDone=true,coldTimers=[];
 function coldOpen(cb){
   const c=$('#cold');if(!c){cb();return}
   coldDone=false;c.className='on';const num=c.querySelector('.num');num.textContent='3';let finished=false;
+  c.querySelectorAll('.tc>div').forEach(d=>d.classList.remove('on'));
   const skip=e=>{if(e){if(e.stopPropagation)e.stopPropagation();if(e.preventDefault)e.preventDefault()}fin()};
   const fin=()=>{if(finished)return;finished=true;coldTimers.forEach(clearTimeout);removeEventListener('keydown',skip,true);removeEventListener('click',skip,true);c.className='iris';cb();setTimeout(()=>{c.className='';coldDone=true},1350)};
   addEventListener('keydown',skip,true);addEventListener('click',skip,true);
-  coldTimers=[['3',0],['2',900],['1',1800]].map(([n,t])=>setTimeout(()=>{num.textContent=n;num.classList.remove('pp');void num.offsetWidth;num.classList.add('pp')},t));
-  coldTimers.push(setTimeout(fin,2900));
+  const at=(t,f)=>coldTimers.push(setTimeout(f,t));
+  coldTimers=[];
+  [['3',0],['2',750],['1',1500]].forEach(([n,t])=>at(t,()=>{num.textContent=n;num.classList.remove('pp');void num.offsetWidth;num.classList.add('pp')}));
+  at(2250,()=>c.classList.add('titles'));
+  const card=(sel,t)=>at(t,()=>{const d=c.querySelector(sel);d.classList.remove('on');void d.offsetWidth;d.classList.add('on')});
+  card('.t1',2300);card('.t2',3500);card('.t3',4700);
+  at(5300,()=>{const f=c.querySelector('.flare');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')});
+  at(6700,fin);
 }
 addEventListener('keydown',e=>{if((e.key==='c'||e.key==='C')&&coldDone&&!e.ctrlKey&&!e.metaKey&&e.target.tagName!=='INPUT'){show(0);coldOpen(()=>{window._lastPanel='';replay()})}});
+
+/* ---- silent-film intertitles between sections ---- */
+let interOn=!/nointer|static|nocold/.test(location.search),interT=0;
+const INTER={"Section A · Archive":["Section A","The Archive","Eight hundred pages, and one problem."],"Section B · Method":["Section B","The Method","Five labels, two detectors, one fusion."],"Section C · Studio":["Section C","The Studio","From pixels to Bengali and English text."],"Section D · Evidence":["Section D","The Evidence","What was measured, and what it can say."],"Section E · Text":["Section E","The Text","Reading Bengali print."],"Section F · Context":["Section F","Beside My Work","The other interns’ results, for context."],"Closing":["Closing","The Verdict","What I built, and what comes next."]};
+function interTitle(prev,i){
+  if(!interOn||prev<0||i<prev)return;const a=GRP[slides[prev].id],b=GRP[slides[i].id];if(a===b||!INTER[b])return;
+  const el=$('#inter'),d=INTER[b];
+  el.innerHTML='<div class="frame"><div class="it1">'+d[0]+'</div><div class="it2">'+d[1]+'</div><div class="it3">'+d[2]+'</div><div class="orn">❦ ❦ ❦</div></div>';
+  el.className='';void el.offsetWidth;el.className='on';document.body.classList.add('inter');window._interDelay=1000;
+  clearTimeout(interT);interT=setTimeout(()=>{el.className='';document.body.classList.remove('inter')},1400);
+}
+addEventListener('keydown',e=>{if((e.key==='i'||e.key==='I')&&!e.ctrlKey&&!e.metaKey&&e.target.tagName!=='INPUT'){interOn=!interOn;toast('INTERTITLES '+(interOn?'ON':'OFF'))}});
+
+/* ---- credits letterbox ---- */
 const _ap0=animPanel;
 animPanel=function(host){_ap0(host);document.body.classList.toggle('cine',slides[cur].id==='p_end'&&step===1)};
 B.credits=()=>{};
 
-if(/static/.test(location.search)){const s=document.createElement('style');s.textContent='#film,#leak,#slate,#cold,#grain,#lb1,#lb2{display:none!important}.blk .wipe{color:#1c1a17!important;background:none!important;-webkit-background-clip:border-box!important}.credits .roll{top:0!important}*{animation:none!important;transition:none!important}.w,.tw .c{opacity:1!important;filter:none!important}.rv img{clip-path:none!important}.stamp.slam{opacity:1!important;transform:rotate(-4deg)!important}h2 .hl,p .hl{background-size:100% 100%!important}.rise,.pop,.pnl.cur .rise{opacity:1!important}.wipe{clip-path:none!important}.cells i,tr.rw,.c3 .f{opacity:1!important}.ring{transform:rotateY(-20deg)}';document.head.appendChild(s)}
+/* ---- dust motes drifting in the projector beam ---- */
+(function(){
+  const c=document.getElementById('dust');if(!c)return;const x=c.getContext('2d');let W=0,H=0,last=0;const P=[];
+  const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener('resize',rs);
+  for(let i=0;i<46;i++)P.push({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.5,vx:(Math.random()-.5)*.000035,vy:-.00002-Math.random()*.00005,a:.09+Math.random()*.17,p:Math.random()*6.28});
+  (function f(t){const dt=Math.min(60,t-(last||t));last=t;x.clearRect(0,0,W,H);
+    P.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.y<-.02){p.y=1.02;p.x=Math.random()}if(p.x<0)p.x=1;if(p.x>1)p.x=0;
+      const tw=.55+.45*Math.sin(t/900+p.p);x.beginPath();x.arc(p.x*W,p.y*H,p.r,0,6.2832);x.fillStyle='rgba(110,72,28,'+(p.a*tw).toFixed(3)+')';x.fill()});
+    requestAnimationFrame(f)})(0);
+})();
+
+if(/static/.test(location.search)){const s=document.createElement('style');s.textContent='#film,#leak,#slate,#cold,#grain,#lb1,#lb2,#inter,#flare,#dust{display:none!important}.blk .wipe{color:#1c1a17!important;background:none!important;-webkit-background-clip:border-box!important}.credits .roll{top:0!important}*{animation:none!important;transition:none!important}.w,.tw .c{opacity:1!important;filter:none!important}.rv img{clip-path:none!important}.stamp.slam{opacity:1!important;transform:rotate(-4deg)!important}h2 .hl,p .hl{background-size:100% 100%!important}.rise,.pop,.pnl.cur .rise{opacity:1!important}.wipe{clip-path:none!important}.cells i,tr.rw,.c3 .f{opacity:1!important}.ring{transform:rotateY(-20deg)}';document.head.appendChild(s)}
 /* init: build steps-bearing slides once */
 slides.forEach((s,i)=>{if(i>0)s.insertAdjacentHTML('beforeend','<div class="pn">'+(i+1)+' / '+slides.length+'</div>')});
 let _sv=null;try{_sv=localStorage.getItem('navopen')}catch(e){}
