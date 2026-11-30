@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Extracting Data From Historical Newspaper Scans — Internship Presentation</title>
+<title>Preserving Bengali Historical Print: Newspaper Layout Analysis and OCR — Internship Presentation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;600&display=swap">
 <style>
@@ -21,7 +21,7 @@ html,body{height:100%;background:#e9e8e3;color:var(--tx);font-family:var(--body)
 .slide{position:absolute;inset:0;padding:128px 128px 120px 148px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease;background:var(--bg)}
 .slide.active{opacity:1;visibility:visible;pointer-events:auto}
 .slide:before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--navy)}
-.slide:after{content:"Extracting Data From Historical Newspaper Scans  ·  ISI IDEAS Autumn Internship 2026";position:absolute;left:148px;right:128px;top:44px;padding-bottom:14px;border-bottom:1px solid var(--line);font:500 20px var(--body);letter-spacing:.04em;color:var(--mut)}
+.slide:after{content:"Preserving Bengali Historical Print  ·  ISI IDEAS Autumn Internship 2026";position:absolute;left:148px;right:128px;top:44px;padding-bottom:14px;border-bottom:1px solid var(--line);font:500 20px var(--body);letter-spacing:.04em;color:var(--mut)}
 #s1:after,#s24:after{display:none}
 .eyebrow{font:600 22px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--cy);margin-bottom:14px}
 h1{font:600 100px/1.06 var(--head);letter-spacing:-.01em;color:var(--ink)}
@@ -224,84 +224,209 @@ input[type=range]{accent-color:var(--navy);cursor:pointer}
 .cb{padding:6px 16px;border:1.5px solid var(--navy);border-radius:6px;background:#fff;color:var(--navy);font:500 20px var(--body);cursor:pointer}
 .cb:hover{background:var(--navy);color:#fff}
 @media print{.slide{position:relative;opacity:1!important;visibility:visible!important}}
+
+/* ================= cinematic layer ================= */
+#stage{perspective:2400px;perspective-origin:50% 42%;overflow:hidden}
+.slide{transform:translate3d(70px,0,-340px) rotateY(10deg) scale(.95);filter:blur(10px);transition:opacity .9s cubic-bezier(.3,.7,.2,1),transform 1.15s cubic-bezier(.16,.84,.2,1),filter .9s ease}
+.slide.past{transform:translate3d(-70px,0,-340px) rotateY(-10deg) scale(.95)}
+.slide.active{transform:none;filter:none}
+#grain{position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.06;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");animation:grn 1.2s steps(5) infinite}
+@keyframes grn{0%{background-position:0 0}25%{background-position:-60px 40px}50%{background-position:30px -50px}75%{background-position:-20px -30px}100%{background-position:50px 20px}}
+#vig{position:fixed;inset:0;pointer-events:none;z-index:8;background:radial-gradient(ellipse at center,transparent 64%,rgba(20,33,61,.16) 100%)}
+#sweep{position:fixed;top:-10%;bottom:-10%;width:34vw;left:-50vw;pointer-events:none;z-index:10;opacity:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-14deg)}
+#sweep.go{animation:sw 1.15s cubic-bezier(.5,.1,.3,1)}
+@keyframes sw{0%{left:-50vw;opacity:0}15%{opacity:1}100%{left:130vw;opacity:0}}
+#dip{position:fixed;inset:0;background:#0a1224;pointer-events:none;z-index:11;opacity:0}
+#dip.go{animation:dp 1.25s ease-in-out}
+@keyframes dp{0%{opacity:0}34%{opacity:1}100%{opacity:0}}
+#lb1,#lb2{position:fixed;left:0;right:0;height:0;background:#000;z-index:12;pointer-events:none;transition:height 1s cubic-bezier(.3,.7,.2,1)}
+#lb1{top:0}#lb2{bottom:0}
+body.cine #lb1,body.cine #lb2{height:8.2vh}
+/* chapter cards */
+.slide.chap{background:#0a1224;padding:0;overflow:hidden}
+.slide.chap:before{background:#c9a227;width:6px}
+.slide.chap:after{display:none}
+.slide.chap .pn{display:none}
+.chap .bgk{position:absolute;inset:-5%;background-size:cover;background-position:center;opacity:.34;filter:grayscale(1) contrast(1.15);animation:kb2 26s ease-in-out infinite alternate}
+@keyframes kb2{from{transform:scale(1) translate(0,0)}to{transform:scale(1.13) translate(-1.5%,-1%)}}
+.chap .vg{position:absolute;inset:0;background:radial-gradient(ellipse at 28% 52%,rgba(10,18,36,.25),rgba(10,18,36,.93) 80%)}
+.chap .num{position:absolute;right:130px;top:40px;font:600 560px/1 var(--head);color:rgba(201,162,39,.13);letter-spacing:-.04em}
+.chap .ctext{position:absolute;left:170px;top:50%;transform:translateY(-52%);right:420px}
+.chap .act{font:600 26px var(--body);letter-spacing:.55em;text-transform:uppercase;color:#c9a227}
+.chap h2{font:600 132px/1.02 var(--head);color:#fff;margin:26px 0 30px;letter-spacing:-.015em}
+.slide.active.chap h2:after{display:none}
+.chap .rule{height:2px;background:#c9a227;width:0}
+.slide.active.chap .rule{animation:ruleg 1.8s .5s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes ruleg{to{width:420px}}
+.chap .sub{font:400 36px/1.4 var(--head);font-style:italic;color:#cfd6e6;max-width:1050px;margin-top:30px}
+.chap .rise{opacity:0}
+/* 3D hero (title) */
+.hero3d{perspective:1800px}
+.hero{transform-style:preserve-3d;transform:rotateY(-16deg) rotateX(5deg);animation:heroF 8s ease-in-out infinite alternate}
+@keyframes heroF{from{transform:rotateY(-20deg) rotateX(6deg) translateY(0)}to{transform:rotateY(-5deg) rotateX(2deg) translateY(-16px)}}
+.hero .pagebox{box-shadow:0 50px 90px rgba(20,33,61,.38),-26px 26px 0 -8px rgba(20,33,61,.07)}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 48%,transparent 60%);background-size:260% 100%;animation:glint 5.5s ease-in-out infinite}
+@keyframes glint{0%{background-position:130% 0}60%,100%{background-position:-60% 0}}
+/* 3D cutting ring */
+.ringwrap{perspective:1900px;position:relative;height:640px;overflow:visible}
+.ringtilt{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-9deg)}
+.ring{position:absolute;left:0;top:0;transform-style:preserve-3d;animation:ringSpin 70s linear infinite}
+.ringwrap:hover .ring{animation-play-state:paused}
+@keyframes ringSpin{to{transform:rotateY(-360deg)}}
+.ring .it{position:absolute;left:-190px;top:-135px;width:380px;height:270px;border:7px solid #fff;background-color:#2a2a2a;background-size:cover;background-position:center;box-shadow:0 18px 44px rgba(20,33,61,.38);filter:grayscale(.85) contrast(1.1)}
+.ring .it span{position:absolute;left:-7px;right:-7px;bottom:-7px;background:rgba(20,33,61,.92);color:#fff;font:500 19px var(--body);padding:6px 14px;letter-spacing:.04em}
+/* exploded layers */
+.lscene{perspective:2600px;position:relative;height:810px;flex:1.25}
+.lstack{scale:1.22;position:absolute;left:46%;top:50%;width:470px;height:664px;margin:-332px 0 0 -235px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(var(--rz,-38deg))}
+.lp{position:absolute;inset:0;border:2px solid rgba(20,33,61,.55);background:rgba(255,255,255,.55);transform:translateZ(calc(var(--z)*var(--ex,1)*1px));transition:opacity .6s,box-shadow .6s;box-shadow:0 0 0 rgba(0,0,0,0);overflow:hidden}
+.lp.on{box-shadow:0 0 0 6px rgba(29,111,165,.45),0 0 60px rgba(29,111,165,.5)}
+.lp.dim{opacity:.35}
+.lp img{width:100%;height:100%;display:block;object-fit:cover}
+.lp .r{position:absolute;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 20%,transparent)}
+.lp .t{position:absolute;font:600 12.5px/1.2 'Noto Sans Bengali',sans-serif;color:#14213d;background:rgba(255,255,255,.9);padding:1px 3px;overflow:hidden;border-left:3px solid var(--c)}
+.lp .t.en{font:600 13px/1.2 'Source Serif 4',serif}
+.lp .bar{position:absolute;background:#c3cad8;height:5px;border-radius:2px}
+.llist .li{display:flex;gap:18px;align-items:flex-start;padding:16px 20px;border:1px solid var(--line);border-radius:8px;background:#fff;margin-bottom:14px;cursor:pointer;transition:all .35s}
+.llist .li b{flex:none;width:44px;height:44px;border-radius:50%;background:#e9ebf0;color:var(--navy);display:flex;align-items:center;justify-content:center;font:600 24px var(--body)}
+.llist .li.on{border-color:var(--cy);box-shadow:0 6px 24px rgba(29,111,165,.2);transform:translateX(10px)}
+.llist .li.on b{background:var(--cy);color:#fff}
+.llist .li p{font-size:24px;line-height:1.35}
+.llist .li h3{font-size:30px;margin-bottom:2px}
+/* 3D columns */
+.sc3{perspective:1900px;position:relative}
+.floor3{position:absolute;left:50%;bottom:150px;width:0;height:0;transform-style:preserve-3d}
+.slab{position:absolute;background:linear-gradient(135deg,#e9ecf2,#d4d9e4);border:1px solid var(--line);transform:rotateX(90deg);transform-origin:50% 100%}
+.c3{position:absolute;bottom:0;transform-style:preserve-3d;height:0;transition:height 1.5s cubic-bezier(.2,.8,.2,1)}
+.c3 .f{position:absolute;background:var(--col);backface-visibility:hidden}
+.c3 .ft{inset:0;transform:translateZ(var(--hs))}
+.c3 .bk{inset:0;transform:rotateY(180deg) translateZ(var(--hs));filter:brightness(.7)}
+.c3 .lf{top:0;bottom:0;left:0;width:var(--s);transform:rotateY(-90deg) translateZ(var(--hs));filter:brightness(.78)}
+.c3 .rt{top:0;bottom:0;left:0;width:var(--s);transform:rotateY(90deg) translateZ(calc(var(--s) - var(--hs)));filter:brightness(.86)}
+.c3 .tp{top:0;left:0;right:0;height:var(--s);transform:rotateX(90deg) translateZ(var(--hs));filter:brightness(1.2)}
+.c3 .vt{position:absolute;left:0;right:0;top:14px;text-align:center;font:600 30px var(--head);color:#fff;transform:translateZ(var(--hs));text-shadow:0 1px 3px rgba(0,0,0,.35);z-index:3}
+.c3 .nm{position:absolute;left:-30px;right:-30px;top:100%;margin-top:34px;text-align:center;font:500 21px/1.2 var(--body);color:var(--tx);transform:translateZ(var(--hs)) rotateX(-90deg) rotateX(90deg)}
+.leg3{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
+.leg3 span{display:inline-flex;align-items:center;gap:10px;font-size:23px;color:var(--tx)}
+.leg3 i{width:20px;height:20px;border-radius:4px;display:inline-block}
+.leg3 b{font:600 25px var(--head);color:var(--ink)}
+/* compare slider */
+.cmp{position:relative;overflow:hidden;border-radius:6px;box-shadow:0 14px 40px rgba(20,33,61,.28);cursor:ew-resize;background:#222;user-select:none}
+.cmp img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .top{position:absolute;inset:0;clip-path:inset(0 0 0 var(--p,50%))}
+.cmp .knob{position:absolute;top:0;bottom:0;left:var(--p,50%);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 14px rgba(0,0,0,.55)}
+.cmp .knob:after{content:"\2194";position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#fff;color:var(--navy);font:600 28px/52px var(--body);text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.cmp .tag{position:absolute;top:14px;background:rgba(20,33,61,.9);color:#fff;font:600 20px var(--body);padding:5px 14px;border-radius:5px}
+/* label funnel */
+.lchip{position:absolute;padding:4px 14px;border-radius:999px;font:500 19px var(--body);border:1.5px solid var(--cc);color:var(--cc);background:#fff;white-space:nowrap;transition:left 1.3s cubic-bezier(.3,.7,.2,1),top 1.3s cubic-bezier(.3,.7,.2,1),opacity .5s,transform 1.3s}
+.lchip.sc{background:var(--cc);color:#fff}
+.lchip.off{opacity:.18}
+.lrole{position:absolute;left:0;width:190px;border-radius:8px;border:2px solid var(--cc);background:#fff;padding:8px 14px;font:600 26px var(--head);color:var(--cc);display:flex;flex-direction:column;justify-content:center;opacity:0;transition:opacity .8s .6s}
+.lrole small{font:400 19px var(--body);color:var(--mut)}
+.lrole.on{opacity:1}
+/* small helpers */
+.mini{font-size:24px;line-height:1.4}
+.tcard{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:22px 28px;box-shadow:0 1px 2px rgba(20,33,61,.05)}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.delta{font:600 40px var(--head)}
+.shine3{position:relative;overflow:hidden}
+.sadsT td{font-size:25px;padding:11px 18px}.sadsT th{padding:12px 18px}
+.vbar{display:flex;align-items:flex-end;gap:22px;height:330px;border-bottom:2px solid var(--line);position:relative;padding:0 6px}
+.vbar .vc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.vbar .vc div{width:100%;border-radius:4px 4px 0 0;height:0;transition:height 1.4s cubic-bezier(.2,.8,.2,1)}
+.vbar .vc b{font:600 26px var(--head);margin-bottom:6px}
+.vlab{display:flex;gap:22px;padding:8px 6px 0}
+.vlab span{flex:1;text-align:center;font:500 21px var(--mono);color:var(--mut)}
+.pairbar{display:grid;grid-template-columns:220px 1fr 100px;gap:18px;align-items:center;margin:11px 0}
+.pairbar .t{height:30px;background:#e9ebf0;border-radius:6px;overflow:hidden}
+.pairbar .t div{height:100%;width:0;border-radius:6px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.pairbar b{font:600 28px var(--head)}
+.pairbar .nm{font-size:25px;color:var(--tx);text-align:right}
+.scanner{position:absolute;left:0;right:0;height:5px;background:linear-gradient(90deg,transparent,#2dd4bf,transparent);box-shadow:0 0 22px 8px rgba(45,212,191,.55);top:0;opacity:0}
 </style>
 </head>
 <body>
 
-<div id="bar"></div>
+<div id="bar"></div><div id="grain"></div><div id="vig"></div><div id="sweep"></div><div id="dip"></div><div id="lb1"></div><div id="lb2"></div>
 <aside id="nav"><div class="nh"><span>Slide navigator</span><button onclick="toggleNav()" title="Hide (S)">‹</button></div><input id="nq" type="search" placeholder="Search slides…" autocomplete="off"><div id="nl"></div></aside>
 <button id="navopen" onclick="toggleNav()" title="Show slide navigator (S)">☰</button>
 <div id="viewport"><div id="stage">
 
 <!-- 1 TITLE -->
-<section class="slide" id="s1" data-title="Title" data-notes="Introduce yourself and the project. One line: a web studio that makes two research layout detectors usable on Bengali newspapers, with OCR, translation and export. Mention this is the ISI IDEAS Autumn Internship 2026 report.">
-  <div class="pop" style="--i:4;position:absolute;right:128px;top:120px;width:560px;height:790px;"><div class="pagebox" id="pg1" style="width:560px;height:790px"><img src="assets/page4.jpg" alt="Jugantar page 4"><div class="scan" id="scan1" style="opacity:1;animation:sc1 4.5s linear infinite"></div></div></div>
-  <div style="position:absolute;left:128px;top:150px;right:700px">
+<section class="slide" id="s1" data-title="Title" data-notes="Greet the audience. Name the project: Preserving Bengali Historical Print, Newspaper Layout Analysis and OCR. It is a group project of eight interns; my own component is the IndicDLP Live Layout Studio and Batch 06. Let the page on the right finish its scan, then press the next key.">
+  <div class="pop hero3d" style="--i:4;position:absolute;right:140px;top:110px;width:560px;height:800px"><div class="hero"><div class="pagebox" id="pg1" style="width:560px;height:790px"><img src="assets/page4.jpg" alt="Jugantar page 4"><div class="scan" id="scan1" style="opacity:1;animation:sc1 4.5s linear infinite"></div></div></div></div>
+  <div style="position:absolute;left:128px;top:128px;right:790px">
     <div class="eyebrow rise" style="--i:0">ISI IDEAS · TIH · Autumn Internship 2026</div>
-    <h1 class="tt"><span class="wipe" style="--d:.3s">Extracting Data From</span><br><span class="wipe grad" style="--d:.9s">Historical Newspaper Scans</span></h1>
-    <p class="rise" style="--i:3;font-size:38px;margin-top:34px;max-width:1000px;color:#3b4559">Reading a 1946 Bengali newspaper page with two fused layout detectors, Gemini OCR and English translation, in the IndicDLP Live Layout Studio.</p>
-    <div class="rise" style="--i:5;display:flex;gap:16px;margin-top:56px;flex-wrap:wrap;align-items:center">
-      <span class="chip">Scan</span><span class="hl">→</span><span class="chip">Detect ×2</span><span class="hl">→</span><span class="chip">Fuse (WBF)</span><span class="hl">→</span><span class="chip">Read (OCR)</span><span class="hl">→</span><span class="chip">Translate</span><span class="hl">→</span><span class="chip">Export</span>
+    <h1 class="tt" style="font-size:78px"><span class="wipe" style="--d:.3s">Preserving Bengali<br>Historical Print:</span><br><span class="wipe grad" style="--d:1s;font-size:50px;line-height:1.25;display:inline-block;margin-top:14px">Newspaper Layout Analysis and OCR</span></h1>
+    <p class="rise" style="--i:4;font-size:33px;margin-top:34px;max-width:960px;color:#3b4559">A group project on a 1946 Bengali newspaper, and my individual component: the <b>IndicDLP Live Layout Studio</b>, where two fused detectors, Gemini OCR and English translation turn a scan into searchable text.</p>
+    <div class="rise" style="--i:5;display:flex;gap:14px;margin-top:44px;flex-wrap:wrap;align-items:center">
+      <span class="chip">Scan</span><span class="hl">→</span><span class="chip">Detect ×2</span><span class="hl">→</span><span class="chip">Fuse</span><span class="hl">→</span><span class="chip">Read</span><span class="hl">→</span><span class="chip">Translate</span><span class="hl">→</span><span class="chip">Export</span>
     </div>
-    <div class="linkrow rise" style="--i:6"><a class="btn ext" href="https://github.com/RajdipDhar2007/IndicDLP-Live-Layout-Studio" target="_blank" rel="noopener">GitHub repository</a><a class="btn ext" href="https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf" target="_blank" rel="noopener">Full report (PDF)</a><a class="btn" data-goto="s2" href="#">Roadmap →</a></div>
+    <div class="linkrow rise" style="--i:6"><a class="btn ext" href="https://github.com/RajdipDhar2007/IndicDLP-Live-Layout-Studio" target="_blank" rel="noopener">GitHub repository</a><a class="btn ext" href="https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf" target="_blank" rel="noopener">Full report (PDF)</a><a class="btn" data-goto="s2" href="#">The story →</a></div>
   </div>
-  <div class="rise" style="--i:7;position:absolute;left:128px;bottom:96px;font-size:30px;color:#2b3445"><b style="color:var(--ink)">Rajdip Dhar</b> &nbsp;·&nbsp; Batch 06, <i>Jugantar</i>, 11–26 March 1946 &nbsp;·&nbsp; Mentor: Dr. Sujoy Kumar Biswas</div>
-  <div class="mut rise" style="--i:8;position:absolute;left:128px;bottom:44px;font:400 22px var(--mono)">press <span class="kbd">→</span> or <span class="kbd">Space</span> · <span class="kbd">?</span> help</div>
+  <div class="rise" style="--i:7;position:absolute;left:128px;bottom:96px;font-size:30px;color:#2b3445"><b style="color:var(--ink)">Rajdip Dhar</b> &nbsp;·&nbsp; Batch 06, <i>Jugantar</i>, 11–26 March 1946 &nbsp;·&nbsp; Mentor: Dr. Sujoy K. Biswas</div>
+  <div class="mut rise" style="--i:8;position:absolute;left:128px;bottom:44px;font:400 22px var(--mono)">press <span class="kbd">→</span> or <span class="kbd">Space</span> · <span class="kbd">?</span> help · <span class="kbd">N</span> notes</div>
 </section>
 
 <!-- 2 AGENDA -->
-<section class="slide" id="s2" data-title="Roadmap" data-notes="Walk the audience through the eight parts. The talk follows the report sections.">
-  <div class="eyebrow rise">Roadmap</div><h2 class="rise" style="--i:1">What this talk covers</h2>
-  <div class="grid g4" id="agenda" style="gap:24px;margin-top:20px"></div>
+<section class="slide" id="s2" data-title="Roadmap" data-notes="Six acts. Say the names quickly and point to the numerals: the archive, the method, the studio, the evidence, the text, and what lies beyond the layout.">
+  <div class="eyebrow rise">The story in six acts</div><h2 class="rise" style="--i:1">From a faded page to searchable text</h2>
+  <div class="grid g3" id="agenda" style="gap:28px;margin-top:26px"></div>
 </section>
 
 <!-- 3 PROBLEM -->
-<section class="slide" id="s3" data-title="The problem" data-notes="Most layout models are trained on English scientific papers. A Bengali front page has narrow columns, a banner headline and many advertisements. IndicDLP is the public dataset that addresses this, but only as research checkpoints without an interface.">
-  <div class="eyebrow rise">1 · Motivation</div><h2 class="rise" style="--i:1">Text cannot be read until we know <span class="hl">where it sits</span></h2>
-  <p class="rise" style="--i:2;max-width:1500px">Bengali newspapers are crowded, multi-column and faded. Most layout models were trained on English papers. The public <b>IndicDLP</b> dataset and its detectors solve the modelling side, but ship as research checkpoints with no interface.</p>
-  <div class="grid g4" style="margin-top:60px">
-    <div class="card stat rise" style="--i:3"><div class="n hl" data-count="119806" data-fmt="int">0</div><div class="l">pages in IndicDLP</div></div>
-    <div class="card stat rise" style="--i:4"><div class="n am" data-count="42">0</div><div class="l">region classes</div></div>
-    <div class="card stat rise" style="--i:5"><div class="n gr" data-count="1856241" data-fmt="int">0</div><div class="l">human-drawn boxes</div></div>
-    <div class="card stat rise" style="--i:6"><div class="n vi" data-count="12">0</div><div class="l">document domains</div></div>
+<section class="slide" id="s3" data-title="The problem" data-notes="A broadsheet packs unrelated stories, photographs, captions and advertisements into one image. Borders can enclose both news and ads. Most layout models were trained on English papers. IndicDLP is the public Indic dataset, but its checkpoints come with no interface. The ring shows real cuttings from the 1 January 1946 front page: hover to pause it.">
+  <div class="row" style="gap:20px;align-items:flex-start">
+    <div style="flex:none;width:760px">
+      <div class="eyebrow rise">Motivation</div><h2 class="rise" style="--i:1;font-size:54px">Text cannot be read until we know <span class="hl">where it sits</span></h2>
+      <p class="rise" style="--i:2;font-size:27px">A broadsheet packs headlines, photographs, captions and advertisements into one image. Faint type, narrow columns and borders that enclose both news and ads hide where one story ends and the next begins.</p>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:18px;margin-top:30px">
+        <div class="card stat rise" style="--i:3;padding:20px 24px"><div class="n hl" style="font-size:58px" data-count="119806" data-fmt="int">0</div><div class="l" style="font-size:21px">pages in IndicDLP</div></div>
+        <div class="card stat rise" style="--i:4;padding:20px 24px"><div class="n am" style="font-size:58px" data-count="42">0</div><div class="l" style="font-size:21px">region classes</div></div>
+        <div class="card stat rise" style="--i:5;padding:20px 24px"><div class="n gr" style="font-size:52px" data-count="1856241" data-fmt="int">0</div><div class="l" style="font-size:21px">human-drawn boxes</div></div>
+        <div class="card stat rise" style="--i:6;padding:20px 24px"><div class="n vi" style="font-size:58px" data-count="12">0</div><div class="l" style="font-size:21px">document domains</div></div>
+      </div>
+      <div class="linkrow rise" style="--i:8"><a class="btn ext" href="https://github.com/AI4Bharat/IndicDLP" target="_blank" rel="noopener">IndicDLP</a><a class="btn ext" href="https://zenodo.org/records/15881917" target="_blank" rel="noopener">Checkpoints</a><a class="btn" data-goto="scol" href="#">The problem in pictures →</a></div>
+    </div>
+    <div class="ringwrap rise" id="ring" style="--i:3;flex:1;margin-top:-10px"></div>
   </div>
-  <div class="linkrow rise" style="--i:8"><a class="btn ext" href="https://github.com/AI4Bharat/IndicDLP" target="_blank" rel="noopener">IndicDLP on GitHub</a><a class="btn ext" href="https://zenodo.org/records/15881917" target="_blank" rel="noopener">Model checkpoints (Zenodo)</a></div><div class="src"><span>Source: <a class="lk ext" href="https://github.com/AI4Bharat/IndicDLP" target="_blank" rel="noopener">IndicDLP (Nath et al., 2025)</a></span></div>
+  <div class="src"><span>Cuttings from <i>Jugantar</i>, 1 January 1946 · Source: <a class="lk ext" href="https://github.com/AI4Bharat/IndicDLP" target="_blank" rel="noopener">IndicDLP (Nath et al., 2025)</a></span></div>
 </section>
 
 <!-- 4 OBJECTIVES -->
-<section class="slide" id="s4" data-title="Objectives" data-notes="Five objectives. Click through them one by one.">
-  <div class="eyebrow rise">2 · Objectives</div><h2 class="rise" style="--i:1">Five things this project set out to do</h2>
-  <div id="objs" style="display:flex;flex-direction:column;gap:20px;margin-top:10px"></div>
+<section class="slide" id="s4" data-title="Objectives" data-notes="The group had five aims; my studio answers the third and feeds the others.">
+  <div class="eyebrow rise">Objectives</div><h2 class="rise" style="--i:1">Five aims of the group project</h2>
+  <div id="objs" style="display:flex;flex-direction:column;gap:18px;margin-top:6px"></div>
 </section>
 
 <!-- 5 DATA / GROUP -->
-<section class="slide" id="s5" data-title="Data" data-notes="The group downloaded 800 Jugantar pages from NDLI, dated 1 January to 25 April 1946, and split them into eight batches of 100. Batch 06 is mine.">
-  <div class="eyebrow rise">3 · Data</div><h2 class="rise" style="--i:1">800 pages of <i>Jugantar</i>, eight interns, one batch each</h2>
+<section class="slide" id="s5" data-title="Data" data-notes="800 Jugantar scans from the National Digital Library of India, 1 January to 25 April 1946, eight batches of 100, one per intern. Six batches went through Label Studio: 600 scans and 35,798 boxes. Batch 06, 11 to 26 March, is mine. Batches 03 and 04 did not complete the Label Studio workflow.">
+  <div class="eyebrow rise">Data</div><h2 class="rise" style="--i:1">800 pages of <i>Jugantar</i>, eight interns, one batch each</h2>
   <div class="row" style="gap:60px">
     <div style="flex:1.25" id="batches"></div>
-    <div style="flex:1;display:flex;flex-direction:column;gap:22px">
-      <div class="card stat rise" style="--i:3"><div class="n hl" data-count="100">0</div><div class="l">pages in Batch 06 (11–26 March 1946)</div></div>
-      <div class="card stat rise" style="--i:4"><div class="n am" data-count="8074" data-fmt="int">0</div><div class="l">human-checked regions with transcription</div></div>
-      <div class="card rise" style="--i:5"><p>Pages come from the <b><a class="lk ext" href="https://ndl.iitkgp.ac.in/" target="_blank" rel="noopener">National Digital Library of India</a></b>. Annotation and transcription were done in <b><a class="lk ext" href="https://labelstud.io" target="_blank" rel="noopener">Label Studio</a></b> by the whole group.</p></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:20px">
+      <div class="card stat rise" style="--i:3"><div class="n hl" data-count="800" data-fmt="int">0</div><div class="l">scans from NDLI · 1 Jan – 25 Apr 1946</div></div>
+      <div class="card stat rise" style="--i:4"><div class="n am" data-count="600" data-fmt="int">0</div><div class="l">scans through Label Studio quality control (six batches)</div></div>
+      <div class="card stat rise" style="--i:5"><div class="n gr" data-count="35798" data-fmt="int">0</div><div class="l">bounding boxes · about 98 % in text classes</div></div>
+      <div class="card rise" style="--i:6"><p style="font-size:23px"><span class="mut">Grey batches (03, 04)</span> did not complete the Label Studio workflow; their region boxes were used only in the layout benchmark. Source: <a class="lk ext" href="https://ndl.iitkgp.ac.in/" target="_blank" rel="noopener">NDLI</a>.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 6 BACKGROUND -->
 <section class="slide" id="s6" data-title="Background" data-notes="Seven pieces of prior work and tools I read before writing code.">
-  <div class="eyebrow rise">4 · Background survey</div><h2 class="rise" style="--i:1">What I read before writing any code</h2>
+  <div class="eyebrow rise">Background survey</div><h2 class="rise" style="--i:1">What I read before writing any code</h2>
   <div class="grid g3" id="bg" style="gap:24px"></div>
 </section>
 
 <!-- 7 WORKFLOW -->
-<section class="slide" id="s7" data-title="Workflow" data-notes="The overall flow: read, wrap, fuse, build the app, benchmark, evaluate against human labels, then fine-tune.">
-  <div class="eyebrow rise">5 · Methodology</div><h2 class="rise" style="--i:1">Project flow, from papers to evaluation</h2>
+<section class="slide" id="s7" data-title="Workflow" data-notes="The group workflow: NDLI scans, Label Studio drawing and review, five-class labels, detection and fusion, the Live Studio, Bengali OCR with human correction, and evaluation. Advertisement classification was evaluated separately.">
+  <div class="eyebrow rise">Methodology</div><h2 class="rise" style="--i:1">Group workflow, from archive scans to evaluated text</h2>
   <div id="flow1" style="position:relative;height:540px;margin-top:20px"></div>
 </section>
 
 <!-- 8 ARCHITECTURE -->
 <section class="slide" id="s8" data-title="Architecture" data-notes="Every page goes through both detectors at two input sizes. Boxes are fused twice: across scales within a model, then across the two models. Reading order uses a recursive XY-cut. Gemini reads each region, then translates to English.">
-  <div class="eyebrow rise">5 · Methodology</div><h2 class="rise" style="--i:1">Architecture of the Live Layout Studio</h2>
+  <div class="eyebrow rise">Methodology</div><h2 class="rise" style="--i:1">Architecture of the Live Layout Studio</h2>
   <div id="arch" style="position:relative;height:700px"></div>
 </section>
 
@@ -315,7 +440,7 @@ input[type=range]{accent-color:var(--navy);cursor:pointer}
       <div id="wcnt" class="legend" style="margin:10px 0 0;font-size:20px;gap:14px;white-space:nowrap"><span><i class="sw" style="background:var(--H)"></i>Headline <b id="wH">0</b></span><span><i class="sw" style="background:var(--S)"></i>Subtitle <b id="wS">0</b></span><span><i class="sw" style="background:var(--B)"></i>BodyText <b id="wB">0</b></span><span class="mut" id="wmsg"></span></div>
     </div>
     <div style="flex:1;display:flex;flex-direction:column;gap:12px">
-      <div><div class="eyebrow rise">6 · Live walkthrough</div><h2 class="rise" style="--i:1;font-size:48px;margin-bottom:6px">Annotate, cut out, read, translate</h2></div>
+      <div><div class="eyebrow rise">Live walkthrough</div><h2 class="rise" style="--i:1;font-size:48px;margin-bottom:6px">Annotate, cut out, read, translate</h2></div>
       <div id="wsteps" class="rise" style="--i:2"><span>Annotate</span><span>Cut out</span><span>OCR</span><span>Translate</span></div>
       <div class="card wcard rise" style="--i:3"><div class="wl"><span>1 · CUTOUT</span><em id="wtag"></em></div><div id="wslot" style="height:150px;position:relative"></div></div>
       <div class="card wcard rise" style="--i:4"><div class="wl"><span>2 · GEMINI OCR · BENGALI</span></div><div class="ocr" id="wocr"></div></div>
@@ -327,7 +452,7 @@ input[type=range]{accent-color:var(--navy);cursor:pointer}
 
 <!-- 10 EXPLORER -->
 <section class="slide" id="s10" data-title="Ensemble on a dense page" data-notes="The densest page of Batch 06: the ensemble returns 157 regions. Move the pointer over the page: the lens marks the area, and the large viewer on the right magnifies it with the detections drawn sharp. The readout names the region under the lens centre. Scroll or use the slider to change the magnification, click the page to pin the lens, drag the confidence slider to see how many regions survive each threshold, and use the chips to hide classes.">
-  <div class="eyebrow rise">6 · Result</div><h2 class="rise" style="--i:1;margin-bottom:22px">The ensemble on the densest page: <span class="hl">157 regions</span></h2>
+  <div class="eyebrow rise">Result</div><h2 class="rise" style="--i:1;margin-bottom:22px">The ensemble on the densest page: <span class="hl">157 regions</span></h2>
   <div class="row" style="gap:34px;align-items:flex-start">
     <div class="rise" style="--i:2;flex:none">
       <div id="xp" class="xpage" style="width:496px;height:700px"><div class="xw" id="xwl"></div><div id="xlens"></div></div>
@@ -343,7 +468,7 @@ input[type=range]{accent-color:var(--navy);cursor:pointer}
 
 <!-- 11 WBF -->
 <section class="slide" id="s11" data-title="Fusion" data-notes="NMS throws away the weaker overlapping box. Weighted Boxes Fusion averages same-class boxes weighted by confidence, so the fused box uses information from both detectors. IoU thresholds: 0.60 across scales, 0.55 across models.">
-  <div class="eyebrow rise">5 · Methodology</div><h2 class="rise" style="--i:1">Fusion: average the boxes, don’t discard them</h2>
+  <div class="eyebrow rise">Methodology</div><h2 class="rise" style="--i:1">Fusion: average the boxes, don’t discard them</h2>
   <div class="row" style="gap:60px;align-items:center">
     <div style="flex:1.2"><svg id="wbf" viewBox="0 0 900 470" width="900" height="470"></svg><div id="wbfc" style="margin-top:12px"></div></div>
     <div style="flex:1;display:flex;flex-direction:column;gap:22px">
@@ -357,7 +482,7 @@ input[type=range]{accent-color:var(--navy);cursor:pointer}
 
 <!-- 12 PUBLISHED -->
 <section class="slide" id="s12" data-title="Published models" data-notes="These are the accuracy figures published in the IndicDLP paper. YOLOv10x leads by 3.2 points; UED-mini pretraining accounts for about 2.7 of them.">
-  <div class="eyebrow rise">7 · Comparative analysis</div><h2 class="rise" style="--i:1">The two checkpoints, as published</h2>
+  <div class="eyebrow rise">Comparative analysis</div><h2 class="rise" style="--i:1">The two checkpoints, as published</h2>
   <div id="pub" style="margin-top:40px"></div>
   <div class="grid g3" style="margin-top:40px">
     <div class="card rise" style="--i:4"><h3 class="hl">YOLOv10x</h3><p>31.7 M parameters · 64.3 MB file</p></div>
@@ -369,7 +494,7 @@ input[type=range]{accent-color:var(--navy);cursor:pointer}
 
 <!-- 13 DESCRIPTIVE -->
 <section class="slide" id="s13" data-title="Benchmark" data-notes="100 Batch 06 pages. The ensemble returned more regions than either model on every one of the 100 pages. Cost: about 0.37 s per page against about 0.07 to 0.08 s for one model at one size.">
-  <div class="eyebrow rise">7 · Descriptive analysis</div><h2 class="rise" style="--i:1">More regions found, at a modest cost</h2>
+  <div class="eyebrow rise">Descriptive analysis</div><h2 class="rise" style="--i:1">More regions found, at a modest cost</h2>
   <div class="row" style="gap:50px">
     <div style="flex:1.1"><h3 class="mut rise" style="--i:2;font-size:28px">Regions returned on 100 pages</h3><div id="regs"></div></div>
     <div style="flex:1"><h3 class="mut rise" style="--i:2;font-size:28px">Multi-scale time per page (ms)</h3><div id="times"></div></div>
@@ -384,28 +509,33 @@ input[type=range]{accent-color:var(--navy);cursor:pointer}
 
 <!-- 14 AGREEMENT -->
 <section class="slide" id="s14" data-title="Agreement" data-notes="Agreement is the share of one model's boxes that have a same-class box with IoU of at least 0.5 in another set, averaged over pages. The detectors agree on only 84 to 86 percent, so they are complementary.">
-  <div class="eyebrow rise">7 · Descriptive analysis</div><h2 class="rise" style="--i:1">The detectors agree on only <span class="hl">84–86 %</span>: they complement each other</h2>
+  <div class="eyebrow rise">Descriptive analysis</div><h2 class="rise" style="--i:1">The detectors agree on only <span class="hl">84–86 %</span>: they complement each other</h2>
   <div class="grid g4" id="rings" style="margin-top:50px"></div>
   <p class="rise" style="--i:7;margin-top:50px;max-width:1500px">The ensemble keeps <b>99.2 %</b> of YOLOv10x’s boxes and <b>99.4 %</b> of DocLayout-YOLO’s, and adds the ones only one model saw.</p>
 </section>
 
 <!-- 15 EVAL -->
-<section class="slide" id="s15" data-title="Human evaluation" data-notes="Accuracy against the human-corrected Label Studio annotation, on the 50 held-out pages. Important: the annotators started from this ensemble's own output, so 97.9 is the ensemble's agreement with the corrected reference.">
-  <div class="eyebrow rise">8 · Evaluation against human annotation</div><h2 class="rise" style="--i:1">Held-out mAP[50:95], 50 pages</h2>
-  <div id="prog" style="margin-top:18px"></div>
-  <div class="callout bad rise" style="--i:6;margin-top:30px"><p><b>How the reference was made.</b> Annotators corrected the ensemble’s pre-annotations, so these scores report agreement with the corrected reference.</p></div><div class="linkrow rise" style="--i:7"><a class="chip" data-goto="s16" href="#">Per-class results →</a><a class="chip" data-goto="s17" href="#">Fusion weights →</a><a class="chip" data-goto="s18" href="#">Fine-tuning →</a></div>
+<section class="slide" id="s15" data-title="Human evaluation" data-notes="Accuracy against the human-corrected Label Studio annotation on 50 held-out pages. Single scale 84 and 85; the multi-scale boost lifts both to 90; the ensemble reaches 97.9. Important: the annotators started from this ensemble's own output, so 97.9 is agreement with a corrected reference, not independent accuracy. Drag the 3D chart to rotate it.">
+  <div class="row" style="gap:30px;align-items:flex-start">
+    <div style="flex:1.5"><div class="eyebrow rise">Evaluation against human annotation</div><h2 class="rise" style="--i:1;font-size:52px;margin-bottom:0">Held-out mAP[50:95], 50 pages</h2>
+      <div class="sc3 rise" id="c3a" style="--i:2;height:600px"></div><div class="leg3" id="c3al"></div></div>
+    <div style="flex:1;padding-top:10px;display:flex;flex-direction:column;gap:20px">
+      <div class="card stat rise" style="--i:3"><div class="n gr" data-count="97.9" data-dec="1">0</div><div class="l">ensemble, equal weights · 89.8 and 90.3 for the boosted singles</div></div>
+      <div class="callout bad rise" style="--i:6"><p><b>How the reference was made.</b> Annotators corrected the ensemble’s pre-annotations, so these scores report agreement with the corrected reference, not independent accuracy.</p></div>
+      <div class="linkrow rise" style="--i:7;margin-top:0"><a class="chip" data-goto="s16" href="#">Per-class →</a><a class="chip" data-goto="s17" href="#">Fusion weights →</a><a class="chip" data-goto="s13" href="#">Speed →</a></div></div>
+  </div>
 </section>
 
 <!-- 16 PER CLASS -->
 <section class="slide" id="s16" data-title="Per class" data-notes="The ensemble leads on every class; DocLayout-YOLO is stronger on Subtitle, YOLOv10x on Caption.">
-  <div class="eyebrow rise">8 · Evaluation</div><h2 class="rise" style="--i:1">AP[50:95] per class</h2>
+  <div class="eyebrow rise">Evaluation</div><h2 class="rise" style="--i:1">AP[50:95] per class</h2>
   <table class="rise" style="--i:2;margin-top:10px" id="pc"></table>
   <p class="mut rise" style="--i:4;margin-top:24px;font-size:25px">With the multi-scale boost, DocLayout-YOLO leads on Subtitle (94.1 vs 76.7) and YOLOv10x leads on Caption (92.4 vs 76.2).</p>
 </section>
 
 <!-- 17 WEIGHTS -->
 <section class="slide" id="s17" data-title="Fusion weights" data-notes="The weight of DocLayout-YOLO relative to YOLOv10x was varied from 0.5 to 2.0 on the 50 tuning pages. Equal weights scored best, so the default stays.">
-  <div class="eyebrow rise">8 · Evaluation</div><h2 class="rise" style="--i:1">Equal fusion weights scored best</h2>
+  <div class="eyebrow rise">Evaluation</div><h2 class="rise" style="--i:1">Equal fusion weights scored best</h2>
   <div class="row" style="gap:50px;align-items:center">
     <div style="flex:1.5"><svg id="wline" viewBox="0 0 1000 560" width="1000" height="560"></svg></div>
     <div style="flex:1"><div class="card stat rise" style="--i:3"><div class="n gr" data-count="98.4" data-dec="1">0</div><div class="l">mAP[50:95] on the tuning pages at weight 1.0</div></div>
@@ -415,14 +545,14 @@ input[type=range]{accent-color:var(--navy);cursor:pointer}
 
 <!-- 18 CV DESIGN -->
 <section class="slide" id="s18" data-title="Fine-tuning design" data-notes="Fine-tuning YOLOv10x on all 100 annotated pages with 5-fold cross-validation. Each page is scored by a model that never saw it. 70 pages train, 10 pick the best checkpoint, 20 are test. A final model on 90 pages is also saved. DocLayout-YOLO was not fine-tuned.">
-  <div class="eyebrow rise">9 · Fine-tuning</div><h2 class="rise" style="--i:1">5-fold cross-validation on all 100 pages</h2>
+  <div class="eyebrow rise">Fine-tuning</div><h2 class="rise" style="--i:1">5-fold cross-validation on all 100 pages</h2>
   <div id="folds" style="margin-top:6px"></div>
-  <div class="row rise" style="--i:8;gap:16px;margin-top:20px;flex-wrap:wrap"><span class="chip">YOLOv10x · IndicDLP checkpoint</span><span class="chip">4 classes</span><span class="chip">40 epochs · 1024 px · batch 2</span><span class="chip">patience 15 · no flips</span><a class="chip ext" href="https://github.com/RajdipDhar2007/IndicDLP-Live-Layout-Studio/blob/main/cv_finetune.py" target="_blank" rel="noopener">training/cv_finetune.py</a><a class="chip" data-goto="s19" href="#">Results →</a></div>
+  <div class="row rise" style="--i:8;gap:16px;margin-top:20px;flex-wrap:wrap"><span class="chip">YOLOv10x · IndicDLP checkpoint</span><span class="chip">4 classes</span><span class="chip">40 epochs · 1024 px · batch 2</span><span class="chip">patience 15 · no flips</span><a class="chip ext" href="https://github.com/RajdipDhar2007/IndicDLP-Live-Layout-Studio/blob/main/cv_finetune.py" target="_blank" rel="noopener">cv_finetune.py</a><a class="chip" data-goto="s19" href="#">Results →</a></div>
 </section>
 
 <!-- 19 CV RESULTS -->
 <section class="slide" id="s19" data-title="Fine-tuning results" data-notes="Result: fine-tuning did not help. 70.7 mAP[50:95] on unseen pages versus 89.1 for the original. Almost all the loss is Caption, 33 versus 85, with only 61 boxes in total. The originals are scored on the ensemble-corrected labels.">
-  <div class="eyebrow rise">9 · Fine-tuning result</div><h2 class="rise" style="--i:1">Fine-tuning did <span class="rd">not</span> beat the original</h2>
+  <div class="eyebrow rise">Fine-tuning result</div><h2 class="rise" style="--i:1">Fine-tuning did <span class="rd">not</span> beat the original</h2>
   <div class="row" style="gap:50px">
     <div style="flex:1.1"><div id="ftb"></div>
       <div class="callout rise" style="--i:6;margin-top:20px"><p>Cross-validated scores are measured on pages the model never saw during training.</p></div><div class="linkrow rise" style="--i:7"><a class="chip" data-goto="s18" href="#">← How the folds were built</a><a class="chip" data-goto="s20" href="#">Why Caption drops →</a></div></div>
@@ -432,7 +562,7 @@ input[type=range]{accent-color:var(--navy);cursor:pointer}
 
 <!-- 20 CV INSIGHT -->
 <section class="slide" id="s20" data-title="Why" data-notes="Caption has 61 boxes over 100 pages, about 12 per fold. Headline, BodyText and Subtitle stay close to the original. The folds spread by about ten points.">
-  <div class="eyebrow rise">9 · Fine-tuning result</div><h2 class="rise" style="--i:1">Where the loss comes from</h2>
+  <div class="eyebrow rise">Fine-tuning result</div><h2 class="rise" style="--i:1">Where the loss comes from</h2>
   <div class="row" style="gap:50px;align-items:center">
     <div style="flex:1"><div class="card stat rise" style="--i:2"><div class="n rd" data-count="61">0</div><div class="l">caption boxes in all 100 pages (about 12 per fold)</div></div>
       <div class="card stat rise" style="--i:3;margin-top:22px"><div class="n am">85 → 33</div><div class="l">Caption AP[50:95], original → fine-tuned</div></div>
@@ -443,7 +573,7 @@ input[type=range]{accent-color:var(--navy);cursor:pointer}
 
 <!-- 21 OCR -->
 <section class="slide" id="s21" data-title="Transcription" data-notes="The human-checked transcription of the 100 pages: 8,074 regions, over 1.5 million characters, 99.7 percent Bengali letters. It can serve as the reference for scoring any OCR engine. Gemini helped with the first draft; annotators checked every region.">
-  <div class="eyebrow rise">10 · Text reference</div><h2 class="rise" style="--i:1">A human-checked Bengali transcription</h2>
+  <div class="eyebrow rise">Text reference</div><h2 class="rise" style="--i:1">A human-checked Bengali transcription</h2>
   <div class="grid g4">
     <div class="card stat rise" style="--i:2"><div class="n hl" data-count="8074" data-fmt="int">0</div><div class="l">regions with a transcription</div></div>
     <div class="card stat rise" style="--i:3"><div class="n am" data-count="1542581" data-fmt="int">0</div><div class="l">characters in total</div></div>
@@ -458,13 +588,13 @@ input[type=range]{accent-color:var(--navy);cursor:pointer}
 
 <!-- 22 LIMITS -->
 <section class="slide" id="s22" data-title="Limitations" data-notes="The scope of the system and the conditions it was measured under.">
-  <div class="eyebrow rise">11 · Scope</div><h2 class="rise" style="--i:1">Scope and boundaries</h2>
+  <div class="eyebrow rise">Scope</div><h2 class="rise" style="--i:1">Scope and boundaries</h2>
   <div class="grid g3" id="lim" style="gap:22px"></div>
 </section>
 
 <!-- 23 CONCLUSION -->
-<section class="slide" id="s23" data-title="Conclusion" data-notes="Summarise the findings and the future work.">
-  <div class="eyebrow rise">12 · Conclusion</div><h2 class="rise" style="--i:1">What was delivered, and what comes next</h2>
+<section class="slide" id="s23" data-title="Conclusion" data-notes="Summarise: a connected pipeline from layout to text; fusion finds more regions; fine-tuning gave a small, uncertain gain; the pilots transferred; the next step is independent evaluation and an offline system.">
+  <div class="eyebrow rise">Conclusion</div><h2 class="rise" style="--i:1">What the group built, and what comes next</h2>
   <div class="row" style="gap:44px">
     <div style="flex:1.1;display:flex;flex-direction:column;gap:18px" id="concl"></div>
     <div style="flex:1"><h3 class="am rise" style="--i:6">Future work</h3><ul style="padding-left:30px" class="rise" style="--i:7" id="fut"></ul></div>
@@ -497,6 +627,165 @@ input[type=range]{accent-color:var(--navy);cursor:pointer}
   </div>
 </section>
 
+<!-- 5b LABELS -->
+<section class="slide" id="s7b" data-title="42 labels to 5 roles" data-notes="IndicDLP has 42 region labels. For reading a newspaper we need five roles: headline, subtitle, body text, caption and image. Watch the labels sort themselves into the five roles. Solid chips are the 21 labels used in the issue-level benchmark; outlined chips are the other 21, such as page numbers and advertisements. The annotation scheme itself changed from six labels to five: advertisements became a separate binary classifier.">
+  <div class="eyebrow rise">Methodology</div><h2 class="rise" style="--i:1;margin-bottom:20px">42 IndicDLP labels, <span class="hl">five newspaper roles</span></h2>
+  <div id="lfun" style="position:relative;width:1640px;height:600px"></div>
+  <div class="row rise" style="--i:6;gap:14px;margin-top:6px;align-items:center;flex-wrap:wrap"><span class="chip">Early: six labels, advertisement was a sixth</span><span class="hl">→</span><span class="chip">Final: five classes</span><span class="hl">→</span><span class="chip">Ads: a separate binary classifier</span><button class="cb" id="lftog" style="margin-left:20px">Show the 21 scoring labels only</button></div>
+</section>
+
+<!-- 5c COMPARE -->
+<section class="slide" id="s7c" data-title="Annotation in one picture" data-notes="The same Jugantar front page, 1 January 1946, before and after the five-class annotation: 65 saved boxes. Drag the handle, or let it sweep. Bottom right: a released IndicDLP paragraph box crosses the printed column rule; the mapped label keeps the same coordinates, only the review splits it into two BodyText boxes. A class rename is not a boundary correction.">
+  <div class="row" style="gap:46px;align-items:flex-start">
+    <div style="flex:none;width:540px">
+      <div class="cmp rise" id="cmp" style="--i:2;width:540px;height:762px;margin-top:-18px"><img src="assets/gr_scan_0101.jpg" alt="source scan"><div class="top"><img src="assets/gr_overlay_0101.jpg" alt="annotation overlay"></div><div class="knob"></div><span class="tag" style="left:12px">Source scan</span><span class="tag" style="right:12px">Five-class overlay</span></div>
+      <div class="legend" style="margin:12px 0 0;font-size:20px;gap:14px;white-space:nowrap"><span><i class="sw" style="background:#c0392b"></i>Heading</span><span><i class="sw" style="background:#e8890c"></i>Subheading</span><span><i class="sw" style="background:#1f6fb2"></i>Body</span><span><i class="sw" style="background:#7b4fa3"></i>Image</span><span><i class="sw" style="background:#1f9d6b"></i>Caption</span></div>
+    </div>
+    <div style="flex:1">
+      <div class="eyebrow rise">Methodology</div><h2 class="rise" style="--i:1;font-size:50px;margin-bottom:18px">Annotation in one picture</h2>
+      <div class="dual rise" style="--i:3">
+        <div class="tcard"><div class="mut" style="font:600 19px var(--body);letter-spacing:.08em">HEADING CROP · STORED BENGALI OCR</div><img src="assets/gr_heading_crop.jpg" style="width:100%;margin:10px 0 6px;border-radius:4px"><div class="ocr" style="font-size:36px;min-height:0">প্যালেষ্টাইন ভারতের ক্ষুদ্র সংস্করণ</div></div>
+        <div class="tcard"><div class="stat"><div class="n hl" data-count="65">0</div><div class="l">saved annotations on this page</div></div><p class="mini mut" style="margin-top:14px">Gemini drafts each text region; Bengali readers correct it in Label Studio.</p></div>
+      </div>
+      <div class="tcard rise" style="--i:5;margin-top:22px"><div class="mut" style="font:600 19px var(--body);letter-spacing:.08em;margin-bottom:10px">A BOX THAT CROSSES THE COLUMN RULE · 11 JAN 1946, PAGE 1</div><img src="assets/gr_column_rule.jpg" style="width:100%;border-radius:4px"><p class="mini" style="margin-top:10px">Released <code>paragraph</code> box → mapped to <b>BodyText</b> (same coordinates) → reviewed as <b>two BodyText boxes</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5d LAYERS -->
+<section class="slide" id="s8d" data-title="The page in layers" data-notes="A page is not one thing, it is four layers: the pixels, the regions with roles and confidence, the Bengali text from Gemini, and the English translation. Drag across the scene to rotate it, use the slider to explode or collapse the stack, and click a layer on the right to highlight it.">
+  <div class="row" style="gap:30px;align-items:center">
+    <div class="lscene rise" style="--i:2" id="lsc"><div class="lstack" id="lst"></div>
+      <div style="position:absolute;left:30px;bottom:6px;display:flex;align-items:center;gap:14px;font-size:21px;color:var(--mut)">Explode <input type="range" id="lex" min="0" max="1.4" step="0.05" value="1" style="width:220px"> <span>drag the scene to rotate</span></div></div>
+    <div style="flex:1;min-width:0">
+      <div class="eyebrow rise">The Studio, in layers</div><h2 class="rise" style="--i:1;font-size:50px">One page, four layers</h2>
+      <div class="llist" id="llist"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 INVENTORY -->
+<section class="slide" id="s20a" data-title="Group annotation inventory" data-notes="The six batches that passed quality control: 600 scans, 35,798 boxes. Body text, headings and subheadings are about 98 percent of all boxes. Box density varies by batch: 43 to 74 text boxes per page around a median of 58. Batches 06 and 07 exceed the 25 percent band. Subheading share varied most, so subheading rules and box boundaries are the priority for dataset preparation.">
+  <div class="eyebrow rise">Group results · annotation quality control</div><h2 class="rise" style="--i:1;font-size:54px">35,798 boxes, and where they are uneven</h2>
+  <div class="row" style="gap:56px;align-items:flex-start">
+    <div style="flex:1"><h3 class="mut rise" style="--i:2;font-size:27px">Share of all boxes (%)</h3><div id="shares"></div><div class="row rise" style="--i:8;gap:14px;margin-top:10px;flex-wrap:wrap"><span class="chip">22,209 body text</span><span class="chip">7,334 subheadings</span><span class="chip">5,566 headings</span><span class="chip">356 images</span><span class="chip">333 captions</span></div></div>
+    <div style="flex:1"><h3 class="mut rise" style="--i:2;font-size:27px">Text boxes per page, by batch</h3><div id="dens" class="rise" style="--i:3"></div>
+      <div class="callout bad rise" style="--i:9;margin-top:18px"><p style="font-size:23px"><b>Batches 06 and 07</b> fall outside the 25 % band around the median of 58.3. Subheading share varies most (CV 0.26), so the subheading rules need review.</p></div></div>
+  </div>
+</section>
+
+<!-- 8b FINE-TUNE BENCH -->
+<section class="slide" id="sft" data-title="Issue-level fine-tuning" data-notes="The group's issue-level benchmark: 599 training pages from 84 issues, 108 test pages from 14 issues. Five fine-tuned detectors against the released IndicDLP checkpoint. The best, YOLOv10x at 1024, scored 51.33 against 50.81: a gain of half a point, and the paired bootstrap interval, minus 4.68 to plus 3.37, includes zero. YOLO26x beat YOLO26m by 3 points but both stayed below the released model. My own cross-validated run on Batch 06 told the same story. Drag the chart to rotate it.">
+  <div class="row" style="gap:30px;align-items:flex-start">
+    <div style="flex:1.45"><div class="eyebrow rise">Group results · layout fine-tuning</div><h2 class="rise" style="--i:1;font-size:50px;margin-bottom:6px">Fine-tuning moved the needle by <span class="hl">0.52 points</span></h2>
+      <div class="sc3 rise" id="c3b" style="--i:2;height:610px"></div><div class="leg3" id="c3bl"></div></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:18px;padding-top:10px">
+      <div class="card stat rise" style="--i:3"><div class="n gr" data-count="51.33" data-dec="2">0</div><div class="l">best fine-tuned mAP (YOLOv10x, 1024 px) vs <b>50.81</b> released</div></div>
+      <div class="card rise" style="--i:4"><h3 class="am">95 % bootstrap interval</h3><p style="font-size:25px">−4.68 to +3.37 points over 14 test issues: <b>it includes zero</b>.</p></div>
+      <div class="card rise" style="--i:5"><h3 class="hl">YOLO26x vs YOLO26m</h3><p style="font-size:25px">+3.04 points (interval +0.85 to +4.71), 32.6 vs 14.6 ms per page, yet both below the released model.</p></div>
+      <div class="callout rise" style="--i:6"><p style="font-size:23px">My own 5-fold run on Batch 06 agrees: <b>70.7 vs 89.1</b>, almost all from Caption. <a class="lk" data-goto="s19" href="#">Details →</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 OCR -->
+<section class="slide" id="socr" data-title="Bengali OCR audits" data-notes="Three layers of evidence. First, 8,065 crop-text pairs were retained, and the Unicode normalisation pass changed 2,437 of them; a human spot check matched 8 of 18 assessable pairs exactly. Second, in a 20-region comparison against Google Lens, Gemini had the closest agreement: 11.3 percent character error against 45.7 for EasyOCR. Third, a local OCR pilot: PaddleOCR-VL improved slightly after LoRA, GLM-OCR got worse. These measure agreement with saved text, so independent transcriptions are the next step.">
+  <div class="eyebrow rise">Group results · Bengali OCR</div><h2 class="rise" style="--i:1;font-size:54px">Gemini agrees best, local OCR is not there yet</h2>
+  <div class="row" style="gap:50px;align-items:flex-start">
+    <div style="flex:1"><h3 class="mut rise" style="--i:2;font-size:27px">Mean character error vs Google Lens, 20 regions (lower is better)</h3><div id="cer"></div>
+      <div class="grid g3 rise" style="--i:9;gap:16px;margin-top:22px"><div class="card stat" style="padding:18px 22px"><div class="n hl" style="font-size:52px" data-count="8065" data-fmt="int">0</div><div class="l" style="font-size:20px">crop-text pairs kept</div></div><div class="card stat" style="padding:18px 22px"><div class="n am" style="font-size:52px" data-count="2437" data-fmt="int">0</div><div class="l" style="font-size:20px">fields changed by NFC</div></div><div class="card stat" style="padding:18px 22px"><div class="n rd" style="font-size:52px">8/18</div><div class="l" style="font-size:20px">exact in human spot check</div></div></div></div>
+    <div style="flex:1"><h3 class="mut rise" style="--i:2;font-size:27px">Local OCR pilot · rank-8 LoRA · 48 unseen crops</h3>
+      <div class="card rise" style="--i:4;margin-top:14px"><h3>PaddleOCR-VL 1.6</h3><div class="row" style="gap:26px;align-items:center"><div><div class="mut" style="font-size:21px">character error</div><div class="delta">27.5 → <span class="gr">25.0 %</span></div></div><div><div class="mut" style="font-size:21px">word error</div><div class="delta">63.6 → <span class="gr">60.8 %</span></div></div></div></div>
+      <div class="card rise" style="--i:5;margin-top:18px"><h3>GLM-OCR</h3><div><div class="mut" style="font-size:21px">character error (insertions push it above 100 %)</div><div class="delta">75.5 → <span class="rd">116.1 %</span></div></div></div>
+      <div class="callout rise" style="--i:6;margin-top:20px"><p style="font-size:23px">Bulk Gemini test: <b>43 of 50</b> crops failed after retries (70.1 s per crop). Scores measure agreement with saved text, not independent transcriptions.</p></div></div>
+  </div>
+</section>
+
+<!-- 10 ADS -->
+<section class="slide" id="sads" data-title="Advertisements" data-notes="Early crop classifiers confused framed editorial material with advertisements, so a binary classifier was trained with hard negatives. ResNet-18 beat the modified LeNet-5: 85 percent accuracy, 241 fewer false positives, 64 more misses. On a 30-page run the full pipeline reported 367 advertisements and protected 2,247 editorial regions at 4.85 seconds per page. On the left, the classifier output on the 1 January front page: the green boxes are the advertisements.">
+  <div class="row" style="gap:46px;align-items:flex-start">
+    <div style="flex:none;width:566px"><div class="pagebox shine3 rise" id="adpg" style="--i:2;width:566px;height:800px;margin-top:-20px"><img src="assets/gr_ad_page.jpg" alt="ad classifier output"><div class="scanner" id="adsc"></div></div><div class="mut" style="font-size:19px;margin-top:6px">1 Jan 1946, page 1 · green: proposed ads · blue: editorial</div></div>
+    <div style="flex:1"><div class="eyebrow rise">Beyond the layout</div><h2 class="rise" style="--i:1;font-size:52px">Telling advertisements from framed news</h2>
+      <table class="rise sadsT" style="--i:3"><tr><th>Metric</th><th class="num">LeNet-5</th><th class="num">ResNet-18</th></tr>
+      <tr><td>Accuracy</td><td class="num">82.41 %</td><td class="num"><b class="gr">85.01 %</b></td></tr><tr><td>Ad precision</td><td class="num">75.47 %</td><td class="num"><b class="gr">80.48 %</b></td></tr><tr><td>Ad recall</td><td class="num"><b class="gr">89.84 %</b></td><td class="num">87.73 %</td></tr><tr><td>F1 · ROC-AUC</td><td class="num">0.820 · 0.913</td><td class="num"><b class="gr">0.840 · 0.933</b></td></tr><tr><td>Editorial flagged / ads missed</td><td class="num">888 / 309</td><td class="num"><b class="gr">647</b> / 373</td></tr></table>
+      <div class="grid g3 rise" style="--i:7;gap:16px;margin-top:22px"><div class="card stat" style="padding:18px 22px"><div class="n hl" style="font-size:54px" data-count="367">0</div><div class="l" style="font-size:20px">ads reported, 30 pages</div></div><div class="card stat" style="padding:18px 22px"><div class="n gr" style="font-size:54px" data-count="2247" data-fmt="int">0</div><div class="l" style="font-size:20px">regions protected as editorial</div></div><div class="card stat" style="padding:18px 22px"><div class="n am" style="font-size:54px" data-count="4.85" data-dec="2">0</div><div class="l" style="font-size:20px">seconds per page</div></div></div>
+      <div class="row rise" style="--i:8;gap:20px;margin-top:14px;align-items:center"><img src="assets/gr_ad_sample.jpg" style="height:86px;border-radius:4px;border:1px solid var(--line)"><img src="assets/gr_editorial_sample.jpg" style="height:86px;border-radius:4px;border:1px solid var(--line)"><p class="mini mut">An advertisement and a boxed editorial: a visible border occurs in both.</p></div></div>
+  </div>
+</section>
+
+<!-- 11 ABP -->
+<section class="slide" id="sabp" data-title="Amrita Bazar Patrika pilot" data-notes="Transfer test on a second newspaper: 100 scans of Amrita Bazar Patrika from 1 to 12 April 1946. Local Qwen3-VL reads the page header; simple rules fix dates, page numbers and the issue sequence. After the checks all 100 dates and page numbers match the filenames, and the issue numbers form a consistent sequence 90 to 101. Body text went through fused detectors and PaddleOCR: 11,506 text regions and 2.9 million characters, with 0.968 mean line confidence. The English character error rate, 1.9 percent, comes from just four hand-transcribed regions.">
+  <div class="eyebrow rise">Beyond the layout</div><h2 class="rise" style="--i:1;font-size:54px"><i>Amrita Bazar Patrika</i>: dates, issues and English OCR</h2>
+  <div class="row" style="gap:50px;align-items:flex-start">
+    <div style="flex:1"><h3 class="mut rise" style="--i:2;font-size:27px">From detections to text · 100 pages</h3><div id="funnel"></div>
+      <div class="grid g3 rise" style="--i:8;gap:16px;margin-top:20px"><div class="card stat" style="padding:18px 22px"><div class="n hl" style="font-size:44px" data-count="2905424" data-fmt="int">0</div><div class="l" style="font-size:20px">characters of English text</div></div><div class="card stat" style="padding:18px 22px"><div class="n gr" style="font-size:54px" data-count="0.968" data-dec="3">0</div><div class="l" style="font-size:20px">mean OCR line confidence</div></div><div class="card stat" style="padding:18px 22px"><div class="n am" style="font-size:54px" data-count="1.9" data-dec="1" data-suffix=" %">0</div><div class="l" style="font-size:20px">CER, four hand-checked regions</div></div></div></div>
+    <div style="flex:1"><h3 class="mut rise" style="--i:2;font-size:27px">Header metadata, before → after the issue checks</h3><div id="meta"></div>
+      <div class="callout rise" style="--i:9;margin-top:18px"><p style="font-size:23px">Qwen3-VL 4B / 8B on a local laptop: 42 / 110 min for 100 pages. Layout 8.5 s per page, OCR 19.8 h in total. Filenames gave the references.</p></div></div>
+  </div>
+</section>
+
+<!-- 12 ARTICLES -->
+<section class="slide" id="sart" data-title="Article grouping" data-notes="Finally, whole articles. A rule-based grouping that uses column boundaries, spanning headings and blocking headlines beat the nearest-headline baseline on every real page: pair F1 from 31 to 81 percent up to 87 to 88. The front page also showed a failure: the column-aware reading-order rule moved internal headings ahead of body blocks and correctly ordered 93 of 103 pairs instead of 102. Which is why grouping and order must be scored separately. The three pages were picked for their layouts, so this is a pilot.">
+  <div class="eyebrow rise">Beyond the layout</div><h2 class="rise" style="--i:1;font-size:54px">From regions to articles: grouping F1</h2>
+  <div class="row" style="gap:50px;align-items:flex-start">
+    <div style="flex:1.2"><div class="legend rise" style="--i:2"><span><i class="sw" style="background:#8c97ab"></i>nearest headline</span><span><i class="sw" style="background:#23785e"></i>rule-based (columns, spans, blockers)</span></div><div id="art"></div></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:18px">
+      <div class="card rise" style="--i:6"><h3 class="gr">Grouping improved on every real page</h3><p style="font-size:25px">Front page 39.5 → 86.8 %, editorial 30.8 → 87.0 %, multi-column 81.1 → 88.3 %.</p></div>
+      <div class="card rise" style="--i:7"><h3 class="rd">…but reading order broke on the front page</h3><p style="font-size:25px">102/103 pairs in order with the simple rule, <b>93/103</b> with the column-aware one: grouping and order must be scored separately.</p></div>
+      <div class="callout rise" style="--i:8"><p style="font-size:23px">One synthetic page and three selected historical pages; one also informed the rules. A pilot, not a benchmark.</p></div></div>
+  </div>
+</section>
+
+<!-- BACKUP DIVIDER -->
+<section class="slide chap" id="cb" data-title="Backup · For questions" data-notes="Backup slides for the question round. Use the navigator on the left (S) or the overview (O).">
+  <div class="bgk" style="background-image:url(assets/gr_scan_0101.jpg)"></div><div class="vg"></div>
+  <div class="num rise" style="--i:1">+</div>
+  <div class="ctext"><div class="act rise" style="--i:1">Backup</div><h2 class="rise" style="--i:2">For questions</h2><div class="rule"></div><div class="sub rise" style="--i:5">Background, published models, speed, agreement, fusion weights and cross-validation.</div></div>
+</section>
+
+<!-- BACKUP: PROBLEM IN PICTURES -->
+<section class="slide" id="scol" data-title="The problem in pictures" data-notes="Four details cut from one page: tiny crowded type, faded and skewed headlines in conjuncts, decorative advertisements, and half-tone pictures that scan as noise. Hover the image to zoom.">
+  <div class="eyebrow rise">Backup · The problem in pictures</div><h2 class="rise" style="--i:1;font-size:54px">Four reasons a 1946 Bengali page is hard to read by machine</h2>
+  <div class="kbw rise" style="--i:2"><img src="assets/n1_problem.jpg" style="width:100%"></div>
+  <p class="mut rise" style="--i:4;margin-top:16px;font-size:24px">Actual scan pixels. Pages also vary: one page of Batch 06 holds 11 regions, another 140.</p>
+</section>
+
+<section class="slide chap" id="c1" data-title="Act I · The Archive" data-notes="Act I. Let the cinematic bars settle, then continue.">
+  <div class="bgk" style="background-image:url(assets/page4.jpg)"></div><div class="vg"></div>
+  <div class="num rise" style="--i:1">I</div>
+  <div class="ctext"><div class="act rise" style="--i:1">Act I</div><h2 class="rise" style="--i:2">The Archive</h2><div class="rule"></div><div class="sub rise" style="--i:5">Eight hundred pages of a Bengali daily from 1946, and why a machine cannot read them yet.</div></div>
+</section>
+
+<section class="slide chap" id="c2" data-title="Act II · The Method" data-notes="Act II: methodology.">
+  <div class="bgk" style="background-image:url(assets/overlay.jpg)"></div><div class="vg"></div>
+  <div class="num rise" style="--i:1">II</div>
+  <div class="ctext"><div class="act rise" style="--i:1">Act II</div><h2 class="rise" style="--i:2">The Method</h2><div class="rule"></div><div class="sub rise" style="--i:5">Five labels, two detectors, one fused answer.</div></div>
+</section>
+
+<section class="slide chap" id="c3" data-title="Act III · The Studio" data-notes="Act III: the Live Layout Studio.">
+  <div class="bgk" style="background-image:url(assets/crop.jpg)"></div><div class="vg"></div>
+  <div class="num rise" style="--i:1">III</div>
+  <div class="ctext"><div class="act rise" style="--i:1">Act III</div><h2 class="rise" style="--i:2">The Studio</h2><div class="rule"></div><div class="sub rise" style="--i:5">From pixels to Bengali and English text, region by region.</div></div>
+</section>
+
+<section class="slide chap" id="c4" data-title="Act IV · The Evidence" data-notes="Act IV: results.">
+  <div class="bgk" style="background-image:url(assets/gr_overlay_0101.jpg)"></div><div class="vg"></div>
+  <div class="num rise" style="--i:1">IV</div>
+  <div class="ctext"><div class="act rise" style="--i:1">Act IV</div><h2 class="rise" style="--i:2">The Evidence</h2><div class="rule"></div><div class="sub rise" style="--i:5">What was measured, and what the numbers can and cannot say.</div></div>
+</section>
+
+<section class="slide chap" id="c5" data-title="Act V · The Text" data-notes="Act V: Bengali OCR.">
+  <div class="bgk" style="background-image:url(assets/n4_cutouts.jpg)"></div><div class="vg"></div>
+  <div class="num rise" style="--i:1">V</div>
+  <div class="ctext"><div class="act rise" style="--i:1">Act V</div><h2 class="rise" style="--i:2">The Text</h2><div class="rule"></div><div class="sub rise" style="--i:5">Reading Bengali print: references, engines and audits.</div></div>
+</section>
+
+<section class="slide chap" id="c6" data-title="Act VI · Beyond the Layout" data-notes="Act VI: beyond the layout.">
+  <div class="bgk" style="background-image:url(assets/gr_ad_page.jpg)"></div><div class="vg"></div>
+  <div class="num rise" style="--i:1">VI</div>
+  <div class="ctext"><div class="act rise" style="--i:1">Act VI</div><h2 class="rise" style="--i:2">Beyond the Layout</h2><div class="rule"></div><div class="sub rise" style="--i:5">Advertisements, a second newspaper, and whole articles.</div></div>
+</section>
+
 </div></div>
 
 <div id="hud"><button onclick="go(-1)">◀</button><button onclick="go(1)">▶</button><button onclick="toggleNav()">navigator</button><button onclick="replay()">replay</button><button onclick="toggleLaser()">laser</button><button onclick="toggle('ov')">overview</button><button onclick="toggleNotes()">notes</button><button onclick="fs()">fullscreen</button><button id="apb" onclick="autoplay()">autoplay</button><button onclick="toggle('help')">?</button></div>
@@ -510,15 +799,16 @@ input[type=range]{accent-color:var(--navy);cursor:pointer}
 <script>
 /* ============ data (all figures from the report) ============ */
 const AGENDA=[["1","Motivation","Why Bengali newspapers are hard"],["2","Objectives","Five goals"],["3","Data","800 pages · 8 interns"],["4","Background","What was read first"],["5","Methodology","Flow, architecture, fusion"],["6","Results","Live demo and the ensemble"],["7","Analysis","Models, speed, agreement"],["8","Evaluation","Human labels · fine-tuning"]];
-const OBJ=[["Unify two detectors","Wrap YOLOv10x and DocLayout-YOLO so both return the same record per region."],["Fuse their output","Combine multi-scale inference and Weighted Boxes Fusion."],["Build a usable studio","Streamlit interface with live reveal, English/Bengali labels, OCR, translation and export."],["Benchmark it","Speed, count, confidence and agreement on 100 newspaper pages."],["Evaluate and fine-tune","Score against human annotation; fine-tune YOLOv10x with cross-validation."]];
+const OBJ=[["Assemble the archive","An issue-dated collection of historical Jugantar scans from NDLI."],["Build and quality-check the dataset","Page-region labels, consistency across batches, and where editorial regions and ads are hard to tell apart."],["Detect and compare","IndicDLP detectors: single-scale, multi-scale and fused predictions (my Live Layout Studio)."],["Read the Bengali text","Region-level OCR with Gemini, corrected by manual review."],["Test transfer","An ad-versus-editorial classifier, and English OCR with issue metadata on Amrita Bazar Patrika."]];
 const BATCH=[["01","Abhinav Dey","1–14 Jan"],["02","Advay Mishra","14–27 Jan"],["03","Agniva Roy","28 Jan – 11 Feb"],["04","Anish Goswami","11–25 Feb"],["05","Gaurav Vyas","26 Feb – 11 Mar"],["06","Rajdip Dhar","11–26 Mar"],["07","Shreyosee Sen","27 Mar – 10 Apr"],["08","Sritama Kolay","10–25 Apr"]];
-const BG=[["IndicDLP","119,806 pages, 12 document types, 1,856,241 boxes in 42 classes. The checkpoints used here were trained on it."],["YOLOv10","Real-time detector trained for one prediction per object, so it needs no non-maximum suppression."],["DocLayout-YOLO","YOLOv10-derived, pretrained on synthetic layout pages, with a module for page-level structure and small regions."],["Weighted Boxes Fusion","Averages overlapping same-class boxes, weighted by confidence, instead of discarding the weaker ones."],["Label Studio","Where the group drew and reviewed boxes and transcriptions."],["Gemini API","Image understanding for the Bengali transcription, text generation for the English translation."]];
-const LIM=[["Layout","Rectangular region boxes, ordered by a geometric XY-cut."],["Text","Gemini reads and translates each region; the Batch 06 transcription is the reference for scoring OCR."],["Reference labels","Annotators corrected the ensemble’s pre-annotations; scores report agreement with the corrected labels."],["Data","One newspaper and period: Jugantar, March 1946, with four to five coarse classes."],["Privacy","Region images go to Google Gemini for OCR, and the OCR text goes to Gemini for translation."],["Throughput","On the Gemini free tier, a page of about 120 regions takes around ten minutes."]];
-const CONCL=["Two research checkpoints now run behind one interface: live reveal, clickable cutouts, English/Bengali labels, OCR, translation, multi-page PDFs and six export formats.","Ensemble fusion finds more regions (10,193 vs 7,966 and 8,222) at about 0.37 s per page.","Against the human-corrected labels the ensemble scores 97.9 mAP[50:95].","Cross-validated fine-tuning of YOLOv10x did not help: 70.7 against 89.1, almost all from Caption."];
-const FUT=["Evaluate on the IndicDLP validation and test splits (all 42 classes).","Annotate pages without starting from the ensemble’s proposals.","Collect human reading-order labels; score Gemini and Bengali OCR against the transcription.","Annotate more Caption boxes; fine-tune DocLayout-YOLO the same way; test on other newspapers.","Add retry, resume and per-page settings to batch mode."];
+const BG=[["IndicDLP","119,806 pages, 11 Indic languages and English, 12 document domains, 42 region classes. The foundation of the layout work."],["YOLOv10 and DocLayout-YOLO","Single-stage detectors: YOLOv10 predicts one box per object; DocLayout-YOLO is tuned for page structure and small regions."],["Weighted Boxes Fusion","Averages overlapping same-class boxes, weighted by confidence, instead of discarding the weaker ones."],["Sarvam Akshar","Links extracted text to labelled blocks on an Amrita Bazar Patrika page: the reference for region-linked output."],["IIT Jodhpur manuscripts","A platform for historical handwritten manuscripts that separates layout from recognition and refers uncertain readings to scholars."],["Label Studio and Gemini","Where boxes and transcriptions were drawn and reviewed, and the API that drafted the Bengali text."]];
+const LIM=[["Layout reference","Boxes were corrected from the ensemble's own proposals, so scores favour its conventions and measure agreement."],["Fine-tuning","The best gain over the released checkpoint is 0.52 points and its interval includes zero. Screening and set size are confounded."],["Text references","OCR is scored against Google Lens or saved text; the human spot check covers 18 assessable pairs."],["Pilots","The English CER rests on four hand-transcribed regions; article grouping on three selected pages."],["Data","One newspaper per study and a few weeks of 1946; ads split by crop, not by issue."],["Cloud and rights","Region images go to Gemini; commercial use needs rights-cleared scans and suitable model licences."]];
+const CONCL=["Layout, region roles and text now connect: 600 annotated scans, 35,798 boxes and an OCR pipeline with human review.","My Live Layout Studio fuses two detectors: 10,193 regions against 7,966 and 8,222, at about 0.37 s per page.","Fine-tuning gave a small, uncertain gain: 51.33 against 50.81, with an interval that includes zero.","The pilots transferred: ad classifier 85.0 % accuracy; Amrita Bazar Patrika dates and pages all matched; grouping F1 rose to about 87 %."];
+const FUT=["Evaluate layout on independently drawn boxes.","Split ad evaluation by issue, not by crop.","Measure Bengali CER and WER against direct human transcriptions.","Link articles across pages using issue dates and page numbers."];
 const HEADS=["রণজি ক্রিকেট প্রতিযোগিতার ফাইনাল খেলা শুরু","মোহনবাগান ক্লাবের অগ্রগতি","রাজবন্দীদের মুক্তি প্রশ্ন?","আহারের অব্যবহিত পরে একমাত্র আরাম"];
 
 /* ============ engine ============ */
+(function(){const st=document.getElementById('stage'),O=["s1", "s2", "c1", "s3", "s4", "s5", "c2", "s7", "s7b", "s7c", "s8", "s11", "s8d", "c3", "s9b", "s10", "c4", "s20a", "s15", "sft", "c5", "s21", "socr", "c6", "sads", "sabp", "sart", "s22", "s23", "s23a", "s24", "cb", "s6", "s12", "s13", "s14", "s16", "s17", "s18", "s19", "s20", "scol"];O.forEach(id=>{const e=document.getElementById(id);if(e)st.appendChild(e)})})();
 const slides=[...document.querySelectorAll('.slide')];let cur=-1,step=0;
 const $=s=>document.querySelector(s);
 function fit(){const W=innerWidth-(document.body.classList.contains('nav-open')?300:0);const s=Math.min(W/1920,innerHeight/1080);$('#stage').style.transform='scale('+s+')'}
@@ -530,6 +820,7 @@ function show(i,back){
   const prev=cur;
   slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('past',k<i)});
   cur=i;
+  fx(prev,i);
   if(prev>=0)leave(prev);
   enter(slides[i].id);
   const st=stepsOf(i);st.forEach(e=>e.classList.remove('on'));step=0;if(back){st.forEach(e=>e.classList.add('on'));step=st.length}
@@ -566,8 +857,8 @@ document.addEventListener('mousemove',()=>{const h=$('#hud');h.classList.add('sh
 
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-goto]');if(!a)return;e.preventDefault();const i=slides.findIndex(x=>x.id===a.dataset.goto);if(i>=0)show(i,i<cur);a.blur()},true);
 /* slide navigator */
-const NAVT={s1:'Title',s2:'Roadmap',s3:'The problem',s4:'Objectives',s5:'Data: 800 pages',s6:'Background survey',s7:'Project workflow',s8:'Architecture',s9b:'Live walkthrough',s10:'Ensemble on a dense page',s11:'Fusion explained',s12:'Published models',s13:'Speed and volume',s14:'Model agreement',s15:'Held-out accuracy',s16:'Per-class AP',s17:'Fusion weights',s18:'Cross-validation design',s19:'Fine-tuning results',s20:'Where the loss comes from',s21:'Transcription reference',s22:'Scope and boundaries',s23:'Conclusion and next steps',s23a:'Acknowledgements',s24:'Thank you'};
-const GRP={s1:'Opening',s2:'Opening',s3:'Motivation',s4:'Motivation',s5:'Data and background',s6:'Data and background',s7:'Methodology',s8:'Methodology',s9b:'Results',s10:'Results',s11:'Results',s12:'Analysis',s13:'Analysis',s14:'Analysis',s15:'Evaluation',s16:'Evaluation',s17:'Evaluation',s18:'Fine-tuning',s19:'Fine-tuning',s20:'Fine-tuning',s21:'Text reference',s22:'Close',s23:'Close',s23a:'Close',s24:'Close'};
+const NAVT={s1:'Title',s2:'The story in six acts',c1:'Act I · The Archive',s3:'The problem',s4:'Aims',s5:'Data: 800 pages',c2:'Act II · The Method',s7:'Group workflow',s7b:'42 labels to 5 roles',s7c:'Annotation in one picture',s8:'Architecture',s11:'Fusion explained',s8d:'The page in four layers',c3:'Act III · The Studio',s9b:'Live walkthrough',s10:'Ensemble on a dense page',c4:'Act IV · The Evidence',s20a:'Annotation inventory',s15:'Held-out accuracy (3D)',sft:'Fine-tuning benchmark (3D)',c5:'Act V · The Text',s21:'Transcription reference',socr:'OCR audits',c6:'Act VI · Beyond the Layout',sads:'Advertisements',sabp:'Amrita Bazar Patrika',sart:'Article grouping',s22:'Scope and boundaries',s23:'Conclusion and next steps',s23a:'Acknowledgements',s24:'Thank you',cb:'Backup slides',s6:'Background survey',s12:'Published models',s13:'Speed and volume',s14:'Model agreement',s16:'Per-class AP',s17:'Fusion weights',s18:'Cross-validation design',s19:'Fine-tuning results (mine)',s20:'Where the loss comes from',scol:'The problem in pictures'};
+const GRP={s1:'Opening',s2:'Opening',c1:'Act I · The Archive',s3:'Act I · The Archive',s4:'Act I · The Archive',s5:'Act I · The Archive',c2:'Act II · The Method',s7:'Act II · The Method',s7b:'Act II · The Method',s7c:'Act II · The Method',s8:'Act II · The Method',s11:'Act II · The Method',s8d:'Act II · The Method',c3:'Act III · The Studio',s9b:'Act III · The Studio',s10:'Act III · The Studio',c4:'Act IV · The Evidence',s20a:'Act IV · The Evidence',s15:'Act IV · The Evidence',sft:'Act IV · The Evidence',c5:'Act V · The Text',s21:'Act V · The Text',socr:'Act V · The Text',c6:'Act VI · Beyond',sads:'Act VI · Beyond',sabp:'Act VI · Beyond',sart:'Act VI · Beyond',s22:'Close',s23:'Close',s23a:'Close',s24:'Close',cb:'Backup',s6:'Backup',s12:'Backup',s13:'Backup',s14:'Backup',s16:'Backup',s17:'Backup',s18:'Backup',s19:'Backup',s20:'Backup',scol:'Backup'};
 slides.forEach(sl=>{if(NAVT[sl.id])sl.dataset.title=NAVT[sl.id]});
 (function(){let last='',h='';slides.forEach((sl,i)=>{const g=GRP[sl.id]||'';if(g!==last){h+='<div class="ng">'+g+'</div>';last=g}h+='<button class="ni" data-i="'+i+'"><b>'+(i+1)+'</b><span>'+sl.dataset.title+'</span></button>'});
   $('#nl').innerHTML=h;
@@ -599,12 +890,12 @@ B.s2=()=>{const AG=['s3','s4','s5','s6','s7','s9b','s12','s15'];$('#agenda').inn
 B.s4=()=>{const h=$('#objs');h.innerHTML=OBJ.map((o,i)=>`<div class="card" data-step style="display:flex;gap:28px;align-items:center"><div class="grad" style="font:700 64px var(--head);width:70px">${i+1}</div><div><h3>${o[0]}</h3><p style="font-size:27px">${o[1]}</p></div></div>`).join('')};
 B.s5=()=>{$('#batches').innerHTML=BATCH.map((b,i)=>{const me=b[0]==='06';return `<div class="rise" style="--i:${i+2};display:grid;grid-template-columns:70px 280px 1fr;align-items:center;gap:18px;margin:12px 0"><div style="font:600 28px var(--mono);color:${me?'var(--am)':'var(--mut)'}">${b[0]}</div><div style="font-size:28px;${me?'font-weight:700;color:var(--ink)':''}">${b[1]}</div><div style="height:38px;border-radius:10px;background:${me?'var(--am)':'var(--navy)'};display:flex;align-items:center;padding-left:16px;font:500 21px var(--mono);color:${me?'#2a1a00':'#cfe0ff'};transform-origin:left;animation:grow 1s ${.4+i*.1}s both"> ${b[2]} 1946</div></div>`}).join('')};
 const st=document.createElement('style');st.textContent='@keyframes grow{from{transform:scaleX(0)}to{transform:none}}';document.head.appendChild(st);
-const BGU=["https://github.com/AI4Bharat/IndicDLP","https://github.com/THU-MIG/yolov10","https://github.com/opendatalab/DocLayout-YOLO","https://github.com/ZFTurbo/Weighted-Boxes-Fusion","https://labelstud.io","https://ai.google.dev/gemini-api/docs"];
+const BGU=["https://github.com/AI4Bharat/IndicDLP","https://github.com/opendatalab/DocLayout-YOLO","https://github.com/ZFTurbo/Weighted-Boxes-Fusion","https://www.sarvam.ai/blogs/sarvam-akshar",null,"https://labelstud.io"];
 B.s6=()=>{$('#bg').innerHTML=BG.map((b,i)=>`<div class="card rise" style="--i:${i+2}"><h3 class="hl">${b[0]}</h3><p style="font-size:25px">${b[1]}</p><p style="margin-top:12px;font-size:24px"><a class="lk ext" href="${BGU[i]}" target="_blank" rel="noopener">Open ${b[0]}</a></p></div>`).join('')};
 function flowNode(x,y,w,h,cls,t,sub,d){return `<div class="node ${cls} pop" style="animation-delay:${d}s;left:${x}px;top:${y}px;width:${w}px;height:${h}px">${t}<small>${sub||''}</small></div>`}
 function flowSvg(w,h,paths,delays){return `<svg class="flow" width="${w}" height="${h}"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>${paths.map((p,i)=>`<path class="ln" pathLength="1" marker-end="url(#ah)" style="animation-delay:${delays[i]}s" d="${p}"/><circle class="dot" r="7" style="animation-delay:${delays[i]+.8}s"><animateMotion dur="3.4s" begin="${delays[i]+.8}s" repeatCount="indefinite" path="${p}"/></circle>`).join('')}</svg>`}
 B.s7=()=>{
-  const N=[["Read papers","IndicDLP, YOLOv10, WBF","a"],["Wrap detectors","one record per region","a"],["Multi-scale + WBF","fuse scales, then models","b"],["Streamlit studio","reveal, OCR, translate, export","c"],["Benchmark","100 pages: speed, agreement","d"],["Human evaluation","vs Label Studio labels","e"],["Fine-tune","YOLOv10x, 5-fold CV","b"]];
+  const N=[["NDLI scans","800 Jugantar pages","a"],["Label Studio","draw and review boxes","a"],["Five classes","35,798 boxes · 600 scans","b"],["Detect + fuse","YOLOv10x · DocLayout · WBF","c"],["Live Studio","reveal · OCR · translate · export","d"],["Bengali OCR","Gemini draft, readers correct","e"],["Evaluate","mAP · CER · F1 · pilots","b"]];
   const W=230,gap=36,xs=N.map((_,i)=>i%4*(W+gap+66)),ys=N.map((_,i)=>i<4?40:360);
   const pos=N.map((_,i)=>i<4?[i*(W+80),40]:[(6-i)*(W+80)+0,380]);
   pos[4]=[3*(W+80),380];pos[5]=[2*(W+80),380];pos[6]=[1*(W+80),380];
@@ -833,7 +1124,7 @@ function enter(id){
   (B[id]||(()=>{}))();
   slides[cur].querySelectorAll('[data-count]').forEach(countUp);
 }
-function leave(i){demoT++;pipeTok++;window.xTok=(window.xTok||0)+1;}
+function leave(i){demoT++;pipeTok++;window.xTok=(window.xTok||0)+1;v2Tok++;}
 
 
 
@@ -889,6 +1180,151 @@ function replay(){leave(cur);const sl=slides[cur];sl.classList.remove('active');
 let laserOn=false;function toggleLaser(){laserOn=!laserOn;let l=$('#laser');if(!l){l=document.createElement('div');l.id='laser';document.body.appendChild(l)}l.style.display=laserOn?'block':'none';document.body.style.cursor=laserOn?'none':''}
 addEventListener('mousemove',e=>{const l=$('#laser');if(l&&laserOn){l.style.left=e.clientX+'px';l.style.top=e.clientY+'px'}});
 document.addEventListener('click',e=>{const st=e.target.closest('.stat');if(st)st.querySelectorAll('[data-count]').forEach(countUp)},true);
+/* ====================== v2: story structure, 3D scenes, group-report slides ====================== */
+let v2Tok=0;
+function fx(prev,i){
+  const to=slides[i],fr=prev>=0?slides[prev]:null;
+  document.body.classList.toggle('cine',to.classList.contains('chap'));
+  if(!fr)return;
+  const sw=$('#sweep');sw.classList.remove('go');void sw.offsetWidth;sw.classList.add('go');
+  if(to.classList.contains('chap')||fr.classList.contains('chap')){const d=$('#dip');d.classList.remove('go');void d.offsetWidth;d.classList.add('go')}
+}
+function pairs(host,rows,max,ca,cb){
+  ca=ca||'#8c97ab';cb=cb||'#23785e';
+  host.innerHTML=rows.map((r,i)=>`<div class="rise" style="--i:${i+2}"><div class="pairbar" style="margin-bottom:0"><div class="nm">${r.n}</div><div class="t"><div data-w="${r.a/max*100}" style="background:${ca}"></div></div><b style="color:#667085">${r.fa}</b></div><div class="pairbar" style="margin-top:2px;margin-bottom:18px"><div class="nm"></div><div class="t"><div data-w="${r.b/max*100}" style="background:${cb}"></div></div><b style="color:${cb}">${r.fb}</b></div></div>`).join('');
+  setTimeout(()=>host.querySelectorAll('.t div').forEach((d,i)=>setTimeout(()=>d.style.width=d.dataset.w+'%',i*140)),500);
+}
+function cols3d(host,items,o){
+  o=o||{};const W=o.w||112,G=o.gap||58,n=items.length,H=o.h||380,mx=o.max||100,tot=n*W+(n-1)*G,D=W+120,my=v2Tok;
+  host.innerHTML=`<div class="floor3" style="--s:${W}px;--hs:${W/2}px"><div class="slab" style="transform-origin:50% 50%;left:${-tot/2-60}px;width:${tot+120}px;height:${D}px;bottom:${-D/2}px;transform:rotateX(90deg)"></div>${items.map((it,i)=>`<div class="c3" style="--col:${it.c};left:${-tot/2+i*(W+G)}px;width:${W}px" data-h="${it.v/mx*H}"><div class="f ft"></div><div class="f bk"></div><div class="f lf"></div><div class="f rt"></div><div class="f tp"></div><div class="vt">${it.t||it.v}</div></div>`).join('')}</div>`;
+  const fl=host.querySelector('.floor3');let drag=0,dx=0,off=0;
+  host.onpointerdown=e=>{drag=1;dx=e.clientX};host.onpointerup=host.onpointerleave=()=>{drag=0};
+  host.onpointermove=e=>{if(drag){off+=(e.clientX-dx)*.35;dx=e.clientX}};
+  (function loop(t){if(v2Tok!==my||!host.isConnected)return;const a=-28+(drag?0:16*Math.sin(t/2800))+off;fl.style.transform=`rotateX(-19deg) rotateY(${a}deg)`;requestAnimationFrame(loop)})(performance.now());
+  setTimeout(()=>host.querySelectorAll('.c3').forEach((c,i)=>setTimeout(()=>c.style.height=c.dataset.h+'px',i*150)),550);
+}
+function leg3(host,items){host.innerHTML=items.map(it=>`<span><i style="background:${it.c}"></i>${it.l} <b>${it.t||it.v}</b></span>`).join('')}
+
+/* ---- roadmap ---- */
+const ACTS=[["I","The Archive","800 pages, one newspaper, one problem","s3"],["II","The Method","Five labels, two detectors, one fusion","s7"],["III","The Studio","From pixels to Bengali and English text","s9b"],["IV","The Evidence","What was measured and what it can say","s20a"],["V","The Text","Reading Bengali print","s21"],["VI","Beyond the Layout","Ads, a second paper, whole articles","sads"]];
+B.s2=()=>{$('#agenda').innerHTML=ACTS.map((a,i)=>`<a class="card rise" data-goto="${a[3]}" href="#" style="--i:${i+2};padding:34px 40px"><div style="font:600 100px/1 var(--head);color:rgba(168,50,63,.2)">${a[0]}</div><h3 style="margin-top:4px;font-size:42px">${a[1]}</h3><p class="mut" style="font-size:26px">${a[2]}</p></a>`).join('')};
+
+/* ---- title: pointer parallax on the 3D page ---- */
+(function(){const o=B.s1;B.s1=()=>{o();const h=document.querySelector('#s1 .hero');if(!h||h.dataset.b)return;h.dataset.b=1;const sl=$('#s1');
+  sl.addEventListener('mousemove',e=>{const r=sl.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;h.style.animation='none';h.style.transform=`rotateY(${-12+x*26}deg) rotateX(${4-y*16}deg)`});
+  sl.addEventListener('mouseleave',()=>{h.style.animation='';h.style.transform=''})}})();
+
+/* ---- problem: ring of real cuttings ---- */
+const CUTS=[["cut_masthead.jpg","Masthead"],["cut_headline.jpg","Banner headline"],["cut_photos.jpg","Portraits"],["cut_ad_bank.jpg","Bank advertisement"],["cut_body.jpg","Body text"],["cut_ad_redcross.jpg","Boxed advertisement"],["cut_headline2.jpg","Headline"],["cut_ad_kamalalay.jpg","Shop advertisement"]];
+B.s3=()=>{const r=$('#ring');if(r.dataset.b)return;r.dataset.b=1;const n=CUTS.length,R=Math.round(130/Math.tan(Math.PI/n))+40;
+  r.innerHTML='<div class="ringtilt"><div class="ring">'+CUTS.map((c,i)=>`<div class="it" style="width:260px;height:190px;left:-130px;top:-95px;transform:rotateY(${i*360/n}deg) translateZ(${R}px);background-image:url(assets/${c[0]})"><span>${c[1]}</span></div>`).join('')+'</div></div>'};
+
+/* ---- aims ---- */
+B.s4=()=>{$('#objs').innerHTML=OBJ.map((o,i)=>`<div class="card rise" style="--i:${i+2};display:flex;gap:28px;align-items:center;padding:20px 32px"><div class="grad" style="font:700 60px var(--head);width:66px">${String.fromCharCode(97+i)}</div><div><h3 style="margin-bottom:4px">${o[0]}</h3><p style="font-size:26px">${o[1]}</p></div></div>`).join('')};
+
+/* ---- data ---- */
+B.s5=()=>{$('#batches').innerHTML=BATCH.map((b,i)=>{const me=b[0]==='06',g=b[0]==='03'||b[0]==='04';const bg=me?'var(--am)':(g?'#9aa3b5':'var(--navy)');return `<div class="rise" style="--i:${i+2};display:grid;grid-template-columns:70px 280px 1fr;align-items:center;gap:18px;margin:12px 0"><div style="font:600 28px var(--mono);color:${me?'var(--am)':'var(--mut)'}">${b[0]}</div><div style="font-size:28px;${me?'font-weight:700;color:var(--ink)':''}">${b[1]}</div><div style="height:38px;border-radius:10px;background:${bg};display:flex;align-items:center;padding-left:16px;font:500 21px var(--mono);color:${me?'#2a1a00':'#fff'};transform-origin:left;animation:grow 1s ${.4+i*.1}s both"> ${b[2]} 1946</div></div>`}).join('')};
+
+/* ---- background (backup) ---- */
+B.s6=()=>{$('#bg').innerHTML=BG.map((b,i)=>`<div class="card rise" style="--i:${i+2}"><h3 class="hl">${b[0]}</h3><p style="font-size:25px">${b[1]}</p>${BGU[i]?`<p style="margin-top:12px;font-size:24px"><a class="lk ext" href="${BGU[i]}" target="_blank" rel="noopener">Open ${b[0]}</a></p>`:''}</div>`).join('')};
+
+/* ---- 42 labels to 5 roles ---- */
+const LABROLES=[["Headline","#a8323f",["headline"],[]],["Subtitle","#d08a12",["chapter-title","section-title","sub-headline","sub-section-title","subsub-section-title","subsub-headline"],[]],["BodyText","#1d6fa5",["author","footnote","ordered-list","paragraph","quote","sidebar","sub-ordered-list","subsub-ordered-list","sub-unordered-list","subsub-unordered-list","unordered-list"],["answer","contact-info","dateline","first-level-question","folio","footer","header","index","jumpline","options","page-number","placeholder-text","reference","second-level-question","table-of-contents","third-level-question","website-link"]],["Caption","#23785e",["figure-caption","table-caption"],[]],["Image","#54457f",["figure"],["advertisement","flag","formula","table"]]];
+B.s7b=()=>{
+  const host=$('#lfun');host.innerHTML='';const W=1640,chips=[];let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  LABROLES.forEach((r,ri)=>[[r[2],1],[r[3],0]].forEach(([arr,sc])=>arr.forEach(n=>{const e=document.createElement('div');e.className='lchip'+(sc?' sc':'');e.style.setProperty('--cc',r[1]);e.textContent=n;e.dataset.sc=sc;e.style.left=(rnd()*(W-250))+'px';e.style.top=(rnd()*540)+'px';e.style.transform='rotate('+((rnd()-.5)*34).toFixed(1)+'deg)';host.appendChild(e);chips.push([e,ri])})));
+  const roles=LABROLES.map((r,ri)=>{const d=document.createElement('div');d.className='lrole';d.style.setProperty('--cc',r[1]);d.innerHTML=r[0]+'<small>'+(r[3].length?r[2].length+' + '+r[3].length+' labels':r[2].length+(r[2].length>1?' labels':' label'))+'</small>';host.appendChild(d);return d});
+  const my=v2Tok;
+  setTimeout(()=>{if(v2Tok!==my)return;let y=0;
+    LABROLES.forEach((r,ri)=>{let x=225,line=0;const mine=chips.filter(c=>c[1]===ri);
+      mine.forEach(([e])=>{const w=e.offsetWidth+12;if(x+w>W){x=225;line++}e.style.left=x+'px';e.style.top=(y+line*46+4)+'px';e.style.transform='none';x+=w});
+      const h=Math.max(76,(line+1)*46+8);roles[ri].style.top=y+'px';roles[ri].style.height=h+'px';roles[ri].classList.add('on');y+=h+14});
+    host.style.height=y+'px'},1500);
+  const b=$('#lftog');b.textContent='Show the 21 scoring labels only';let only=false;
+  b.onclick=()=>{only=!only;chips.forEach(([e])=>e.classList.toggle('off',only&&e.dataset.sc==='0'));b.textContent=only?'Show all 42 labels':'Show the 21 scoring labels only'};
+};
+
+/* ---- before / after slider ---- */
+let cmpTok=0;
+B.s7c=()=>{const c=$('#cmp');
+  if(!c.dataset.b){c.dataset.b=1;let drag=0;const set=p=>c.style.setProperty('--p',Math.max(0,Math.min(100,p))+'%');
+    const mv=e=>{if(!drag)return;const r=c.getBoundingClientRect();set((e.clientX-r.left)/r.width*100);cmpTok++};
+    c.addEventListener('pointerdown',e=>{drag=1;mv(e)});addEventListener('pointerup',()=>drag=0);addEventListener('pointermove',mv);c._set=set}
+  const my=++cmpTok,t0=performance.now()+1000;c._set(100);
+  (function tw(t){if(my!==cmpTok||slides[cur].id!=='s7c')return;const p=Math.max(0,Math.min(1,(t-t0)/5400)),ez=q=>q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
+    c._set(p<.6?100-100*ez(p/.6):50*ez((p-.6)/.4));if(p<1)requestAnimationFrame(tw)})(performance.now());
+};
+
+/* ---- the page in four layers (3D) ---- */
+const LAYERS=[["Scan","The pixels from NDLI: faded, skewed, crowded."],["Layout","Regions with a role and a confidence, from two fused detectors."],["Bengali text","Gemini reads each region; readers check it in Label Studio."],["English","A second Gemini call translates the Bengali text."]];
+B.s8d=()=>{
+  const st=$('#lst'),LC={H:'#a8323f',S:'#d08a12',B:'#1d6fa5'},R=PAGE4.regions;
+  if(!st.dataset.b){st.dataset.b=1;
+    const inWK=i=>WK.some(w=>w[0]===i);
+    const p1=`<div class="lp" style="--z:0"><img src="assets/page4.jpg" alt=""></div>`;
+    const p2=`<div class="lp" style="--z:105;background:rgba(255,255,255,.1)">`+R.map(r=>`<div class="r" style="--c:${LC[r[0]]};left:${r[1]*100}%;top:${r[2]*100}%;width:${r[3]*100}%;height:${r[4]*100}%"></div>`).join('')+`</div>`;
+    const bars=R.filter((_,i)=>!inWK(i)).map(r=>`<div class="bar" style="left:${r[1]*100}%;top:${(r[2]+r[4]/2)*100}%;width:${r[3]*90}%"></div>`).join('');
+    const txt=(en)=>WK.map(w=>{const r=R[w[0]];return `<div class="t${en?' en':''}" style="--c:${LC[r[0]]};left:${r[1]*100}%;top:${r[2]*100}%;width:${Math.max(r[3]*100,24)}%">${en?w[2]:w[1].join(' ')}</div>`}).join('');
+    st.innerHTML=p1+p2+`<div class="lp" style="--z:210;background:rgba(255,255,255,.82)">${bars}${txt(false)}</div>`+`<div class="lp" style="--z:315;background:rgba(255,255,255,.86)">${bars}${txt(true)}</div>`;
+    $('#llist').innerHTML=LAYERS.map((l,i)=>`<div class="li rise" style="--i:${i+2}" data-i="${i}"><b>${i+1}</b><div><h3>${l[0]}</h3><p>${l[1]}</p></div></div>`).join('');
+  }
+  const my=v2Tok,sl=$('#lex'),sc=$('#lsc');let off=0,drag=0,dx=0,manual=false,k=0;
+  const hl=n=>{document.querySelectorAll('#lst .lp').forEach((p,i)=>{p.classList.toggle('on',i===n);p.classList.toggle('dim',i!==n)});document.querySelectorAll('#llist .li').forEach((p,i)=>p.classList.toggle('on',i===n))};
+  document.querySelectorAll('#llist .li').forEach(e=>e.onclick=()=>{manual=true;k=+e.dataset.i;hl(k);clearTimeout(window._lm);window._lm=setTimeout(()=>manual=false,9000)});
+  sl.oninput=()=>st.style.setProperty('--ex',sl.value);
+  sc.onpointerdown=e=>{if(e.target===sl)return;drag=1;dx=e.clientX};sc.onpointerup=sc.onpointerleave=()=>drag=0;
+  sc.onpointermove=e=>{if(drag){off+=(e.clientX-dx)*.4;dx=e.clientX}};
+  st.style.setProperty('--ex',0);sl.value=0;hl(-1);
+  const t0=performance.now()+900;
+  (function loop(t){if(v2Tok!==my||!st.isConnected)return;st.style.setProperty('--rz',(-38+(drag?0:14*Math.sin(t/3400))+off).toFixed(2)+'deg');
+    if(t>t0&&t<t0+2200&&!window._lexU){const p=(t-t0)/2200,e=1-Math.pow(1-p,3);st.style.setProperty('--ex',e);sl.value=e}
+    requestAnimationFrame(loop)})(performance.now());
+  setTimeout(()=>{window._lexU=0},0);
+  setTimeout(()=>{if(v2Tok===my){st.style.setProperty('--ex',1);sl.value=1;hl(0)}},3200);
+  const iv=setInterval(()=>{if(v2Tok!==my||slides[cur].id!=='s8d'){clearInterval(iv);return}if(!manual){k=(k+1)%4;hl(k)}},2600);
+};
+
+/* ---- inventory ---- */
+B.s20a=()=>{
+  bars($('#shares'),[{l:'Body text',v:62,c1:'#1d6fa5'},{l:'Subheading',v:20.5,c1:'#d08a12',c2:'#d08a12'},{l:'Heading',v:15.5,c1:'#a8323f',c2:'#a8323f'},{l:'Image',v:1,c1:'#54457f',c2:'#54457f'},{l:'Caption',v:.9,c1:'#23785e',c2:'#23785e'}],{max:70,lw:210,delay:3});
+  const D=[["01",56.4],["02",52.3],["05",64.8],["06",73.9],["07",43.4],["08",60.2]],H=330,mx=80,out=b=>b==='06'||b==='07';
+  $('#dens').innerHTML=`<div class="vbar">${D.map(d=>`<div class="vc"><b style="color:${out(d[0])?'#a8323f':'#23785e'}">${d[1]}</b><div data-h="${d[1]/mx*H}" style="background:${out(d[0])?'#a8323f':'#23785e'}"></div></div>`).join('')}<div style="position:absolute;left:0;right:0;bottom:${58.3/mx*H}px;border-top:2px dashed #14213d"></div><span style="position:absolute;right:8px;bottom:${58.3/mx*H+6}px;font:600 20px var(--mono);color:#14213d;background:#f6f5f1;padding:0 6px">median 58.3</span></div><div class="vlab">${D.map(d=>`<span>B${d[0]}</span>`).join('')}</div>`;
+  setTimeout(()=>document.querySelectorAll('#dens .vc div').forEach((e,i)=>setTimeout(()=>e.style.height=e.dataset.h+'px',i*130)),500);
+};
+
+/* ---- held-out accuracy in 3D ---- */
+B.s15=()=>{
+  const it=[{l:'YOLOv10x single',v:84.1,t:'84.1',c:'#8c97ab'},{l:'DocLayout single',v:85.0,t:'85.0',c:'#6f7b91'},{l:'YOLOv10x boost',v:89.8,t:'89.8',c:'#1d6fa5'},{l:'DocLayout boost',v:90.3,t:'90.3',c:'#c07a0c'},{l:'Ensemble',v:97.9,t:'97.9',c:'#23785e'}];
+  cols3d($('#c3a'),it,{max:100,h:370,w:104,gap:52});leg3($('#c3al'),it);
+};
+/* ---- group fine-tuning benchmark in 3D ---- */
+B.sft=()=>{
+  const it=[{l:'Released',v:50.81,t:'50.81',c:'#8c97ab'},{l:'YOLOv10x 1024',v:51.33,t:'51.33',c:'#1d3557'},{l:'YOLOv10x screened',v:47.36,t:'47.36',c:'#1d6fa5'},{l:'YOLO26m',v:44.95,t:'44.95',c:'#d08a12'},{l:'YOLOv10x 1280',v:50.88,t:'50.88',c:'#54457f'},{l:'YOLO26x',v:47.99,t:'47.99',c:'#a8323f'}];
+  cols3d($('#c3b'),it,{max:60,h:380,w:96,gap:44});leg3($('#c3bl'),it);
+};
+
+/* ---- OCR audits ---- */
+B.socr=()=>bars($('#cer'),[{l:'EasyOCR',v:45.7,c1:'#a8323f',c2:'#a8323f'},{l:'Saved draft',v:42.5,c1:'#d08a12',c2:'#d08a12'},{l:'Gemini API',v:11.3,c1:'#23785e',c2:'#23785e'}],{max:60,lw:210,delay:3});
+
+/* ---- ads ---- */
+B.sads=()=>{const s=$('#adsc');s.style.opacity=1;s.style.animation='sc1 4.5s linear infinite'};
+
+/* ---- ABP ---- */
+B.sabp=()=>{
+  bars($('#funnel'),[{l:'Detections',v:16283,t:'16,283',c1:'#1d3557',c2:'#1d3557'},{l:'After clean-up',v:11973,t:'11,973',c1:'#1d6fa5'},{l:'Sent to OCR',v:11511,t:'11,511',c1:'#1d6fa5'},{l:'Non-empty text',v:11506,t:'11,506',c1:'#23785e',c2:'#23785e'}],{max:17000,lw:240,delay:3});
+  pairs($('#meta'),[{n:'Dates · 4B',a:91.9,b:100,fa:'91/99',fb:'100/100'},{n:'Dates · 8B',a:98.0,b:100,fa:'97/99',fb:'100/100'},{n:'Page numbers',a:100,b:100,fa:'75/75',fb:'100/100'},{n:'Issue no. · 4B',a:83.3,b:100,fa:'10/12',fb:'12/12'},{n:'Issue no. · 8B',a:91.7,b:100,fa:'11/12',fb:'12/12'}],100);
+};
+/* ---- articles ---- */
+B.sart=()=>pairs($('#art'),[{n:'Synthetic page',a:56.25,b:100,fa:'56.3 %',fb:'100 %'},{n:'Editorial page',a:30.77,b:86.96,fa:'30.8 %',fb:'87.0 %'},{n:'Multi-column page',a:81.10,b:88.26,fa:'81.1 %',fb:'88.3 %'},{n:'Front page',a:39.49,b:86.81,fa:'39.5 %',fb:'86.8 %'}],100);
+
+/* ---- closing ---- */
+B.s23=()=>{
+  $('#concl').innerHTML=CONCL.map((c,i)=>`<div class="card rise" style="--i:${i+2};padding:20px 28px"><p style="font-size:26px"><span class="gr">●</span>&nbsp; ${c}</p></div>`).join('');
+  $('#fut').innerHTML=FUT.map((f,i)=>`<li class="rise" style="--i:${i+6};margin:8px 0;font-size:26px">${f}</li>`).join('');
+  const o=$('#l23');if(o)o.remove();
+  $('#fut').insertAdjacentHTML('afterend','<div id="l23"><div class="callout rise" style="--i:11;margin-top:16px"><p style="font-size:24px"><b>Goal:</b> an offline, locally deployable system that links layout, Bengali OCR, reading order and articles to their source regions.</p></div><div class="linkrow rise" style="--i:12"><a class="chip" data-goto="s9b" href="#">Live demo →</a><a class="chip" data-goto="s15" href="#">Evaluation →</a><a class="chip ext" href="https://github.com/RajdipDhar2007/IndicDLP-Live-Layout-Studio" target="_blank" rel="noopener">Repository</a><a class="chip ext" href="https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf" target="_blank" rel="noopener">Report (PDF)</a></div></div>');
+};
+
 /* init: build steps-bearing slides once */
 slides.forEach((s,i)=>{if(i>0)s.insertAdjacentHTML('beforeend','<div class="pn">'+(i+1)+' / '+slides.length+'</div>')});
 let _sv=null;try{_sv=localStorage.getItem('navopen')}catch(e){}

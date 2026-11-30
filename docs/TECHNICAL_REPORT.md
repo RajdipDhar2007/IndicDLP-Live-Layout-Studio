@@ -1,6 +1,6 @@
 <div align="center">
 
-# Extracting Data From Historical Newspaper Scans
+# Preserving Bengali Historical Print: Newspaper Layout Analysis and OCR
 
 *Full technical report (text version). See the [project page](../README.md), the [presentation](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/) and the [PDF report](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf).*
 
@@ -12,7 +12,7 @@
 
 Report submitted to: **IDEAS - Institute of Data Engineering, Analytics and Science Foundation, ISI Kolkata**
 
-**Project Mentor:** Dr. Sujoy Kumar Biswas
+**Project Mentor:** Dr. Sujoy K. Biswas, Head of Research & Innovation, IDEAS-TIH, ISI Kolkata; Principal Scientist & Founder, AIMP Labs
 
 </div>
 
@@ -106,7 +106,7 @@ As listed in the group report for the IDEAS-TIH Section 2 schedule [reference 17
 
 ### 2.7 The group project this work belongs to
 
-This report is the author's individual part of the group project *Extracting Data From Historical Newspaper Scans* (layout detection, advertisement analysis and Bengali OCR), carried out by eight interns [reference 10]. The group report asks how to understand historical newspaper images by finding the regions of a page, deciding their roles and reading the text they contain.
+This report is the author's individual part of the group project *Preserving Bengali Historical Print: Newspaper Layout Analysis and OCR* (layout detection, advertisement analysis and Bengali OCR), carried out by eight interns [reference 10]. The group report asks how to understand historical newspaper images by finding the regions of a page, deciding their roles and reading the text they contain.
 
 **Corpus.** The group downloaded 800 pages of the Bengali newspaper *Jugantar* from the National Digital Library of India (NDLI) [reference 15], covering 1 January to 25 April 1946, and split them into eight batches of 100 pages, one per intern. The corpus is bounded by newspaper and date and was not sampled at random from the wider archive.
 
@@ -442,56 +442,71 @@ Image regions were left out of the transcription on purpose, so they carry no te
 - Cost is nearly constant across pages (343-419 ms for the ensemble) because every page is resized to the same inference size: even the densest page (157 regions) took 355 ms.
 
 
-### 5.8 Related group results (reported by other interns)
+### 5.8 Group results (reported by other interns)
 
-The figures in this section come from the group report [reference 10] and the component reports it cites [references 11-13]. They were produced by other interns' code and data, which are not in this repository, and were **not** re-run or checked here. They are included so the layout work above can be read next to the rest of the project.
+The figures in this section come from the final group report, *Preserving Bengali Historical Print: Newspaper Layout Analysis and OCR*, and the component reports it cites. They were produced by other interns' code and data; the author did not re-run or check them, and they are included so the layout work can be read next to the rest of the project.
 
-**Group annotation inventory.** Of the 800 allocated pages, seven checked Label Studio exports (batches 01-03 and 05-08) were available for review; the checked Batch 04 export was not in the supplied folder. They hold 700 page tasks, of which 699 contain labelled rectangles. Counting one active annotation per task gives **41,813 boxes**, **33,279** of them with non-empty text linked to the region ID. When a task had several active annotations, the marked ground truth was used, otherwise the latest saved one.
+**Annotation inventory and quality control.** The six batches that passed quality control (01, 02 and 05-08) contain **600 annotated scans and 35,798 bounding boxes**; Batches 03 and 04 did not complete the Label Studio workflow and fall outside these totals.
 
-| Class | Boxes |
-|---|---:|
-| Body text | 26,330 |
-| Subheading | 8,084 |
-| Heading | 6,567 |
-| Image | 439 |
-| Caption | 393 |
-| **Total** | **41,813** |
+| Class | Boxes | Share |
+|---|---:|---:|
+| Body text | 22,209 | 62 % |
+| Subheading | 7,334 | 20.5 % |
+| Heading | 5,566 | 15.5 % |
+| Image | 356 | 1 % |
+| Caption | 333 | 0.9 % |
 
-A non-empty transcription field measures coverage only: it does not show that the text is correct. The group report gives an example of a stored output that is clearly wrong, so no corpus-wide Bengali character or word error rate is claimed.
+Text classes are 98.1 % of all boxes. Mean per-batch shares: body text 63.1 % (range 58.5-69.9 %, CV 0.07), heading 15.7 % (10.3-18.1 %, CV 0.18), subheading 21.2 % (13.9-28.6 %, CV 0.26). The batches average 58.5 text boxes per page (43.4-73.9); Batches 06 and 07 exceed the 25 % deviation threshold from the median of 58.3. Subheading consistency and box boundaries are the dataset-preparation priorities. Figures: `figures/g1_class_share.png`, `figures/g2_batch_density.png`.
 
-**Batch 01 annotation and OCR release** (Abhinav Dey). Before cleanup the 100 pages had 8,258 automatic boxes (8,206 stored text entries). After manual review the release has 5,750 editorial boxes (5,707 text entries), a reduction of 2,508 boxes (30.4 %) from removing advertisements and stray detections.
+**Layout models.** On Batch 06 (50 held-out pages) the group's YOLOv10x fine-tuning on 40 tuning pages reached 65.4 (single scale) and 67.1 (multi-scale) mAP[50:95], against 84.1 and 89.8 for the original model. Mean GPU time in an 11-image run: 92 ms (YOLOv10x), 84 ms (DocLayout-YOLO), 394 ms (ensemble).
 
-**Advertisement classifier** (Abhinav Dey). Early crop classifiers confused framed editorial material with advertisements, so a binary experiment added difficult non-advertisement crops (boxed news, bulletins, tall single-column stories) mined from 700 additional scans. Crops were padded to 224 x 224 pixels while keeping their aspect ratio, and a modified LeNet-5 was compared with ResNet-18 on a stratified split of the crops (68,043 in total: 30,405 advertisements and 37,638 non-advertisements).
+Issue-level fine-tuning benchmark (599 training pages from 84 issues, 92 validation pages from 14 issues, 108 test pages from 14 issues; RTX 3060, batch size 2, at most 30 epochs):
 
-| Split | Advertisements | Non-advertisements | Total crops |
+| Model and training setup | Training pages | Test mAP | Time |
 |---|---:|---:|---:|
-| Training | 24,324 | 30,110 | 54,434 |
-| Validation | 3,040 | 3,763 | 6,803 |
-| Test | 3,041 | 3,765 | 6,806 |
+| Released IndicDLP checkpoint | - | 50.81 | 18 s (scoring) |
+| YOLOv10x, full set at 1024 px | 599 | **51.33** | 51 m 43 s |
+| YOLOv10x, screened set at 1024 px | 383 | 47.36 | 26 m 35 s |
+| YOLO26m, full set at 1024 px | 599 | 44.95 | 28 m 47 s |
+| YOLOv10x, full set at 1280 px | 599 | 50.88 | 1 h 06 m 21 s |
+| YOLO26x, full set at 1024 px | 599 | 47.99 | 57 m 03 s |
 
-| Metric (6,806 test crops) | Modified LeNet-5 | ResNet-18 |
+The best fine-tuned model gained 0.52 points; the paired 95 % bootstrap interval over the 14 test issues is -4.68 to +3.37, which includes zero. YOLO26x scored 3.04 points above YOLO26m (interval +0.85 to +4.71), at 32.6 against 14.6 ms per page, and both were below the released checkpoint. The scores measure agreement with existing test boxes, which include model-assisted annotations. Figure: `figures/g3_finetune_runs.png`.
+
+**Label scheme.** An early scheme had six labels (advertisement was the sixth); the final scheme has five (Headline, Subtitle, BodyText, Image, Caption) and advertisements are studied as a separate binary problem. The 42 IndicDLP labels map onto the five roles; the issue-level benchmark used 21 source labels (headline; chapter-title, section-title, sub-headline, sub-section-title, subsub-section-title, subsub-headline; author, footnote, ordered-list, paragraph, quote, sidebar and the list variants; figure-caption, table-caption; figure) and omitted 21 others (for example page-number, folio, advertisement, table).
+
+**Bengali OCR dataset and audits.** 8,065 crop-text pairs were retained from 200 page-task records across two Cycle 1 collections (2,083 manual-reference and 5,982 model-assisted); Unicode NFC normalisation changed 2,437 records; a human spot check matched 8 of 18 assessable pairs exactly (6/9 and 2/9). In a 20-region comparison against Google Lens, mean character error rate was 45.7 % for EasyOCR, **11.3 % for the Gemini API** (median 6.5 %, body text 17.5 %) and 42.5 % for the saved draft. A local pilot (rank-8 LoRA, 320 training crops, 48 validation crops from eight unseen issues) moved PaddleOCR-VL 1.6 from 27.5 % to 25.0 % character error (word error 63.6 % to 60.8 %) and GLM-OCR from 75.5 % to 116.1 %. A bulk Gemini feasibility test failed after retries for 43 of 50 crops (70.1 s per crop). A Bengali letter appears in 41,114 of 41,731 non-empty linked fields. Figures: `figures/g9_ocr_dataset.png`, `figures/g4_ocr_engines.png`, `figures/g5_local_ocr.png`.
+
+**Advertisement classifier.** A binary experiment with hard non-advertisement crops (padded to 224 x 224) compared a modified LeNet-5 with ResNet-18 on 6,806 held-out test crops:
+
+| Metric | Modified LeNet-5 | ResNet-18 |
 |---|---:|---:|
 | Accuracy | 82.41 % | **85.01 %** |
 | Advertisement precision | 75.47 % | 80.48 % |
 | Advertisement recall | 89.84 % | 87.73 % |
 | F1 | 0.8203 | 0.8395 |
 | ROC-AUC | 0.9130 | 0.9334 |
-| Editorial regions flagged as ads (false positives) | 888 | 647 |
-| Missed advertisements (false negatives) | 309 | 373 |
+| Editorial false positives | 888 | 647 |
+| Missed advertisements | 309 | 373 |
 
-ResNet-18 produced 241 fewer false positives and 64 more false negatives than the modified LeNet-5, so its lower advertisement recall matters if the classifier is used to exclude regions from later analysis. On a 30-page full-page inspection that added page context (mastheads, editorial roles, figure-caption proximity), the pipeline reported 367 advertisements and protected 2,247 regions as editorial, at a mean 4.85 s per page. Remaining errors included ad-like editorial columns, advertisements near mastheads and small cinema advertisements.
+ResNet-18 produced 241 fewer false positives and 64 more false negatives. On a 30-page full-page evaluation the pipeline reported 367 advertisements, protected 2,247 regions as editorial and took 4.85 s per page. Figures: `figures/gr_ad_page.jpg`, `figures/g8_ad_errors.png`.
 
-**Amrita Bazar Patrika pilot** (Advay Mishra). A supporting pilot on 100 NDLI scans of *Amrita Bazar Patrika* from 12 issues dated 1-12 April 1946 tested whether the region-based approach transfers to English OCR and issue metadata. A page-header crop was read with a local Qwen3-VL model; the body text used fused IndicDLP proposals and PP-OCRv6 models through PaddleOCR.
+**Amrita Bazar Patrika pilot.** 100 NDLI scans from 12 issues (1-12 April 1946). Before the issue checks, Qwen3-VL read 91/99 dates (4B) and 97/99 (8B), 75/75 and 74/74 page numbers, and 10/12 and 11/12 issue numbers; after the checks both matched 100/100 dates and 100/100 page numbers and produced a consistent No. 90-101 sequence (two corrections for 4B, one for 8B). Layout clean-up reduced 16,283 detections to 11,973 regions (2,361 cross-class duplicates removed), 11,511 went to OCR and 11,506 had text (2,905,424 characters); mean line confidence 0.968; character error rate 1.9 % on four hand-transcribed regions (24 of 1,240 characters). Runtime on an M1 laptop: 42 / 110 min for metadata (4B / 8B), 8.5 s per page for layout and 19.8 h for OCR. Figure: `figures/g6_abp_pilot.png`.
 
-| Measurement | Reported result |
-|---|---|
-| Printed-date reading before issue checks | 91.9 % (Qwen3-VL-4B), 98.0 % (8B) on the printed-date subset |
-| Metadata after issue checks | For both models: 100/100 page dates, 100/100 page numbers and 12/12 issue numbers agree with the scraper labels |
-| English OCR output | 11,506 text records, 2,905,424 characters, from 100 pages |
-| English character error rate | 1.9 % in four manually transcribed regions (24 of 1,240 characters) |
-| Runtime on the reported M1 laptop | 8.5 s per page for layout; 19.8 h in total for OCR |
+**Article grouping and reading order.** One synthetic page and three selected historical pages (Batch 04 boxes):
 
-**Limits the group report states for these results.** The work is an engineering study on archival pages with no survey or formal hypothesis test. The layout comparison in Section 5.4 uses reference boxes derived from the tested ensemble, so it favours systems that reproduce the ensemble's box conventions. The advertisement benchmark splits crops rather than issues, so independence at the issue level is unverified. The four-region English spot check supports statements about those regions only. These limits prevent extending the scores to the full archive.
+| Page | Grouping F1 before | after | Correct order pairs before | after |
+|---|---:|---:|---:|---:|
+| Synthetic | 56.25 % | 100 % | 11/13 | 13/13 |
+| Editorial | 30.77 % | 86.96 % | 10/10 | 10/10 |
+| Multi-column | 81.10 % | 88.26 % | 99/103 | 100/103 |
+| Front page | 39.49 % | 86.81 % | 102/103 | 93/103 |
+
+Grouping improved on all three real pages, while on the front page the column-aware order rule correctly ordered fewer pairs than the simple rule, so grouping and order need separate scores. Figure: `figures/g7_grouping.png`.
+
+**Limits the group report states.** The work is an engineering study with no survey or formal hypothesis test. The layout comparison favours systems that reproduce the ensemble's box conventions, the fine-tuning gain has an interval that includes zero, the advertisement benchmark splits crops rather than issues, the OCR references are Google Lens or saved text, and the pilots use few pages.
+
+**Offline deployment goal.** The longer-term goal is an industry-grade, locally deployable document-understanding system inspired by Sarvam Akshar's region-linked outputs, combining layout detection, local Bengali OCR, reading order and article grouping. Validation needs independently drawn boxes and transcribed crops, end-to-end tests with networking disabled, and throughput, memory and failure-rate measurements on target hardware; a commercial deployment also needs rights-cleared source material and suitable model licences.
 
 ---
 
@@ -532,7 +547,7 @@ ResNet-18 produced 241 fewer false positives and 64 more false negatives than th
 7. AI4Bharat (AI4Bhārat, IIT Madras): [github.com/AI4Bharat](https://github.com/AI4Bharat), [ai4bharat.iitm.ac.in](https://ai4bharat.iitm.ac.in).
 8. Libraries: [Ultralytics](https://github.com/ultralytics/ultralytics), [DocLayout-YOLO](https://github.com/opendatalab/DocLayout-YOLO), [ensemble-boxes](https://github.com/ZFTurbo/Weighted-Boxes-Fusion), [Streamlit](https://streamlit.io), [PyTorch](https://pytorch.org).
 9. Model weights: Zenodo record 15881917 (`md2_PT_indicdlp_FT.pt`, `doclayout_yolo_indicdlp.pt`).
-10. A. Dey, A. Mishra, A. Roy, A. Goswami, G. Vyas, R. Dhar, S. Sen, S. Kolay. *Autumn Internship Group Report: Extracting Data From Historical Newspaper Scans.* IDEAS-TIH, Autumn Internship 2026 (group report; the author of this report is one of its eight authors).
+10. A. Dey, A. Mishra, A. Roy, A. Goswami, G. Vyas, R. Dhar, S. Sen, S. Kolay. *Preserving Bengali Historical Print: Newspaper Layout Analysis and OCR* (final group report). IDEAS-TIH, Autumn Internship 2026 (group report; the author of this report is one of its eight authors).
 11. A. Dey. *100-Page Newspaper Layout Annotation and Bengali OCR Pipeline.* [Report](https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR/blob/main/REPORT.md), [repository](https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR).
 12. A. Dey. *Detection of Advertisements in Historical Bengali Newspapers.* [Report](https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier/blob/main/REPORT.md), [repository](https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier).
 13. A. Mishra. *Agentic Metadata Extraction for Amrita Bazar Patrika (Part 2)* and *Body-Text OCR for Amrita Bazar Patrika (Part 3)*, internship component reports, November 2026.
@@ -564,7 +579,7 @@ Other repositories of the group (not part of this repository):
 - Benchmark data: `results/benchmark_results.json`, produced by `evaluation/benchmark.py` (both in the repository).
 - Evaluation on human-annotated pages: `results/batch06_evaluation_results.json`, `results/batch06_evaluation_per_class.md`, `results/batch06_fusion_weights.json`, produced by `evaluation/evaluate_fusion.py`. The annotated pages themselves are in the local folder `export_2026-11-21` (100 pages, 9,621 regions, 8,071 with OCR text; not in the repository). A later hand-in copy of the same 100 pages with four classes (Headline, Subtitle, BodyText, Caption; no Image boxes) is in `Rajdip_Dhar/` (also not in the repository).
 - IndicDLP annotation guideline: `guidelines/ANNOTATION_GUIDELINE_BY_CATEGORY.pdf` (repository root).
-- Group report: *Autumn Internship Group Report: Extracting Data From Historical Newspaper Scans* (eight authors, IDEAS-TIH, 2026). Sections 2.6, 2.7 and 5.8 of this document adapt material from it; the PDF is not stored in the repository.
+- Group report: *Preserving Bengali Historical Print: Newspaper Layout Analysis and OCR* (final group report) (eight authors, IDEAS-TIH, 2026). Sections 2.6, 2.7 and 5.8 of this document adapt material from it; the PDF is not stored in the repository.
 - Copy of this report: this document. The [PDF report](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf) and the [presentation](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/) are hosted on GitHub Pages.
 
 ### Appendix 5: The 42 region classes

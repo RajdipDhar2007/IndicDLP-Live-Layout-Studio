@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="docs/figures/banner.svg" alt="Extracting Data From Historical Newspaper Scans" width="100%">
+<img src="docs/figures/banner.svg" alt="Preserving Bengali Historical Print: Newspaper Layout Analysis and OCR" width="100%">
 
 <br>
 
-**Two research layout detectors, fused, inspected and put to work on a 1946 Bengali newspaper:<br>detect every region, read it with Gemini OCR, translate it into English, export it.**
+**A group project on a 1946 Bengali newspaper, and the Live Layout Studio built for it:<br>two fused detectors, Gemini OCR, English translation and export, plus the group's annotation, OCR, advertisement and article-grouping results.**
 
 <br>
 
 [![Presentation](https://img.shields.io/badge/%F0%9F%8E%9E%EF%B8%8F_Presentation-live_slides-1d3557?style=for-the-badge)](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/)
-[![Report](https://img.shields.io/badge/%F0%9F%93%84_Report-PDF,_25_pages-a8323f?style=for-the-badge)](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf)
+[![Report](https://img.shields.io/badge/%F0%9F%93%84_Report-PDF,_46_pages-a8323f?style=for-the-badge)](https://rajdipdhar2007.github.io/IndicDLP-Live-Layout-Studio/report.pdf)
 [![Technical report](https://img.shields.io/badge/%F0%9F%93%9A_Technical_report-Markdown-23785e?style=for-the-badge)](docs/TECHNICAL_REPORT.md)
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
@@ -31,12 +31,14 @@
 ## 📑 Contents
 
 1. [At a glance](#-at-a-glance)
+   - [The group project](#-the-group-project)
 2. [The problem](#-the-problem)
 3. [What the application does](#-what-the-application-does)
 4. [How it works](#-how-it-works)
 5. [Quick start](#-quick-start)
 6. [Results](#-results)
 7. [Fine-tuning experiment](#-fine-tuning-experiment)
+   - [Group results](#-group-results)
 8. [Text reference](#-text-reference-for-batch-06)
 9. [Scope and boundaries](#-scope-and-boundaries)
 10. [Future work](#-future-work)
@@ -58,11 +60,74 @@
 </div>
 
 > [!NOTE]
-> **Title.** The project is called *Extracting Data From Historical Newspaper Scans*. The application built for it is the **IndicDLP Live Layout Studio**.
+> **Title.** The group project is called *Preserving Bengali Historical Print: Newspaper Layout Analysis and OCR*. My individual component, the application built for it, is the **IndicDLP Live Layout Studio**.
 
 The public **IndicDLP** dataset (119,806 pages, 42 region classes) and the detectors trained on it solve the modelling side of document layout analysis, but they ship as research checkpoints with no interface. This project puts two of them, **YOLOv10x** and **DocLayout-YOLO**, behind one Streamlit screen, merges their predictions with multi-scale inference and **Weighted Boxes Fusion**, and then goes further: Gemini reads the text of every region, a second Gemini call translates it into English, and the result exports as PNG, JSON, COCO JSON, PAGE-XML, HTML and reading-order text.
 
 It was tested on **100 pages of the Bengali newspaper *Jugantar*** (11 to 26 March 1946, National Digital Library of India), annotated by the author as **Batch 06** of an eight-intern group project on 800 pages.
+
+---
+
+## 👥 The group project
+
+*Preserving Bengali Historical Print: Newspaper Layout Analysis and OCR* was carried out by eight interns under **Dr. Sujoy K. Biswas** (Head of Research & Innovation, IDEAS-TIH, ISI Kolkata; Principal Scientist & Founder, AIMP Labs). The group drew inspiration from **IIT Jodhpur's work on historical handwritten manuscripts** (a platform that separates layout analysis from handwriting recognition and refers uncertain readings to scholars) and applied the same separation to **printed Bengali newspapers**. **Sarvam Akshar**, which links extracted text to labelled blocks on an *Amrita Bazar Patrika* page, was the reference for an interface where a reader compares a region and its text with the source image.
+
+<div align="center">
+
+| 📰 **800** | 🗂️ **600** | 🔲 **35,798** | 🔤 **8,065** | 🇬🇧 **11,506** |
+|:---:|:---:|:---:|:---:|:---:|
+| *Jugantar* scans from NDLI (1 Jan – 25 Apr 1946) | scans through Label Studio quality control (six batches) | bounding boxes, about 98 % text | Bengali crop–text pairs retained | English text regions from the *Amrita Bazar Patrika* pilot |
+
+<img src="docs/figures/g13_numbers.png" alt="The group project in numbers" width="70%">
+</div>
+
+### 🔁 Group workflow
+
+<div align="center"><img src="docs/figures/g12_group_pipeline.png" alt="Group workflow: scans, Label Studio, detectors, Gemini OCR" width="90%"></div>
+
+Reviewed regions feed **layout detection** and **Bengali OCR** in parallel; **advertisement classification** was evaluated separately. Boxes were drawn or proposed in Label Studio and reviewed; Gemini drafted the text of each region and Bengali readers corrected it.
+
+### 🗓️ The eight batches on a calendar
+
+<div align="center"><img src="docs/figures/g11_batch_timeline.png" alt="Batches on a calendar of 1946" width="88%"></div>
+
+Batches 03 and 04 did not complete the Label Studio workflow; separate region-box exports from them were used only in the group's experimental layout benchmark.
+
+### 🗞️ One front page, before and after annotation
+
+<div align="center">
+<img src="docs/figures/gr_scan_0101.jpg" alt="Source scan, 1 January 1946" width="38%"> &nbsp; <img src="docs/figures/gr_overlay_0101.jpg" alt="Five-class annotation overlay" width="38%">
+
+<sub><b>Left:</b> the source scan. <b>Right:</b> the same front page with 65 saved annotations (<i>Jugantar</i>, 1 January 1946, Batch 01 release). Red heading · orange subheading · blue body text · purple image · green caption.</sub>
+</div>
+
+<div align="center">
+<img src="docs/figures/gr_heading_crop.jpg" alt="Heading crop" height="70"> &nbsp;&nbsp; <img src="docs/figures/gr_caption_crop.jpg" alt="Caption crop" height="70">
+
+<sub>A heading crop with its stored transcription (<i>প্যালেষ্টাইন ভারতের ক্ষুদ্র সংস্করণ</i>) and a caption crop awaiting review.</sub>
+</div>
+
+### 🏷️ Six labels became five, and 42 IndicDLP labels map onto them
+
+| Stage | Labels | Treatment of advertising |
+|---|---|---|
+| Early annotation | Heading, subheading, body text, image, caption, advertisement | Advertisement was a sixth label |
+| Final annotation | Heading, subheading, body text, image, caption | The 100-page release removed commercial boxes during editorial clean-up |
+| Separate classifier | Advertisement / non-advertisement | A binary model studies ads as a distinct visual recognition problem |
+
+| Role | Labels used in scoring (21) | Additional IndicDLP labels (21) |
+|---|---|---|
+| Headline | headline | – |
+| Subtitle | chapter-title, section-title, sub-headline, sub-section-title, subsub-section-title, subsub-headline | – |
+| BodyText | author, footnote, ordered-list, paragraph, quote, sidebar, sub-ordered-list, subsub-ordered-list, sub-unordered-list, subsub-unordered-list, unordered-list | answer, contact-info, dateline, first-level-question, folio, footer, header, index, jumpline, options, page-number, placeholder-text, reference, second-level-question, table-of-contents, third-level-question, website-link |
+| Caption | figure-caption, table-caption | – |
+| Image | figure | advertisement, flag, formula, table |
+
+<div align="center">
+<img src="docs/figures/gr_column_rule.jpg" alt="A box that crosses the column rule" width="92%">
+
+<sub>A released IndicDLP <code>paragraph</code> box crosses a printed column rule (11 Jan 1946, page 1). Mapping to BodyText keeps the coordinates; only the review splits it into <b>two BodyText boxes</b>. A class rename is not a boundary correction.</sub>
+</div>
 
 ---
 
@@ -391,6 +456,109 @@ pie showData
 
 ---
 
+## 🤝 Group results
+
+> [!NOTE]
+> These results were produced by other interns' code and data (final group report); they are summarised here and were not re-run by the author.
+
+### 🗃️ Annotation inventory and quality control
+
+The six batches that passed quality control contain **600 scans and 35,798 boxes**: 22,209 body text, 7,334 subheadings, 5,566 headings, 356 images and 333 captions (98.1 % text).
+
+<div align="center"><img src="docs/figures/g1_class_share.png" alt="Class shares" width="72%"> <img src="docs/figures/g2_batch_density.png" alt="Text boxes per page by batch" width="72%"></div>
+
+| Class | Mean share | Range across batches | CV |
+|---|:---:|:---:|:---:|
+| Body text | 63.1 % | 58.5 – 69.9 % | 0.07 |
+| Heading | 15.7 % | 10.3 – 18.1 % | 0.18 |
+| Subheading | 21.2 % | 13.9 – 28.6 % | 0.26 |
+
+Batches average 58.5 text boxes per page (43.4 – 73.9); **Batches 06 and 07 exceed the 25 % deviation from the median (58.3)**. Subheading consistency and box boundaries are the dataset-preparation priorities.
+
+### 📐 Layout: Batch 06 comparison and issue-level fine-tuning
+
+Two more rows complete the held-out comparison on Batch 06 (50 pages; the group's YOLOv10x fine-tuning on 40 tuning pages reached **65.4 and 67.1 mAP[50:95]**, single and multi-scale). Mean GPU time per page in an 11-image run: **92 ms** YOLOv10x, **84 ms** DocLayout-YOLO, **394 ms** ensemble.
+
+| Model and training setup | Training pages | Test mAP | Time |
+|---|:---:|:---:|---:|
+| Released IndicDLP checkpoint | – | 50.81 | 18 s (scoring) |
+| **YOLOv10x, full set at 1024 px** | 599 | **51.33** | 51 m 43 s |
+| YOLOv10x, screened set at 1024 px | 383 | 47.36 | 26 m 35 s |
+| YOLO26m, full set at 1024 px | 599 | 44.95 | 28 m 47 s |
+| YOLOv10x, full set at 1280 px | 599 | 50.88 | 1 h 06 m 21 s |
+| YOLO26x, full set at 1024 px | 599 | 47.99 | 57 m 03 s |
+
+<div align="center"><img src="docs/figures/g3_finetune_runs.png" alt="Fine-tuning runs" width="90%"></div>
+
+The split holds 599 training pages (84 issues), 92 validation pages (14 issues) and 108 test pages (14 issues). The best model gained **0.52 points**; the paired 95 % bootstrap interval over the 14 test issues is **−4.68 to +3.37**, so it includes zero. YOLO26x beat YOLO26m by 3.04 points (+0.85 to +4.71) at 32.6 vs 14.6 ms per page, and both stayed below the released checkpoint. Scores measure agreement with existing test boxes, which include model-assisted annotations.
+
+### 🔤 Bengali OCR: pairs, audits and engines
+
+<div align="center"><img src="docs/figures/g9_ocr_dataset.png" alt="Crop-text pairs and spot check" width="86%"></div>
+
+| Measure | Manual-reference | Model-assisted | Combined |
+|---|---:|---:|---:|
+| Page tasks with a matched scan | 100 | 100 | 200 |
+| Retained crop–text pairs | 2,083 | 5,982 | **8,065** |
+| Text fields changed by NFC | 1,089 | 1,348 | 2,437 |
+| Human spot-check exact matches | 6/9 | 2/9 | 8/18 |
+
+| OCR source (20 regions, reference: Google Lens) | Mean CER | Median CER | Body text mean CER |
+|---|:---:|:---:|:---:|
+| EasyOCR | 45.7 % | 47.0 % | 74.2 % |
+| **Gemini API** | **11.3 %** | **6.5 %** | **17.5 %** |
+| Saved draft | 42.5 % | 45.8 % | 75.6 % |
+
+<div align="center"><img src="docs/figures/g4_ocr_engines.png" alt="OCR engine CER" width="62%"> <img src="docs/figures/g5_local_ocr.png" alt="Local OCR pilot" width="62%"></div>
+
+**Local OCR pilot** (rank-8 LoRA, 320 heading/subheading crops, 48 unseen validation crops): PaddleOCR-VL 1.6 character error **27.5 → 25.0 %**, word error 63.6 → 60.8 %; GLM-OCR character error **75.5 → 116.1 %** (insertions can exceed 100 %). A Bengali letter appears in 41,114 of 41,731 non-empty linked fields (24,955 with explicit line breaks). A bulk Gemini feasibility test failed after retries for 43 of 50 crops (70.1 s per crop). These measure agreement with saved text, so independent Bengali transcriptions are the next evaluation.
+
+### 📢 Advertisement classifier
+
+<div align="center"><img src="docs/figures/gr_ad_page.jpg" alt="Advertisement classifier output on the 1 January 1946 front page" width="46%"> &nbsp; <img src="docs/figures/g8_ad_errors.png" alt="Classifier errors" width="46%"></div>
+
+| Metric (6,806 test crops) | Modified LeNet-5 | ResNet-18 |
+|---|:---:|:---:|
+| Accuracy | 82.41 % | **85.01 %** |
+| Advertisement precision | 75.47 % | 80.48 % |
+| Advertisement recall | 89.84 % | 87.73 % |
+| F1 / ROC-AUC | 0.8203 / 0.9130 | **0.8395 / 0.9334** |
+| Editorial false positives / missed ads | 888 / 309 | 647 / 373 |
+
+On a 30-page full-page evaluation the pipeline reported **367 advertisements**, protected **2,247 regions** as editorial and took **4.85 s per page**. Green boxes above are proposed advertisements; blue boxes are regions handled as editorial.
+
+### 📰 *Amrita Bazar Patrika* pilot (1–12 April 1946, 100 scans)
+
+<div align="center"><img src="docs/figures/g6_abp_pilot.png" alt="Amrita Bazar Patrika pilot" width="92%"></div>
+
+| Measurement | Reported result |
+|---|---|
+| Dates / page numbers / issue numbers before checks | 91/99 (4B) and 97/99 (8B) · 75/75 and 74/74 · 10/12 (4B) and 11/12 (8B) |
+| After the issue checks | 100/100 dates and 100/100 page numbers; a consistent No. 90–101 sequence after two (4B) and one (8B) corrections |
+| Layout clean-up | 16,283 detections → 11,973 regions (2,361 cross-class duplicates removed) → 11,511 sent to OCR |
+| English OCR | 11,506 non-empty regions, 2,905,424 characters; mean line confidence 0.968 (0.993 headlines) |
+| English CER | 1.9 % on four hand-transcribed regions (24 of 1,240 characters) |
+| Runtime (M1 laptop) | metadata 42 min (4B) / 110 min (8B); layout 8.5 s per page; OCR 19.8 h |
+
+### 🧩 Article grouping and reading order
+
+<div align="center"><img src="docs/figures/g7_grouping.png" alt="Grouping F1 before and after" width="66%"></div>
+
+| Page | Grouping F1 before → after | Correct order pairs before → after |
+|---|:---:|:---:|
+| Synthetic | 56.25 % → **100 %** | 11/13 → 13/13 |
+| Editorial | 30.77 % → **86.96 %** | 10/10 → 10/10 |
+| Multi-column | 81.10 % → **88.26 %** | 99/103 → 100/103 |
+| Front page | 39.49 % → **86.81 %** | 102/103 → **93/103** |
+
+Grouping improved on all three real pages, but on the front page the column-aware ordering rule moved internal headings ahead of body blocks, so **grouping and order must be scored separately**. One synthetic page and three selected pages were used, one of which also informed the rules: a pilot, not a benchmark.
+
+### 🛰️ Where the group is heading
+
+An industry-grade, **locally deployable** document-understanding system inspired by Sarvam Akshar: layout detection, local Bengali OCR, reading order and article grouping, exporting structured results linked to their source regions. It needs independently drawn boxes and transcribed crops, end-to-end tests with networking disabled, throughput and memory measurements, rights-cleared sources and suitable model licences.
+
+---
+
 ## 🧱 Data
 
 | Item | Detail |
@@ -457,13 +625,14 @@ pie showData
 
 ## 👥 Team and acknowledgements
 
-The Live Layout Studio, the layout evaluation and the Batch 06 annotation are the author's work. The group's other components (the Batch 01 annotation and OCR pipeline, the advertisement classifier and the *Amrita Bazar Patrika* pilot) live in separate repositories:
+The Live Layout Studio, the layout evaluation and the Batch 06 annotation are the author's work. The group's other components (the Batch 01 annotation and OCR pipeline, the Bengali OCR audits, the fine-tuning benchmark, the advertisement classifier, the *Amrita Bazar Patrika* pilot and the article-grouping prototype) live in separate repositories:
 
 | Component | Author | Repository |
 |---|---|---|
 | 100-page annotation and OCR pipeline | Abhinav Dey | [IndicDLP-100Page-Annotation-OCR](https://github.com/Editing-Karne-Wala/IndicDLP-100Page-Annotation-OCR) |
 | Advertisement classifier | Abhinav Dey | [IndicDLP-Ad-Classifier](https://github.com/Editing-Karne-Wala/IndicDLP-Ad-Classifier) |
 | Layout implementation | Agniva Roy | [IndicDLP-Live-Layout-Studio](https://github.com/Matrix4576/IndicDLP-Live-Layout-Studio) |
+| Article grouping and reading-order prototype | group | commit `c71b611` of the group's repository |
 
 **With thanks to**
 
@@ -485,7 +654,7 @@ The full reference list is in the [technical report](docs/TECHNICAL_REPORT.md#ap
 
 ```bibtex
 @misc{dhar2026newspaperscans,
-  title  = {Extracting Data From Historical Newspaper Scans},
+  title  = {Preserving Bengali Historical Print: Newspaper Layout Analysis and OCR},
   author = {Dhar, Rajdip},
   year   = {2026},
   note   = {ISI IDEAS Autumn Internship 2026. IndicDLP Live Layout Studio},

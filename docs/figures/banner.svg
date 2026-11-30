@@ -10,10 +10,10 @@
 <line x1="960" y1="0" x2="960" y2="340" stroke="#ffffff" stroke-opacity=".04"/>
 <line x1="1120" y1="0" x2="1120" y2="340" stroke="#ffffff" stroke-opacity=".04"/>
 <text x="60" y="78" fill="#7fb3ff" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="17" letter-spacing="3">ISI IDEAS  ·  AUTUMN INTERNSHIP 2026</text>
-<text x="60" y="150" fill="#ffffff" font-family="Georgia,'Times New Roman',serif" font-size="56" font-weight="700">Extracting Data From</text>
-<text x="60" y="216" fill="#ffffff" font-family="Georgia,'Times New Roman',serif" font-size="56" font-weight="700">Historical Newspaper Scans</text>
+<text x="60" y="150" fill="#ffffff" font-family="Georgia,'Times New Roman',serif" font-size="56" font-weight="700">Preserving Bengali</text>
+<text x="60" y="216" fill="#ffffff" font-family="Georgia,'Times New Roman',serif" font-size="56" font-weight="700">Historical Print</text>
 <rect x="60" y="236" width="120" height="4" rx="2" fill="#4cc9f0"><animate attributeName="width" values="0;120;120" keyTimes="0;.2;1" dur="8s" repeatCount="indefinite"/></rect>
-<text x="60" y="278" fill="#b9cdea" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="21">YOLOv10x + DocLayout-YOLO  ·  Weighted Boxes Fusion  ·  Gemini OCR  ·  English translation</text>
+<text x="60" y="278" fill="#b9cdea" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="21">Newspaper Layout Analysis and OCR  ·  YOLOv10x + DocLayout-YOLO  ·  Gemini OCR</text>
 <text x="60" y="310" fill="#8aa3c7" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18">IndicDLP Live Layout Studio  ·  Jugantar, Batch 06 (March 1946)</text>
 <rect x="905" y="34" width="290" height="272" rx="4" fill="#f6f5f1"/>
 <rect x="919" y="46" width="262" height="20" fill="#14213d"/>
